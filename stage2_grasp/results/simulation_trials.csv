@@ -1,0 +1,145 @@
+object,uid,label,model,gripper,planner_rank,sim_rank,table_feasible,candidates,planner_score,checker_valid,checker_reason,sim_success,outcome,fingers_touching,push_mm,tilt_deg,rise_mm,drift_mm,pair_gap_deg,spring_mm,squeeze_N,mass_kg
+light bulb,b5097eeb96b34ef3a3ead5f2561043fe,4-finger,rack,4-finger,1,1,99,540,0.904,True,,True,held,4,0.0,0.0,150.0,0.2,0.0,3.1,8.08,0.05
+light bulb,b5097eeb96b34ef3a3ead5f2561043fe,4-finger,rack,4-finger,2,2,99,540,0.903,True,,True,held,4,0.0,0.0,150.0,0.4,0.0,2.6,7.7,0.05
+light bulb,b5097eeb96b34ef3a3ead5f2561043fe,4-finger,rack,4-finger,3,3,99,540,0.892,True,,False,not lifted,2,0.0,0.0,-23.4,193.4,0.0,0.3,8.02,0.05
+light bulb,b5097eeb96b34ef3a3ead5f2561043fe,4-finger,rack,4-finger,4,4,99,540,0.868,True,,True,held,4,0.0,0.0,149.9,0.1,0.0,1.7,8.33,0.05
+light bulb,b5097eeb96b34ef3a3ead5f2561043fe,4-finger,rack,4-finger,5,5,99,540,0.868,True,,True,held,4,0.0,0.0,150.0,2.4,0.0,2.3,8.23,0.05
+light bulb,b5097eeb96b34ef3a3ead5f2561043fe,4-finger,rack,4-finger,6,6,99,540,0.86,True,,False,not lifted,2,0.0,0.0,-24.2,180.1,0.0,0.4,8.06,0.05
+light bulb,b5097eeb96b34ef3a3ead5f2561043fe,4-finger,rack,4-finger,7,7,99,540,0.856,True,,True,held,3,0.0,0.0,150.1,0.2,0.0,0.4,8.22,0.05
+light bulb,b5097eeb96b34ef3a3ead5f2561043fe,4-finger,rack,4-finger,8,8,99,540,0.849,True,,True,held,4,0.0,0.0,150.0,0.3,0.0,19.6,6.77,0.05
+light bulb,b5097eeb96b34ef3a3ead5f2561043fe,4-finger,rack,4-finger,9,9,99,540,0.835,True,,True,held,4,0.0,0.0,150.0,0.0,0.0,4.2,8.02,0.05
+light bulb,b5097eeb96b34ef3a3ead5f2561043fe,4-finger,rack,4-finger,10,10,99,540,0.833,True,,False,dropped on shake,3,0.0,0.0,150.0,78.8,0.0,0.5,7.93,0.05
+light bulb,b5097eeb96b34ef3a3ead5f2561043fe,4-finger,rack,2-finger,3,1,79,200,0.903,True,,False,not lifted,2,0.0,0.0,-24.0,181.7,,4.7,4.04,0.05
+light bulb,b5097eeb96b34ef3a3ead5f2561043fe,4-finger,rack,2-finger,5,2,79,200,0.897,True,,False,not lifted,2,0.0,0.0,-23.8,188.0,,0.6,4.18,0.05
+light bulb,b5097eeb96b34ef3a3ead5f2561043fe,4-finger,rack,2-finger,7,3,79,200,0.889,True,,False,not lifted,2,0.0,0.0,-24.0,192.2,,2.2,4.0,0.05
+light bulb,b5097eeb96b34ef3a3ead5f2561043fe,4-finger,rack,2-finger,11,4,79,200,0.877,True,,True,held,2,0.0,0.0,149.9,0.9,,0.4,4.07,0.05
+light bulb,b5097eeb96b34ef3a3ead5f2561043fe,4-finger,rack,2-finger,12,5,79,200,0.869,True,,False,not lifted,2,0.0,0.0,-0.3,150.4,,13.7,3.47,0.05
+light bulb,b5097eeb96b34ef3a3ead5f2561043fe,4-finger,rack,2-finger,14,6,79,200,0.867,True,,True,held,2,0.0,0.0,150.0,0.0,,0.9,3.85,0.05
+light bulb,b5097eeb96b34ef3a3ead5f2561043fe,4-finger,rack,2-finger,19,7,79,200,0.857,True,,False,not lifted,1,0.0,0.0,-23.9,190.5,,1.0,4.08,0.05
+light bulb,b5097eeb96b34ef3a3ead5f2561043fe,4-finger,rack,2-finger,20,8,79,200,0.856,True,,True,held,2,0.0,0.0,149.8,1.5,,0.6,3.41,0.05
+light bulb,b5097eeb96b34ef3a3ead5f2561043fe,4-finger,rack,2-finger,22,9,79,200,0.846,True,,True,held,2,0.0,0.0,150.0,1.9,,0.4,1.56,0.05
+light bulb,b5097eeb96b34ef3a3ead5f2561043fe,4-finger,rack,2-finger,23,10,79,200,0.845,True,,True,held,2,0.0,0.0,150.0,2.0,,0.3,4.02,0.05
+pear,ad010b988fa44a48baaf9bba6bd97d9b,4-finger,rack,4-finger,129,1,15,460,0.68,False,a pair closes on surfaces that are not opposite (outside the friction cone),True,held,4,0.0,0.0,149.8,1.5,0.0,10.4,7.81,0.05
+pear,ad010b988fa44a48baaf9bba6bd97d9b,4-finger,rack,4-finger,135,2,15,460,0.678,False,a pair closes on surfaces that are not opposite (outside the friction cone),True,held,4,0.0,0.0,149.6,5.8,0.0,12.5,7.95,0.05
+pear,ad010b988fa44a48baaf9bba6bd97d9b,4-finger,rack,4-finger,150,3,15,460,0.671,False,a pair closes on surfaces that are not opposite (outside the friction cone),True,held,4,0.0,0.0,149.4,4.3,0.0,10.6,7.58,0.05
+pear,ad010b988fa44a48baaf9bba6bd97d9b,4-finger,rack,4-finger,151,4,15,460,0.67,False,a pair closes on surfaces that are not opposite (outside the friction cone),True,held,4,0.0,0.0,148.8,4.8,0.0,12.7,7.72,0.05
+pear,ad010b988fa44a48baaf9bba6bd97d9b,4-finger,rack,4-finger,155,5,15,460,0.665,False,a pair closes on surfaces that are not opposite (outside the friction cone),True,held,4,0.0,0.0,149.9,1.4,0.0,10.6,7.85,0.05
+pear,ad010b988fa44a48baaf9bba6bd97d9b,4-finger,rack,4-finger,172,6,15,460,0.651,False,a pair closes on surfaces that are not opposite (outside the friction cone),True,held,4,0.0,0.0,148.1,7.2,0.0,10.7,7.77,0.05
+pear,ad010b988fa44a48baaf9bba6bd97d9b,4-finger,rack,4-finger,174,7,15,460,0.649,True,,False,not lifted,4,0.0,0.0,-0.7,150.8,0.0,9.7,7.79,0.05
+pear,ad010b988fa44a48baaf9bba6bd97d9b,4-finger,rack,4-finger,186,8,15,460,0.641,False,a pair closes on surfaces that are not opposite (outside the friction cone),False,not lifted,4,0.0,0.0,-0.4,150.6,0.0,12.3,7.69,0.05
+pear,ad010b988fa44a48baaf9bba6bd97d9b,4-finger,rack,4-finger,252,9,15,460,0.598,False,only 3 of 4 fingers reach the object,True,held,4,0.0,0.0,150.0,0.4,0.0,6.8,7.7,0.05
+pear,ad010b988fa44a48baaf9bba6bd97d9b,4-finger,rack,4-finger,263,10,15,460,0.591,False,a pair closes on surfaces that are not opposite (outside the friction cone),False,dropped on shake,4,0.0,0.0,146.3,158.3,0.0,10.0,7.93,0.05
+pear,ad010b988fa44a48baaf9bba6bd97d9b,4-finger,rack,2-finger,27,1,34,200,0.857,True,,False,not lifted,2,0.0,0.0,-8.3,161.6,,5.1,4.19,0.05
+pear,ad010b988fa44a48baaf9bba6bd97d9b,4-finger,rack,2-finger,53,2,34,200,0.803,True,,False,not lifted,2,0.0,0.0,-0.3,150.3,,0.6,4.18,0.05
+pear,ad010b988fa44a48baaf9bba6bd97d9b,4-finger,rack,2-finger,61,3,34,200,0.782,True,,False,not lifted,2,0.0,0.0,-7.8,170.4,,5.8,3.92,0.05
+pear,ad010b988fa44a48baaf9bba6bd97d9b,4-finger,rack,2-finger,71,4,34,200,0.77,True,,False,not lifted,1,0.0,0.0,-7.1,164.2,,4.7,3.86,0.05
+pear,ad010b988fa44a48baaf9bba6bd97d9b,4-finger,rack,2-finger,96,5,34,200,0.716,False,a pair closes on surfaces that are not opposite (outside the friction cone),True,held,2,0.0,0.0,150.0,0.5,,1.3,3.98,0.05
+pear,ad010b988fa44a48baaf9bba6bd97d9b,4-finger,rack,2-finger,99,6,34,200,0.708,True,,False,not lifted,2,0.0,0.0,-7.3,182.4,,3.3,3.87,0.05
+pear,ad010b988fa44a48baaf9bba6bd97d9b,4-finger,rack,2-finger,104,7,34,200,0.692,True,,False,not lifted,2,0.0,0.0,-7.6,220.1,,4.8,3.71,0.05
+pear,ad010b988fa44a48baaf9bba6bd97d9b,4-finger,rack,2-finger,110,8,34,200,0.684,False,a pair closes on surfaces that are not opposite (outside the friction cone),True,held,2,0.0,0.0,149.9,0.6,,4.9,4.0,0.05
+pear,ad010b988fa44a48baaf9bba6bd97d9b,4-finger,rack,2-finger,113,9,34,200,0.675,False,a pair closes on surfaces that are not opposite (outside the friction cone),False,not lifted,2,0.0,0.0,-8.5,163.1,,7.2,3.9,0.05
+pear,ad010b988fa44a48baaf9bba6bd97d9b,4-finger,rack,2-finger,114,10,34,200,0.675,True,,False,not lifted,2,0.0,0.0,-0.1,150.1,,0.4,4.09,0.05
+drink can,51226d166ef84bfcbe5c63bfd389a152,4-finger,rack,4-finger,4,1,60,490,0.719,True,,True,held,4,0.0,0.0,150.0,0.3,0.0,2.6,7.95,0.05
+drink can,51226d166ef84bfcbe5c63bfd389a152,4-finger,rack,4-finger,9,2,60,490,0.707,True,,True,held,4,0.0,0.0,150.0,0.4,0.0,2.5,7.94,0.05
+drink can,51226d166ef84bfcbe5c63bfd389a152,4-finger,rack,4-finger,10,3,60,490,0.707,True,,True,held,4,0.0,0.0,150.0,0.2,0.0,3.3,8.21,0.05
+drink can,51226d166ef84bfcbe5c63bfd389a152,4-finger,rack,4-finger,17,4,60,490,0.685,True,,True,held,4,0.0,0.0,150.0,1.8,0.0,6.1,8.0,0.05
+drink can,51226d166ef84bfcbe5c63bfd389a152,4-finger,rack,4-finger,22,5,60,490,0.676,True,,True,held,4,0.0,0.0,150.0,0.3,0.0,2.7,7.81,0.05
+drink can,51226d166ef84bfcbe5c63bfd389a152,4-finger,rack,4-finger,23,6,60,490,0.674,True,,True,held,4,0.0,0.0,150.0,0.4,0.0,2.9,8.04,0.05
+drink can,51226d166ef84bfcbe5c63bfd389a152,4-finger,rack,4-finger,24,7,60,490,0.672,True,,True,held,4,0.0,0.0,150.0,0.1,0.0,3.3,8.23,0.05
+drink can,51226d166ef84bfcbe5c63bfd389a152,4-finger,rack,4-finger,26,8,60,490,0.672,True,,True,held,4,0.0,0.0,150.0,0.3,0.0,3.3,7.94,0.05
+drink can,51226d166ef84bfcbe5c63bfd389a152,4-finger,rack,4-finger,33,9,60,490,0.665,True,,True,held,4,0.0,0.0,150.0,0.2,0.0,2.8,7.96,0.05
+drink can,51226d166ef84bfcbe5c63bfd389a152,4-finger,rack,4-finger,35,10,60,490,0.664,True,,True,held,4,0.0,0.0,150.0,0.5,0.0,2.9,8.09,0.05
+drink can,51226d166ef84bfcbe5c63bfd389a152,4-finger,rack,2-finger,21,1,55,200,0.912,False,a pair closes on surfaces that are not opposite (outside the friction cone),False,not lifted,2,0.0,0.0,-1.1,151.3,,18.3,3.61,0.05
+drink can,51226d166ef84bfcbe5c63bfd389a152,4-finger,rack,2-finger,30,2,55,200,0.882,False,a pair closes on surfaces that are not opposite (outside the friction cone),False,not lifted,2,0.0,0.0,-0.2,150.2,,0.7,3.95,0.05
+drink can,51226d166ef84bfcbe5c63bfd389a152,4-finger,rack,2-finger,38,3,55,200,0.849,False,a pair closes on surfaces that are not opposite (outside the friction cone),False,not lifted,2,0.0,0.0,-15.1,190.3,,8.7,3.66,0.05
+drink can,51226d166ef84bfcbe5c63bfd389a152,4-finger,rack,2-finger,41,4,55,200,0.841,True,,False,not lifted,2,0.0,0.0,-1.1,151.2,,5.8,3.88,0.05
+drink can,51226d166ef84bfcbe5c63bfd389a152,4-finger,rack,2-finger,46,5,55,200,0.824,False,a pair closes on surfaces that are not opposite (outside the friction cone),False,not lifted,2,0.0,0.0,-0.2,150.3,,0.4,4.05,0.05
+drink can,51226d166ef84bfcbe5c63bfd389a152,4-finger,rack,2-finger,51,6,55,200,0.789,True,,False,not lifted,2,0.0,0.0,-16.3,174.9,,4.0,3.86,0.05
+drink can,51226d166ef84bfcbe5c63bfd389a152,4-finger,rack,2-finger,53,7,55,200,0.772,True,,True,held,2,0.0,0.0,150.0,0.4,,2.5,3.89,0.05
+drink can,51226d166ef84bfcbe5c63bfd389a152,4-finger,rack,2-finger,57,8,55,200,0.752,True,,False,not lifted,2,0.0,0.0,-15.3,181.6,,9.5,3.85,0.05
+drink can,51226d166ef84bfcbe5c63bfd389a152,4-finger,rack,2-finger,62,9,55,200,0.745,True,,True,held,2,0.0,0.0,149.9,2.0,,4.1,4.17,0.05
+drink can,51226d166ef84bfcbe5c63bfd389a152,4-finger,rack,2-finger,64,10,55,200,0.74,False,a pair closes on surfaces that are not opposite (outside the friction cone),False,not lifted,2,0.0,0.0,-1.4,151.4,,0.3,4.23,0.05
+popsicle,04e19437a0464cffae8872a725d3bc9b,4-finger,rack,4-finger,1,1,298,620,0.801,True,,True,held,4,0.0,0.0,150.0,0.3,0.0,4.3,7.73,0.05
+popsicle,04e19437a0464cffae8872a725d3bc9b,4-finger,rack,4-finger,2,2,298,620,0.799,False,a pair closes on surfaces that are not opposite (outside the friction cone),False,pushed on approach,0,16.2,44.4,,,,,,0.05
+popsicle,04e19437a0464cffae8872a725d3bc9b,4-finger,rack,4-finger,3,3,298,620,0.797,False,a pair closes on surfaces that are not opposite (outside the friction cone),False,pushed on approach,0,103.0,84.3,,,,,,0.05
+popsicle,04e19437a0464cffae8872a725d3bc9b,4-finger,rack,4-finger,4,4,298,620,0.796,True,,True,held,4,0.0,0.0,150.0,0.2,0.0,4.9,7.71,0.05
+popsicle,04e19437a0464cffae8872a725d3bc9b,4-finger,rack,4-finger,5,5,298,620,0.793,False,a pair closes on surfaces that are not opposite (outside the friction cone),False,squeezed out,0,0.0,0.0,,,0.0,0.1,0.0,0.05
+popsicle,04e19437a0464cffae8872a725d3bc9b,4-finger,rack,4-finger,7,6,298,620,0.791,True,,True,held,4,0.0,0.0,150.0,0.4,0.0,5.8,7.72,0.05
+popsicle,04e19437a0464cffae8872a725d3bc9b,4-finger,rack,4-finger,8,7,298,620,0.78,True,,True,held,4,0.0,0.0,150.0,0.7,0.0,5.9,7.7,0.05
+popsicle,04e19437a0464cffae8872a725d3bc9b,4-finger,rack,4-finger,9,8,298,620,0.779,True,,True,held,4,0.0,0.0,150.0,0.6,0.0,5.1,7.9,0.05
+popsicle,04e19437a0464cffae8872a725d3bc9b,4-finger,rack,4-finger,10,9,298,620,0.779,False,a pair closes on surfaces that are not opposite (outside the friction cone),False,pushed on approach,0,135.9,92.5,,,,,,0.05
+popsicle,04e19437a0464cffae8872a725d3bc9b,4-finger,rack,4-finger,11,10,298,620,0.778,False,a pair closes on surfaces that are not opposite (outside the friction cone),False,pushed on approach,0,17.1,42.4,,,,,,0.05
+popsicle,04e19437a0464cffae8872a725d3bc9b,4-finger,rack,2-finger,1,1,135,200,0.984,True,,False,not lifted,2,0.0,0.0,-52.5,205.6,,1.2,3.85,0.05
+popsicle,04e19437a0464cffae8872a725d3bc9b,4-finger,rack,2-finger,2,2,135,200,0.979,True,,False,not lifted,1,0.0,0.0,-41.4,202.0,,0.1,0.55,0.05
+popsicle,04e19437a0464cffae8872a725d3bc9b,4-finger,rack,2-finger,3,3,135,200,0.978,False,a pair closes on surfaces that are not opposite (outside the friction cone),False,dropped on shake,2,0.0,0.0,150.1,154.7,,1.1,3.86,0.05
+popsicle,04e19437a0464cffae8872a725d3bc9b,4-finger,rack,2-finger,4,4,135,200,0.977,True,,False,not lifted,2,0.0,0.0,-54.1,217.5,,0.3,3.68,0.05
+popsicle,04e19437a0464cffae8872a725d3bc9b,4-finger,rack,2-finger,5,5,135,200,0.977,True,,False,not lifted,2,0.0,0.0,-54.1,217.9,,0.6,4.44,0.05
+popsicle,04e19437a0464cffae8872a725d3bc9b,4-finger,rack,2-finger,6,6,135,200,0.976,True,,False,not lifted,2,0.0,0.0,-53.3,208.6,,1.3,4.03,0.05
+popsicle,04e19437a0464cffae8872a725d3bc9b,4-finger,rack,2-finger,7,7,135,200,0.974,True,,True,held,2,0.0,0.0,150.0,1.3,,1.3,3.85,0.05
+popsicle,04e19437a0464cffae8872a725d3bc9b,4-finger,rack,2-finger,8,8,135,200,0.973,False,a pair closes on surfaces that are not opposite (outside the friction cone),False,not lifted,2,0.0,0.0,-54.0,212.9,,1.3,3.9,0.05
+popsicle,04e19437a0464cffae8872a725d3bc9b,4-finger,rack,2-finger,10,9,135,200,0.971,False,a pair closes on surfaces that are not opposite (outside the friction cone),False,squeezed out,0,0.0,0.0,,,,0.1,0.0,0.05
+popsicle,04e19437a0464cffae8872a725d3bc9b,4-finger,rack,2-finger,11,10,135,200,0.971,True,,False,dropped on shake,2,0.0,0.0,150.0,197.9,,0.4,3.85,0.05
+toy fridge,f32ec9229a8749d1b79245813fbd6c31,2-finger,rack,4-finger,1,1,111,550,0.837,False,a pair closes on surfaces that are not opposite (outside the friction cone),False,not lifted,2,0.0,0.0,-1.2,151.3,0.0,23.1,8.26,0.061
+toy fridge,f32ec9229a8749d1b79245813fbd6c31,2-finger,rack,4-finger,2,2,111,550,0.835,False,a pair closes on surfaces that are not opposite (outside the friction cone),True,held,4,0.0,0.0,150.0,0.7,0.0,0.5,8.04,0.061
+toy fridge,f32ec9229a8749d1b79245813fbd6c31,2-finger,rack,4-finger,3,3,111,550,0.835,False,a pair closes on surfaces that are not opposite (outside the friction cone),True,held,2,0.0,0.0,149.9,1.1,0.0,0.6,7.75,0.061
+toy fridge,f32ec9229a8749d1b79245813fbd6c31,2-finger,rack,4-finger,4,4,111,550,0.834,False,a pair closes on surfaces that are not opposite (outside the friction cone),True,held,2,0.0,0.0,150.2,0.4,0.0,0.5,8.39,0.061
+toy fridge,f32ec9229a8749d1b79245813fbd6c31,2-finger,rack,4-finger,5,5,111,550,0.831,False,a pair closes on surfaces that are not opposite (outside the friction cone),True,held,4,0.0,0.0,149.9,1.4,0.0,0.6,8.07,0.061
+toy fridge,f32ec9229a8749d1b79245813fbd6c31,2-finger,rack,4-finger,6,6,111,550,0.822,False,only 2 of 4 fingers reach the object,False,squeezed out,0,0.0,0.0,,,0.0,0.0,0.0,0.061
+toy fridge,f32ec9229a8749d1b79245813fbd6c31,2-finger,rack,4-finger,7,7,111,550,0.821,False,a pair closes on surfaces that are not opposite (outside the friction cone),False,not lifted,3,0.0,0.0,-1.2,151.3,0.0,3.0,7.72,0.061
+toy fridge,f32ec9229a8749d1b79245813fbd6c31,2-finger,rack,4-finger,9,8,111,550,0.812,False,a pair closes on surfaces that are not opposite (outside the friction cone),True,held,3,0.0,0.0,150.0,1.2,0.0,0.8,7.78,0.061
+toy fridge,f32ec9229a8749d1b79245813fbd6c31,2-finger,rack,4-finger,11,9,111,550,0.81,False,a pair closes on surfaces that are not opposite (outside the friction cone),False,not lifted,2,0.0,0.0,-25.3,187.1,0.0,1.2,8.45,0.061
+toy fridge,f32ec9229a8749d1b79245813fbd6c31,2-finger,rack,4-finger,12,10,111,550,0.805,False,only 3 of 4 fingers reach the object,False,not lifted,2,0.0,0.0,-1.4,151.5,0.0,3.9,8.1,0.061
+toy fridge,f32ec9229a8749d1b79245813fbd6c31,2-finger,rack,2-finger,1,1,86,200,0.982,False,a pair closes on surfaces that are not opposite (outside the friction cone),False,not lifted,2,0.0,0.0,-2.5,153.5,,1.7,4.13,0.061
+toy fridge,f32ec9229a8749d1b79245813fbd6c31,2-finger,rack,2-finger,10,2,86,200,0.965,True,,False,not lifted,2,0.0,0.0,-0.2,150.3,,0.8,3.98,0.061
+toy fridge,f32ec9229a8749d1b79245813fbd6c31,2-finger,rack,2-finger,14,3,86,200,0.952,False,a pair closes on surfaces that are not opposite (outside the friction cone),False,not lifted,2,0.0,0.0,-0.9,151.2,,0.5,4.17,0.061
+toy fridge,f32ec9229a8749d1b79245813fbd6c31,2-finger,rack,2-finger,19,4,86,200,0.923,False,a pair closes on surfaces that are not opposite (outside the friction cone),False,not lifted,2,0.0,0.0,-1.3,151.3,,0.8,4.14,0.061
+toy fridge,f32ec9229a8749d1b79245813fbd6c31,2-finger,rack,2-finger,23,5,86,200,0.917,True,,False,not lifted,2,0.0,0.0,-1.1,151.7,,0.5,3.87,0.061
+toy fridge,f32ec9229a8749d1b79245813fbd6c31,2-finger,rack,2-finger,33,6,86,200,0.893,True,,False,not lifted,2,0.0,0.0,-26.8,184.6,,6.5,3.85,0.061
+toy fridge,f32ec9229a8749d1b79245813fbd6c31,2-finger,rack,2-finger,34,7,86,200,0.89,False,a pair closes on surfaces that are not opposite (outside the friction cone),False,not lifted,2,0.0,0.0,-0.8,150.9,,0.6,4.01,0.061
+toy fridge,f32ec9229a8749d1b79245813fbd6c31,2-finger,rack,2-finger,38,8,86,200,0.881,True,,False,not lifted,2,5.2,4.9,-2.5,153.5,,0.8,3.85,0.061
+toy fridge,f32ec9229a8749d1b79245813fbd6c31,2-finger,rack,2-finger,40,9,86,200,0.877,False,a pair closes on surfaces that are not opposite (outside the friction cone),False,not lifted,2,0.0,0.0,-0.5,150.5,,0.9,3.98,0.061
+toy fridge,f32ec9229a8749d1b79245813fbd6c31,2-finger,rack,2-finger,42,10,86,200,0.87,True,,False,not lifted,1,0.0,0.0,-0.1,150.1,,0.3,3.3,0.061
+toy car,ebed102485f54839b28089344caf3c86,2-finger,rack,4-finger,37,1,33,410,0.576,False,a pair closes on surfaces that are not opposite (outside the friction cone),True,held,2,0.0,0.0,145.7,5.2,0.0,10.6,7.7,0.05
+toy car,ebed102485f54839b28089344caf3c86,2-finger,rack,4-finger,46,2,33,410,0.569,False,a pair closes on surfaces that are not opposite (outside the friction cone),False,not lifted,2,0.0,0.0,-0.1,150.1,0.0,9.7,7.74,0.05
+toy car,ebed102485f54839b28089344caf3c86,2-finger,rack,4-finger,58,3,33,410,0.563,False,a pair closes on surfaces that are not opposite (outside the friction cone),False,not lifted,2,0.0,0.0,4.0,225.4,0.0,5.4,7.72,0.05
+toy car,ebed102485f54839b28089344caf3c86,2-finger,rack,4-finger,72,4,33,410,0.55,False,a pair closes on surfaces that are not opposite (outside the friction cone),False,not lifted,2,0.0,0.0,-0.2,151.5,0.0,7.3,7.85,0.05
+toy car,ebed102485f54839b28089344caf3c86,2-finger,rack,4-finger,76,5,33,410,0.549,False,a pair closes on surfaces that are not opposite (outside the friction cone),False,not lifted,2,0.0,0.0,-1.8,152.2,0.0,8.8,8.21,0.05
+toy car,ebed102485f54839b28089344caf3c86,2-finger,rack,4-finger,86,6,33,410,0.543,False,a pair closes on surfaces that are not opposite (outside the friction cone),False,not lifted,2,0.0,0.0,-4.5,160.0,0.0,9.0,7.71,0.05
+toy car,ebed102485f54839b28089344caf3c86,2-finger,rack,4-finger,91,7,33,410,0.539,False,a pair closes on surfaces that are not opposite (outside the friction cone),False,not lifted,2,0.0,0.0,-0.3,150.5,0.0,9.8,8.37,0.05
+toy car,ebed102485f54839b28089344caf3c86,2-finger,rack,4-finger,108,8,33,410,0.528,False,a pair closes on surfaces that are not opposite (outside the friction cone),False,dropped on shake,3,0.0,0.0,149.9,134.5,0.0,3.6,7.88,0.05
+toy car,ebed102485f54839b28089344caf3c86,2-finger,rack,4-finger,112,9,33,410,0.527,False,a pair closes on surfaces that are not opposite (outside the friction cone),False,not lifted,2,0.0,0.0,-0.5,150.8,0.0,9.8,8.09,0.05
+toy car,ebed102485f54839b28089344caf3c86,2-finger,rack,4-finger,124,10,33,410,0.517,False,a pair closes on surfaces that are not opposite (outside the friction cone),False,dropped on shake,2,0.0,0.0,148.3,170.1,0.0,18.1,7.89,0.05
+toy car,ebed102485f54839b28089344caf3c86,2-finger,rack,2-finger,12,1,32,200,0.774,False,a pair closes on surfaces that are not opposite (outside the friction cone),True,held,2,0.0,0.0,149.8,3.8,,5.7,3.85,0.05
+toy car,ebed102485f54839b28089344caf3c86,2-finger,rack,2-finger,18,2,32,200,0.765,False,a pair closes on surfaces that are not opposite (outside the friction cone),False,not lifted,2,0.0,0.0,0.0,150.0,,6.2,4.01,0.05
+toy car,ebed102485f54839b28089344caf3c86,2-finger,rack,2-finger,20,3,32,200,0.759,False,only 1 of 2 fingers reach the object,False,not lifted,2,0.0,0.0,-0.0,150.2,,6.4,3.88,0.05
+toy car,ebed102485f54839b28089344caf3c86,2-finger,rack,2-finger,21,4,32,200,0.759,False,a pair closes on surfaces that are not opposite (outside the friction cone),True,held,2,0.0,0.0,149.9,2.4,,6.5,3.9,0.05
+toy car,ebed102485f54839b28089344caf3c86,2-finger,rack,2-finger,22,5,32,200,0.758,False,a pair closes on surfaces that are not opposite (outside the friction cone),True,held,2,0.0,0.0,149.6,3.4,,6.3,3.85,0.05
+toy car,ebed102485f54839b28089344caf3c86,2-finger,rack,2-finger,24,6,32,200,0.758,False,a pair closes on surfaces that are not opposite (outside the friction cone),False,not lifted,2,0.0,0.0,-1.4,151.8,,7.7,3.98,0.05
+toy car,ebed102485f54839b28089344caf3c86,2-finger,rack,2-finger,26,7,32,200,0.756,True,,False,not lifted,2,0.0,0.0,-0.0,150.0,,2.3,3.89,0.05
+toy car,ebed102485f54839b28089344caf3c86,2-finger,rack,2-finger,31,8,32,200,0.751,False,a pair closes on surfaces that are not opposite (outside the friction cone),False,not lifted,2,0.0,0.0,-0.0,150.4,,8.5,4.15,0.05
+toy car,ebed102485f54839b28089344caf3c86,2-finger,rack,2-finger,36,9,32,200,0.742,False,a pair closes on surfaces that are not opposite (outside the friction cone),False,dropped on shake,2,0.0,0.0,148.0,159.8,,9.7,3.86,0.05
+toy car,ebed102485f54839b28089344caf3c86,2-finger,rack,2-finger,40,10,32,200,0.74,False,a pair closes on surfaces that are not opposite (outside the friction cone),True,held,2,0.0,0.0,149.5,3.3,,6.3,4.77,0.05
+bottle,f0296ef0a4604b8195f7361320bfaa7a,4-finger,rack,4-finger,1,1,751,1100,0.628,False,a pair closes on surfaces that are not opposite (outside the friction cone),False,not lifted,2,0.0,0.0,-2.0,152.2,0.0,11.7,7.71,0.5
+bottle,f0296ef0a4604b8195f7361320bfaa7a,4-finger,rack,4-finger,2,2,751,1100,0.612,False,a pair closes on surfaces that are not opposite (outside the friction cone),False,not lifted,4,0.0,0.0,-1.1,151.2,0.0,0.2,7.54,0.5
+bottle,f0296ef0a4604b8195f7361320bfaa7a,4-finger,rack,4-finger,6,3,751,1100,0.577,False,a pair closes on surfaces that are not opposite (outside the friction cone),False,not lifted,4,0.0,0.0,-0.3,150.3,0.0,3.4,7.7,0.5
+bottle,f0296ef0a4604b8195f7361320bfaa7a,4-finger,rack,4-finger,7,4,751,1100,0.575,False,a pair closes on surfaces that are not opposite (outside the friction cone),False,not lifted,3,0.0,0.0,-0.4,150.4,0.0,2.6,8.41,0.5
+bottle,f0296ef0a4604b8195f7361320bfaa7a,4-finger,rack,4-finger,9,5,751,1100,0.562,False,a pair closes on surfaces that are not opposite (outside the friction cone),False,not lifted,2,0.0,0.0,-0.4,150.4,0.0,9.7,7.97,0.5
+bottle,f0296ef0a4604b8195f7361320bfaa7a,4-finger,rack,4-finger,10,6,751,1100,0.561,False,a pair closes on surfaces that are not opposite (outside the friction cone),False,not lifted,3,0.0,0.0,0.0,150.0,0.0,7.8,7.72,0.5
+bottle,f0296ef0a4604b8195f7361320bfaa7a,4-finger,rack,4-finger,12,7,751,1100,0.551,False,a pair closes on surfaces that are not opposite (outside the friction cone),False,not lifted,4,0.0,0.0,-0.7,150.7,0.0,0.4,7.96,0.5
+bottle,f0296ef0a4604b8195f7361320bfaa7a,4-finger,rack,4-finger,13,8,751,1100,0.546,False,a pair closes on surfaces that are not opposite (outside the friction cone),False,not lifted,4,0.0,0.0,-0.3,150.3,0.0,0.8,7.91,0.5
+bottle,f0296ef0a4604b8195f7361320bfaa7a,4-finger,rack,4-finger,15,9,751,1100,0.545,False,a pair closes on surfaces that are not opposite (outside the friction cone),False,not lifted,4,0.0,0.0,-0.2,150.2,0.0,8.5,7.75,0.5
+bottle,f0296ef0a4604b8195f7361320bfaa7a,4-finger,rack,4-finger,21,10,751,1100,0.523,False,a pair closes on surfaces that are not opposite (outside the friction cone),False,not lifted,4,0.0,0.0,-0.6,150.6,0.0,0.3,7.33,0.5
+bottle,f0296ef0a4604b8195f7361320bfaa7a,4-finger,rack,2-finger,1,1,142,200,0.948,False,a pair closes on surfaces that are not opposite (outside the friction cone),False,not lifted,2,6.1,3.4,-1.7,151.8,,0.4,3.85,0.5
+bottle,f0296ef0a4604b8195f7361320bfaa7a,4-finger,rack,2-finger,2,2,142,200,0.944,True,,False,not lifted,2,13.3,11.7,-4.4,156.9,,0.6,4.26,0.5
+bottle,f0296ef0a4604b8195f7361320bfaa7a,4-finger,rack,2-finger,3,3,142,200,0.942,False,a pair closes on surfaces that are not opposite (outside the friction cone),False,pushed on approach,0,23.3,11.9,,,,,,0.5
+bottle,f0296ef0a4604b8195f7361320bfaa7a,4-finger,rack,2-finger,4,4,142,200,0.933,True,,False,pushed on approach,0,15.2,9.4,,,,,,0.5
+bottle,f0296ef0a4604b8195f7361320bfaa7a,4-finger,rack,2-finger,5,5,142,200,0.925,True,,False,pushed on approach,0,43.6,28.0,,,,,,0.5
+bottle,f0296ef0a4604b8195f7361320bfaa7a,4-finger,rack,2-finger,6,6,142,200,0.92,False,a pair closes on surfaces that are not opposite (outside the friction cone),False,pushed on approach,0,20.7,11.7,,,,,,0.5
+bottle,f0296ef0a4604b8195f7361320bfaa7a,4-finger,rack,2-finger,7,7,142,200,0.917,False,a pair closes on surfaces that are not opposite (outside the friction cone),False,not lifted,2,6.1,4.5,0.1,150.1,,4.7,2.97,0.5
+bottle,f0296ef0a4604b8195f7361320bfaa7a,4-finger,rack,2-finger,8,8,142,200,0.916,True,,False,pushed on approach,0,16.5,12.5,,,,,,0.5
+bottle,f0296ef0a4604b8195f7361320bfaa7a,4-finger,rack,2-finger,9,9,142,200,0.912,True,,False,not lifted,2,8.8,11.0,-4.9,155.8,,5.6,1.02,0.5
+bottle,f0296ef0a4604b8195f7361320bfaa7a,4-finger,rack,2-finger,10,10,142,200,0.91,True,,False,not lifted,2,6.6,5.6,-1.6,151.7,,0.4,4.15,0.5
+pizza,9e0e5fd9d8c149f894c988817ba80a90,2-finger,rack,4-finger,277,1,1,560,0.553,False,a pair closes on surfaces that are not opposite (outside the friction cone),False,not lifted,4,0.0,0.0,0.0,150.0,0.0,15.5,8.0,0.05
+pizza,9e0e5fd9d8c149f894c988817ba80a90,2-finger,rack,2-finger,139,1,3,200,0.684,True,,False,not lifted,2,0.0,0.0,-0.0,150.0,,16.2,3.85,0.05
+pizza,9e0e5fd9d8c149f894c988817ba80a90,2-finger,rack,2-finger,148,2,3,200,0.576,False,only 0 of 2 fingers reach the object,False,no contact,0,0.0,0.0,,,,0.0,0.0,0.05
+pizza,9e0e5fd9d8c149f894c988817ba80a90,2-finger,rack,2-finger,159,3,3,200,0.403,True,,False,not lifted,2,0.0,0.0,0.0,150.3,,13.1,3.85,0.05

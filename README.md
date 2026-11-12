@@ -1,73 +1,68 @@
-# Grasping with a fin-ray gripper
+# Fin-ray gripper: pick the fingers, plan the grasp, read the force
 
-Three stages.
+Our gripper has four soft TPU fin-ray fingers in a cross, closed together by one screw-driven rack.
+Removing two opposite fingers turns it into a 2-finger gripper. The project answers three questions
+for it, one stage each, and every stage is one notebook.
+
+| stage | notebook | question | result |
+|---|---|---|---|
+| 1 | [`stage1_gripper/stage1_pick_gripper.ipynb`](stage1_gripper/stage1_pick_gripper.ipynb) | 2 or 4 fingers for this object? | a fine-tuned vision-language model (Qwen3-VL-2B + LoRA) picks right **94.6%** of the time (balanced accuracy, 362 test objects) and finds **16 of 16** objects that need 4 fingers among 50 real scans |
+| 2.1 | [`stage2_grasp/stage2_1_get_grasps.ipynb`](stage2_grasp/stage2_1_get_grasps.ipynb) | where should the gripper grasp? | 4-finger grasps built from two GraspGenX 2-finger pinches at 90° and a width check: **46%** of the top-10 grasps close validly on the gripper's CAD (0% before), and 15 of 16 objects get a valid grasp. With stage 1's picks, **88%** of the 50 real scans get a valid grasp |
+| 2.2 | [`stage2_grasp/stage2_2_check_in_simulation.ipynb`](stage2_grasp/stage2_2_check_in_simulation.ipynb) | will the grasp hold? | PyBullet with a bending finger (base held in the clamp, contact side bends and wraps like the beam model of the TPU finger), squeezing 2× the bench force, friction fitted to the bench pull-out tests (9% error): on six light objects **58%** of 4-finger and **23%** of 2-finger grasps survive a 15 cm lift and a shake. Two fingers pinch with the soft fingertips and lose the object |
+| 3 | [`stage3_force/stage3_force_model.ipynb`](stage3_force/stage3_force_model.ipynb) | how hard is it squeezing? | a two-part ResNet-18 (three training runs averaged) reads the grip force from a camera image of the finger: **0.94 N** mean error on unseen objects (1.74 N for always guessing the average, 1.56 N for frozen DINOv2 + ridge), 70% of frames within 1 N |
+
+The full write-up is [`report/report.pdf`](report/report.pdf), 10 pages.
+
+**Stage 3 data.** One highlighter recording (clip 6) is left out: its sensor read 0 N throughout although the finger clearly squeezed the object.
+
+## Layout
 
 ```
-stage 1   object views  +  gripper configurations (2- and 4-finger)
-          ──► VLM ──►  which configuration to use
-
-stage 2   that configuration  +  object point cloud
-          ──► GraspGenX (4 fingers: two composed 2-finger pinches) ──►  6-DOF grasps
-          ──► closed with the real gripper (STLs) ──►  the valid ones
-
-stage 3   camera image of the finger  +  the SEN0704 tactile sensor
-          ──► fine-tuned CNN ──►  grip force from the image alone
+stage1_gripper/   stage1_pick_gripper.ipynb      results/  adapter/ (the fine-tuned LoRA weights)
+stage2_grasp/     stage2_1_get_grasps.ipynb      results/  (videos/ holds the simulation videos)
+                  stage2_2_check_in_simulation.ipynb
+stage3_force/     stage3_force_model.ipynb       results/
+report/           report.pdf, report.html, figures/
+data/             inputs and saved intermediate files (not in git, see below)
+GraspGenX/        NVIDIA's grasp planner, an upstream clone (not in git)
 ```
 
-The gripper is ours: four fin-ray fingers in a cross, driven together by a rack.
-**Remove two opposing fingers and it is the 2-finger gripper**: same body, same fingers, same
-travel. That is the only choice stage 1 makes.
+Each notebook explains each step in plain words, then runs the code and shows its plots right
+after it. With `RECOMPUTE = False` (the default) it loads the saved results from `data/` and the
+`results/` folders and finishes in under a minute. With `RECOMPUTE = True` it redoes everything
+from the raw data:
 
-| | |
+| stage | recompute time |
 |---|---|
-| [`stage1_gripper/`](stage1_gripper) | the VLM decision, its labels, fine-tuning |
-| [`stage2_grasp/`](stage2_grasp) | GraspGenX, both configurations, and the real-gripper check |
-| [`stage3_force/`](stage3_force) | tactile sensor calibration, marker tracking, force from the finger image |
-| `data/gripper/` | the gripper itself: STLs, the swept-volume boxes (`params_*.json`), and `description.md`, the description the first selector was shown |
-| `data/objaverse/`, `data/ycb/` | meshes and real-world scale factors (not tracked) |
-| `papers/` | the papers this is built on |
+| stage 1 | ~2 h (rendering, VLM scoring, LoRA training) |
+| stage 2.1 | ~15 min |
+| stage 2.2 | ~1 h (beam model, friction fit, grasp tests, videos) |
+| stage 3 | ~2.5 h (three training runs per held-out object) |
 
-## Results
+## Running
 
-| | before | after |
+| notebook | Jupyter kernel / conda env | main packages |
 |---|---|---|
-| stage 1, which gripper | 95.6% accuracy, **0% recall on 4-finger** (0 of 3): the same answer for every object | **94.6% balanced accuracy, 91.7% 4-finger recall** (44 of 48); 16 of 16 on real scans never trained on |
-| stage 2, 4 fingers | **0% reach**: GraspGenX stops short of every object | **45%** of top-10 grasps valid on the objects stage 1 sends to 4 fingers; 15 of 16 get a valid grasp |
-| stage 2, 2 fingers | 84% reach, by a metric that never touched the real fingers | 76% valid on round objects, 30% on the rest; 44 of 50 objects get a valid grasp |
-| both stages together | worked only because stage 1 never chose 4 fingers | 86% of 50 real-scanned objects get a valid grasp, with 38% sent to 4 fingers |
-| stage 2, physics simulation | | PyBullet, 8 Objaverse objects, top 10 grasps: **88%** held with 4 fingers, 85% with 2; the heavy round bottle 8/10 vs 1/10 |
-| stage 3, force from the camera | from the 6 markers: 1.75 N error on unseen objects, no better than always predicting the average (1.70 N) | **1.14 N** with a ResNet-18 fine-tuned on the finger images; follows the force curve on every object (Spearman 0.60) but reads low above ~3 N |
+| stage 1 | `mlxvlm` | mlx-vlm (Qwen3-VL-2B-Instruct-4bit), trimesh, usd-core |
+| stage 2.1, 2.2 | `graspgenx` | GraspGenX (CPU only: MPS gives wrong numbers), pybullet, trimesh, python-fcl, usd-core, scikit-image |
+| stage 3 | `python3` (base) | torch + torchvision (MPS), opencv, scikit-learn |
 
-**Stage 1 was reading the wrong output.** The VLM's generated answer was constant, but its logits
-were not. Four fixes:
-- read the decision from the logits, with a threshold set on validation data;
-- train on that decision alone, with the rare class weighted up;
-- show the model a view down the object's long axis, where the label is measured;
-- evaluate on 362 + 50 objects instead of 68.
-
-A linear probe on the frozen model already reaches 92%, so the information was in the image
-features all along.
-
-**Stage 2 was describing the wrong gripper.** GraspGenX knows a gripper only as a swept box, and
-none of the grippers it was trained on closes along two axes. So four fingers are planned as two
-2-finger pinches at 90°. GraspGenX's own discriminator scores each pinch, and a width check
-enforces that one rack drives both pairs. Every grasp is then closed with the real gripper,
-assembled from the STLs. That check also showed the old box did not match the fingers, which form
-a V, and that the old "reach" numbers came from that box, not from the gripper.
-
-Both are documented in the stage READMEs, with what the fixes do not show: the labels are our
-rule, and the grasp check is geometry, not physics.
-
-## Running it
-
-GraspGenX and MLX cannot share an environment: GraspGenX pins numpy 1.26.4. Everything touching
-the VLM runs in the `mlxvlm` env, everything else in `graspgenx`. GraspGenX itself is an upstream
-clone, gitignored. The patch makes it run on CPU, because MPS is numerically wrong for this model.
+GraspGenX and MLX cannot share an environment, because GraspGenX pins numpy 1.26.4. To set up
+GraspGenX:
 
 ```bash
 git clone https://github.com/NVlabs/GraspGenX.git
 cd GraspGenX && git apply ../data/gripper/graspgenx-mac-device.patch && pip install -e .
 ```
 
-The commands for each stage are at the end of its README. On this 16 GB Mac, run the heavy jobs
-(VLM training, GraspGenX evaluation) one at a time.
+## Data (`data/`, kept locally)
+
+| folder | what | used by |
+|---|---|---|
+| `gripper/` | the CAD (`body.stl`, `clamp.stl`, `finger.stl`), GraspGenX's gripper boxes (`params_*.json`), the bench tests (`bench_tests.json`), the finger's beam model (`finray_stiffness.json`) and the bending finger fitted to it (`finray_chain.json`) | 2.1, 2.2 |
+| `objaverse/` | Objaverse meshes with real-world scales and names (1,446 used in stage 1, 8 in stage 2.2) | 1, 2.2 |
+| `object_views/` | the three grey views of each object that the stage-1 model sees | 1 |
+| `ycb/`, `gso/` | the 50 real scanned objects: 26 YCB meshes and 24 Google Scanned Objects (USD) | 1, 2.1 |
+| `grasp_eval/` | every planned grasp and its check, per object | 2.1 |
+| `sim/` | the 8 simulation objects, their planned grasps and the gripper URDFs | 2.2 |
+| `force_sensor/` | 10 screen recordings of the gripper camera and the tactile sensor, plus the frame table and saved predictions | 3 |

@@ -1,0 +1,8 @@
+{
+  "note": "Bench tests of the real fin-ray gripper (TPU fingers). grasp_strength: the 4-finger gripper's total grasp strength. pull_out: a spring scale pulls the held object out of the grasp; the average reading when it slips, in N.",
+  "grasp_strength_N": {"4-finger": 3.848},
+  "pull_out_N": {
+    "4-finger": {"bottle": 1.93, "wooden cube": 1.77},
+    "2-finger": {"bottle": 1.08, "wooden cube": 0.70}
+  }
+}

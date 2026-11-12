@@ -1,27 +1,22 @@
-# ── Data — kept local, don't commit ─────────────────────────────────────────
-# data/objects           : phone videos of the test objects
-# data/objaverse         : GraspGen's Objaverse meshes, scales, annotations, splits
-# data/ycb               : YCB meshes, downloaded by stage2_grasp.ipynb
-# data/gripper/*.stl     : gripper CAD meshes
-# data/forceSensor       : screen recordings of the gripper camera + SEN0704 grid, and what
-#                          stage3_force/scripts makes from them: crops/, qc/, frames.csv
-# selected_objects       : Isaac Sim USD assets for graspgenx_selected_objects.py
-# The gripper's small config files stay tracked: the notebooks, the scripts and
-# the GraspGenX setup below read them directly.
+# ── Data: kept locally, not in git ──────────────────────────────────────────
+# data/objaverse      Objaverse meshes, scales and names (stage 1, stage 2.2)
+# data/object_views   the three grey views per object the stage-1 model sees
+# data/ycb, data/gso  the 50 real scanned objects (YCB meshes, Google Scanned Objects as USD)
+# data/grasp_eval     every planned grasp and its check, per object (stage 2.1)
+# data/sim            simulation objects, their planned grasps and the gripper URDFs (stage 2.2)
+# data/force_sensor   the screen recordings and what stage 3 extracts from them
+# data/gripper        the gripper: CAD (STL) kept local; its small JSON files are tracked
 data/*
 !data/gripper/
 data/gripper/*
 !data/gripper/*.json
-!data/gripper/*.md
 !data/gripper/*.patch
-selected_objects/
-robobrain_dataset_summary.csv
 *.npz
 *.npy
 *.pkl
 *.h5
 
-# ── Videos ──────────────────────────────────────────────────────────────────
+# ── Videos: only the final simulation videos are tracked ────────────────────
 *.mov
 *.MOV
 *.mp4
@@ -29,19 +24,21 @@ robobrain_dataset_summary.csv
 *.avi
 *.mkv
 *.webm
+!stage2_grasp/results/videos/*.mp4
 
-# ── GraspGenX upstream clone (~3.6 GB with checkpoints, has its own .git) ───
-#   git clone https://github.com/NVlabs/GraspGenX.git
-#   cd GraspGenX && git apply ../data/gripper/graspgenx-mac-device.patch
-#   pip install -e .      # checkpoints auto-download on first import
+# ── GraspGenX upstream clone (~3.6 GB with checkpoints, its own .git) ───────
 GraspGenX/
 
-# ── LoRA adapters (~100 MB) — retrain with finetune_selector.ipynb ──────────
+# ── The fine-tuned LoRA adapter (stage1_gripper/adapter) ────────────────────
 *.safetensors
 
-# ── Python / scratch ───────────────────────────────────────────────────────
+# ── Local tools and scratch ────────────────────────────────────────────────
+.claude/
+scheduled_tasks.lock
 __pycache__/
-*.py[cod]
 .ipynb_checkpoints/
 .DS_Store
 *.log
+
+# ── VGGT 3D reconstruction notebook (run on the GPU machine, not part of this repo) ──
+v4_vggt_3d_pointcloud_reconstruction (1).ipynb
