@@ -315,7 +315,7 @@ To run them again you need three things that are not in this repository:
 | Notebooks | Where they run |
 |---|---|
 | 1, 2.1, 3.0 | a GPU machine (RoboBrain 2.5 and VGGT; we used an RTX 4070 SUPER) |
-| 3.1 | a GPU machine (PointNet training; we used the lab server) |
+| 3.1 | a GPU machine (PointNet training) |
 | 2.0, 3.2, 4 | a laptop, Python 3 with PyTorch, OpenCV and pandas |
 | 2.2, 2.3 | a laptop, in a separate `graspgenx` environment (GraspGen-X, PyBullet) |
 
