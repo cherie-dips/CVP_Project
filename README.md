@@ -1,131 +1,324 @@
-# Fin-ray gripper: pick the fingers, plan the grasp, read the force
+# Vision-based grasping with a reconfigurable fin-ray gripper
 
-Our gripper has four soft TPU fin-ray fingers in a cross, closed together by one screw-driven rack.
-Removing two opposite fingers turns it into a 2-finger gripper. The project works in four
-stages: choose the fingers (1), plan grasps and check them in simulation (2), pick the best grasp and set the grip
-force, tested on the real gripper (3), and, as an addition, read the grip force from a camera (4). It uses our own dataset of **31 everyday objects** (`final_data/`, kept on our computers, not in this repository): each one filmed
-on a square board, weighed, tried with the real gripper with 2 and with 4 fingers, and squeezed by a
-finger with markers above a tactile force sensor.
+Our gripper has four soft fin-ray fingers that one screw closes together. Removing two opposite fingers turns it
+into a 2-finger gripper. For each new object, this project decides from camera images which fingers to use, where
+to grasp and how hard to squeeze. It is tested on 31 everyday objects.
 
-| stage | notebook | question | result |
+<p align="center"><img src="figures/pipeline.png" width="900"></p>
+
+Each box in the diagram is one step with its inputs (green). The arrows name what a step passes on.
+
+| Stage | Question | Method | Main result |
 |---|---|---|---|
-| 1 | [`stage1_gripper/code/robobrain_gripper_eval.ipynb`](stage1_gripper/code/robobrain_gripper_eval.ipynb) | 2 or 4 fingers for this object? | RoboBrain 2.5 (`BAAI/RoboBrain2.5-4B`, zero-shot) sees one photo of the object, its measured weight and a description of the gripper, and answers 2 fingers, 4 fingers or neither: its answer is a gripper that really holds the object for **24 of 31** objects (77.4%). It chooses 4 fingers for 28 of them, so it scores the same as always choosing 4 fingers |
-| 2.0 | [`stage2_grasp/stage2_0_objects_from_video.ipynb`](stage2_grasp/stage2_0_objects_from_video.ipynb) | what is the object, in 3D and in metres? | 35 photos per video → VGGT → the object cut out of its scene and closed into a mesh; the board ties every scene to one real size (0.7% median disagreement between scenes), and the paperback comes out within 1% of its size |
-| 2.1 | [`stage2_grasp/stage2_1_vggt_pointcloud.ipynb`](stage2_grasp/stage2_1_vggt_pointcloud.ipynb) | the scene in 3D, from photos only | VGGT-1B (Meta) turns 30 of each video's 35 photos into a coloured point cloud of the whole scene (`cloud.ply`, 0.7 to 3.5 million points), on an RTX 4070 SUPER; stage 2.0 then finds the board in it and cuts the object out |
-| 2.2 | [`stage2_grasp/stage2_2_get_grasps.ipynb`](stage2_grasp/stage2_2_get_grasps.ipynb) | where should the gripper grasp? | every GraspGenX grasp closed on the gripper's CAD and checked against the table: the 2-finger planner gives a usable grasp for **23 of 31** objects, our 4-finger planner (two pinches at 90° + a width check) for **9**, GraspGenX's own 4-finger box for none |
-| 2.3 | [`stage2_grasp/stage2_3_check_in_simulation.ipynb`](stage2_grasp/stage2_3_check_in_simulation.ipynb) | will the grasp hold? | PyBullet with fingers that bend like the printed ones (hinged at the ribs, springs from a beam model of the TPU finger), friction fitted to the bench (8% error), the objects' real weights: 4 fingers hold **31%** of the tested grasps (19 of 31 objects), 2 fingers **23%** (15 objects); the simulation agrees with the real gripper on 22 (4 fingers) and 21 (2 fingers) of 31 objects |
-| 3.0 | [`stage3_force/stage3_0_pick_best_grasp.ipynb`](stage3_force/stage3_0_pick_best_grasp.ipynb) | which of the top 10 grasps? | RoboBrain 2.5 sees each object's top-10 grasps (`top10_grasps/`) with its own stage 1 notes on material, friction, shape and weight, and picks the grasp most likely to hold; with the gripper stage 1 chose, its pick holds in simulation for **12 of 31** objects (38.7%), against 10 for GraspGen-X's top grasp and 18 where any of the 10 holds |
-| 3.1 | [`stage3_force/stage3_1_pointnet_weight.ipynb`](stage3_force/stage3_1_pointnet_weight.ipynb) | what does the object weigh, from its point cloud? | a PointNet with size features predicts the object's density, so weight = density × hull volume; trained on 44 YCB objects (written for the lab server, where it ran). Within a factor of 2 for **73%** of the YCB objects in cross-validation, and for **12 of 31** of our objects (39%; within a factor of 3 for 18; always answering 54 g: 20). Its weights, copied to `results/3.1_pointnet_weight/pointnet_weight_predictions.csv`, set the target force of stage 3.2 |
-| 3.2 | [`stage3_force/stage3_2_target_force_hardware_test.ipynb`](stage3_force/stage3_2_target_force_hardware_test.ipynb) | how hard should it squeeze, and does that lift the object? | the target force per finger is the PointNet weight × g (F = m g): 0.70 N for the median object, at most 4.3 N. Hardware test on the real gripper: closed until the tactile sensor read the target force, it lifted **3 of 3** objects (marker, tape roll, duster; three photos) |
-| 4 | [`stage4_force_estimation/stage4_force_model.ipynb`](stage4_force_estimation/stage4_force_model.ipynb) | can a camera read the squeeze, in place of the sensor? | a two-part ResNet-18 (three training runs averaged) reads the grip force from a camera image of the finger: **0.81 N** mean error on objects it never saw (1.78 N for always guessing the average), 72% of frames within 1 N. Its last step replays a stop rule on the recordings with the target forces of stage 3.2: the squeeze ends at **1.4 N** on average instead of 4.9 N, and the stop is good in 14 of 34 squeezes. This stop has not run on the real gripper yet |
+| 1 | Which fingers? | RoboBrain 2.5 (vision-language model) | right for 24 of 31 objects |
+| 2 | Where to grasp? | VGGT, GraspGen-X, PyBullet simulation | a grasp holds for 19 of 31 objects (4 fingers) |
+| 3 | Which grasp, and how hard? | RoboBrain 2.5, PointNet, F = m g, tactile sensor | the real gripper lifted 3 of 3 objects |
+| 4 (extra) | Can a camera read the force? | ResNet-18 | 0.81 N average error on unseen objects |
 
-## Layout
+## The gripper and the objects
 
-```
-in this repository
-stage1_gripper/           code/robobrain_gripper_eval.ipynb     results/robobrain_stage1_results.csv (RoboBrain's answers),
-                                                                robobrain_accuracy.png
-stage2_grasp/             stage2_0_objects_from_video.ipynb     results/2.0_objects_from_video/
-                          stage2_1_vggt_pointcloud.ipynb        results/2.1_vggt_pointcloud/  (the point-cloud collage)
-                          stage2_2_get_grasps.ipynb             results/2.2_get_grasps/
-                          stage2_3_check_in_simulation.ipynb    results/2.3_check_in_simulation/  (videos/: the simulation videos)
-stage3_force/             stage3_0_pick_best_grasp.ipynb        results/3.0_pick_best_grasp/  (RoboBrain's grasp picks)
-                          stage3_1_pointnet_weight.ipynb        results/3.1_pointnet_weight/  (the weights it predicts)
-                          stage3_2_target_force_hardware_test.ipynb
-                                                                results/3.2_target_force_hardware_test/  (target forces, the hardware test)
-stage4_force_estimation/  stage4_force_model.ipynb              results/  (model/, the force model's weights, is kept locally)
-
-kept on our computers, not in git (the notebooks read them)
-final_data/               the dataset (see below)
-data/gripper/             the gripper: its CAD (body, clamp and finger as STL files), the bench tests and the finger
-                          model (read by stages 2.2 and 2.3), and the patch that lets GraspGenX run on a Mac
-GraspGenX/                NVIDIA's grasp planner, an upstream clone
-```
-
-Every notebook is saved with its outputs, so its results can be read here without the dataset; running a notebook again
-needs `final_data/` (and `data/gripper/` for stages 2.2 and 2.3). The stage 2, 3.2 and 4 notebooks explain each step in plain words, then run the code and show its plots right
-after it. With `RECOMPUTE = False` (the default) a stage 2 or stage 4 notebook loads the saved results from `final_data/` and the
-`results/` folders and finishes in a minute or two. With `RECOMPUTE = True` it redoes everything
-from the raw data. The stage 1, 2.1 and 3.0 notebooks ran on a GPU machine (see [Stage 1](#stage-1-robobrain-25)), and the PointNet weight notebook (3.1) on the lab server: these four show their saved outputs and are not re-run here.
-
-| notebook | kernel / conda env | main packages | recompute time |
-|---|---|---|---|
-| stage 1 | `python3` on an NVIDIA GPU | transformers 4.57.1, bitsandbytes, qwen-vl-utils (RoboBrain2.5-4B in 4-bit, ~3 GB of GPU memory) | run on an RTX 4070 SUPER |
-| stage 2.0 | `python3` (base) | OpenCV, scikit-learn, scikit-image, trimesh | ~15 min (VGGT is stage 2.1) |
-| stage 2.1 | `python3` on an NVIDIA GPU (12 GB or more) | VGGT (`facebookresearch/vggt`, VGGT-1B), torch, trimesh, scipy | run on an RTX 4070 SUPER |
-| stage 2.2 | `graspgenx` | GraspGenX (CPU only: MPS gives wrong numbers), trimesh, python-fcl | ~4 min |
-| stage 2.3 | `graspgenx` | pybullet, GraspGenX, trimesh, python-fcl, scikit-image | ~40 min (planning, grasp tests, videos) |
-| stage 3.0 | `python3` on an NVIDIA GPU | transformers 4.57.1, bitsandbytes, qwen-vl-utils (RoboBrain2.5-4B in 4-bit) | run on an RTX 4070 SUPER |
-| stage 3.1 | `python3` on an NVIDIA GPU | torch, trimesh, scipy, scikit-learn, OpenCV; downloads the YCB models | run on the lab server (5-fold cross-validation and the final model, 200 epochs each) |
-| stage 3.2 | `python3` (base) | pandas, OpenCV, matplotlib | a few seconds |
-| stage 4 | `python3` (base) | torch + torchvision (MPS), OpenCV | ~2 h (reading the recordings, three training runs per group of objects, the final model) |
-
-Run the notebooks in this order the first time: 2.0's step 1 (the photos), 2.1 on a GPU (VGGT's clouds), the rest of
-2.0, then 2.2 → 2.3 → 3.0 (on a GPU); 3.1 (on a GPU), then 3.2; and stage 4 on its own (its last step reads the target forces saved by 3.2). Stage 2.2 reads stage 1's
-answers from `stage1_gripper/results/robobrain_stage1_results.csv`. GraspGenX pins numpy 1.26.4, so it gets its
-own environment. To set up GraspGenX:
-
-```bash
-git clone https://github.com/NVlabs/GraspGenX.git
-cd GraspGenX && git apply ../data/gripper/graspgenx-mac-device.patch && pip install -e .
-```
-
-## The dataset (`final_data/`, kept locally)
-
-| folder | what | made by |
-|---|---|---|
-| `stage1_raw/` | photos of the objects on the kitchen scale | the team |
-| `stage1_final/` | `stage1_ground_truth.csv`: did the real gripper hold each object with 2 fingers / with 4? `stage1_object_weights.csv`: the weights. `images/`: one photo per object, the photo RoboBrain is shown (listed with each object's weight in `images.csv`) | the team |
-| `stage2_raw/` | one phone video per object (31), and `images/<object>/1.png … 35.png`, the photos VGGT (stage 2.1) was run on | the team; stage 2.0 |
-| `stage2_final/` | `pointcloud/<object>/`: `cloud.ply` (VGGT's scene), `object.ply` (the object cut out, in metres), `mesh.obj` (solid), `grasps.npz` (planned grasps); `board/` (the board measured in every scene), `objects.csv`, `summary.csv` (VGGT's log), `top10_grasps/<object>/<n>_fingers/` (the up to 10 grasps clear of the table that stage 2.3 tests: pose, contact points, and an image per grasp with the object's photo, for asking an LLM; `index.csv` lists them with the simulation's outcome), `simulation/` (planned grasps, collision shapes, the gripper's URDFs) | stages 2.1 (VGGT), 2.0, 2.2, 2.3 (`top10_grasps/` is read by 3.0) |
-| `stage3_raw/` | `hardware_test/`: three phone photos of the hardware test of 13 December (the gripper holding the lifted object in front of the screen that shows the sensor reading) | the team |
-| `stage4_raw/` | 27 screen recordings: the gripper camera and the tactile sensor app, side by side | the team |
-| `stage4_final/` | one row per video frame (`frames.csv`: sensor grid, force, markers), the finger crops the model reads, and the saved predictions | stage 4 |
-
-The dataset is kept on our computers and is not in git.
-
-## Stage 1: RoboBrain 2.5
-
-`stage1_gripper/code/robobrain_gripper_eval.ipynb` asks RoboBrain 2.5 (`BAAI/RoboBrain2.5-4B`, no fine-tuning) to
-choose the configuration for each object. For every object it gets one photo (`final_data/stage1_final/images/`),
-the measured weight and a description of the gripper (its opening, finger size, measured grip forces), and answers
-`parallel_2f`, `multi_4f` or `none` with its reasons. The answer counts as correct when the real gripper held the
-object with that configuration (`stage1_ground_truth.csv`), or for `none` when it held it with neither.
-To run it again, put `images/` (or a zip of it), `stage1_object_weights.csv` and `stage1_ground_truth.csv` next to
-the notebook on a GPU machine; it writes `robobrain_outputs/robobrain_stage1_results.csv`, saved here in
-`stage1_gripper/results/`.
-
-| ground truth | objects | RoboBrain correct |
-|---|---|---|
-| both configurations hold it | 18 | 18 |
-| only 4 fingers | 6 | 5 (wrong: the pliers, sent to 2 fingers) |
-| only 2 fingers | 5 | 1 (the paint brush; the book, both container photos and the duster went to 4 fingers) |
-| neither | 2 | 0 (it never answers `none`: the mirror ball and the plate went to 4 fingers) |
-| **all** | **31** | **24 (77.4%)**; always 4 fingers: 24 (77.4%), always 2 fingers: 23 (74.2%) |
-
-Its confidence is 0.80 to 0.95 for every answer and no higher when it is right.
-
-## Stage 3.0: RoboBrain picks the grasp
-
-`stage3_force/stage3_0_pick_best_grasp.ipynb` gives RoboBrain 2.5 (the same model as stage 1, 4-bit), for each
-object and gripper, the overview image of its up to 10 grasps (`top10_grasps/<object>/<n>_fingers/all_grasps.png`),
-its own stage 1 notes (object, shape, material, friction, size) with the measured weight, the gripper description, and
-a table of the candidates (GraspGenX score, approach angle, contact heights, finger span, the planner's check). It
-answers with the grasp most likely to hold and a ranking. Whether each grasp held in stage 2.3's simulation
-(`index.csv`) is never shown to it; it is only used to score the pick. Like stage 1, it ran on a GPU machine with
-`top10_grasps.zip` and `robobrain_outputs/robobrain_stage1_results.csv` next to it. Its results are in
-`stage3_force/results/3.0_pick_best_grasp/`: `robobrain_best_grasps.csv` (the pick for each object with the
-gripper stage 1 chose, its simulation outcome, GraspGenX's top grasp's outcome and the pose to send to the robot),
-`robobrain_vs_graspgenx.csv` (the scores below, for both grippers too) and `robobrain_chosen_grasps.png`.
-
-| with stage 1's gripper (31 objects) | grasp held in simulation |
+| The gripper | The objects |
 |---|---|
-| RoboBrain's pick | **12 (38.7%)** |
-| GraspGenX's top-scored grasp | 10 (32.3%) |
-| a random one of the candidates (expected) | 10.6 (34.1%) |
-| at least one of the candidates (the best any picker can do) | 18 (58.1%) |
+| <img src="figures/gripper.jpg" width="380"> | <img src="figures/objects.jpg" width="520"> |
 
-Over all 62 lists (both grippers) its pick holds in 30.6%, GraspGenX's top grasp in 27.4% and a random one in 30.0%.
-It picks GraspGenX's top grasp in 40 of the 62 lists, so most of its gain is a few objects: it finds a grasp that holds
-where the top one fails for the 2-finger flat acrylic X and the 4-finger cardboard cone and wooden triangle, and loses
-the 2-finger marker. Its confidence is 0.80 to 0.90 for each of the 31 final picks, held or not.
+- **Gripper.** Four identical fin-ray fingers, 3D-printed in soft TPU and arranged in a cross. Each finger is
+  85 mm long and bends when it presses on an object. One screw drives a rack that turns all fingers together.
+  Fully open, the fingertips are 148 mm apart. It has two configurations: 4 fingers, or 2 fingers with two
+  opposite fingers removed.
+- **Objects.** 27 everyday objects, from a 3 g sponge to a 554 g steel mirror ball. Three were filmed in two
+  poses and two identical marbles were filmed separately, which gives 31 objects.
+- **What we recorded for each object:** a photo, the weight on a kitchen scale, a video on a square board, and
+  whether the real gripper held it with 2 fingers and with 4. Both configurations held 18 objects, only 4 fingers
+  held 6, only 2 fingers held 5, and neither held 2.
+
+## Stage 1: which fingers?
+
+**Input.** One photo of the object, its weight, and a text that describes the gripper.
+
+**Method.** RoboBrain 2.5 (`BAAI/RoboBrain2.5-4B`), a vision-language model, is used as it is, without any
+training. It answers with:
+
+- the configuration: 2 fingers, 4 fingers, or not graspable;
+- a description of the object: shape, material, surface friction (low, medium or high) and size. Stage 3 uses
+  this description.
+
+**Scoring.** The answer is right when the real gripper held the object with that configuration.
+
+| Method | Right | Accuracy |
+|---|---|---|
+| **RoboBrain 2.5** | 24 of 31 | 77.4% |
+| Always 4 fingers | 24 of 31 | 77.4% |
+| Always 2 fingers | 23 of 31 | 74.2% |
+
+RoboBrain chose 4 fingers for 28 objects and 2 fingers for 3, so it scores the same as always choosing 4.
+
+**Notebook.** `stage1_gripper/code/robobrain_gripper_eval.ipynb`
+
+## Stage 2: where to grasp?
+
+**Input.** A video of the object on a square board, and the configuration from Stage 1.
+
+**1. 3D reconstruction.** VGGT turns 30 frames of the video into a coloured point cloud of the scene. This cloud
+has no real scale, so we scale it until the board's side equals 0.303 m. We then cut out the object's points and
+close them into a mesh for the simulation.
+
+**2. Grasp generation.** GraspGen-X proposes grasps on the object's point cloud and gives each one a score.
+
+- For 2 fingers we use its 2-finger gripper model with our gripper's dimensions.
+- A 4-finger grasp combines two 2-finger grasps whose closing directions are 90° apart, one for each pair of
+  opposite fingers. We accept a pair only if the object's width differs by at most 20 mm between the two finger
+  pairs, a difference the fingers absorb by bending.
+- GraspGen-X ignores the table, so we remove grasps whose approach would hit it.
+- The 10 best remaining grasps are the candidate grasps.
+
+**3. Simulation test.** PyBullet tests whether each candidate grasp holds the object.
+
+- Each simulated finger is a chain of rigid segments joined by spring hinges, so it bends like the printed one.
+- The object has its measured weight. The friction coefficient between finger and object is μ = 0.8.
+- The gripper approaches, closes until each finger pushes with 1.92 N, lifts the object 15 cm and shakes it by
+  ±3 cm.
+- The grasp has **held** if the object is still in the gripper and has slipped less than 3 cm.
+
+**Results.** We tested up to 10 grasps per object with each configuration.
+
+| Configuration | Grasps that held | Objects with a grasp that held | Agrees with the real gripper |
+|---|---|---|---|
+| 4 fingers | 86 of 276 (31%) | 19 of 31 | 22 of 31 |
+| 2 fingers | 64 of 278 (23%) | 15 of 31 | 21 of 31 |
+
+In most failed grasps the object never left the table, and the heavier objects were the hardest to hold.
+
+<p align="center"><img src="figures/stage2_grasp_planning.jpg" width="520"></p>
+
+Top: the point cloud. Middle: a grasp that held. Bottom: that grasp in the simulation after the lift.
+
+**Notebooks.** `stage2_grasp/stage2_0_objects_from_video.ipynb` (cut-out and real size),
+`stage2_1_vggt_pointcloud.ipynb` (VGGT), `stage2_2_get_grasps.ipynb` (GraspGen-X),
+`stage2_3_check_in_simulation.ipynb` (PyBullet)
+
+## Stage 3: which grasp, and how hard?
+
+**Input.** The 10 candidate grasps and the point cloud from Stage 2, and the object's description from Stage 1.
+
+### 3.0 RoboBrain picks the best grasp
+
+GraspGen-X scores a grasp by geometry only. RoboBrain 2.5 therefore picks the grasp most likely to hold, using
+what it knows about the object. It receives a picture of the candidates, its own Stage 1 description (material,
+friction, shape, size) and a list of the candidates' properties, such as score and approach angle. It never sees
+the simulation's outcomes; they only score its pick.
+
+| Grasp chosen by | Objects whose grasp held in simulation |
+|---|---|
+| **RoboBrain 2.5** | 12 of 31 (38.7%) |
+| GraspGen-X top score | 10 of 31 (32.3%) |
+| A random candidate (expected) | 10.6 of 31 (34.1%) |
+| Any candidate (the upper limit) | 18 of 31 (58.1%) |
+
+The gain over the top-scored grasp is two objects. We also executed the picked grasp on the real gripper, held
+by hand, for 11 objects.
+
+| RoboBrain picks a grasp | Picked grasps on the real gripper |
+|---|---|
+| <img src="figures/grasp_choice.png" width="440"> | <img src="figures/real_gripper_grasps.jpg" width="440"> |
+| The object, the ten candidates (the pick in blue), and the pick closed on the object. | Three objects lifted with the grasp the pipeline chose. |
+
+### 3.1 PointNet predicts the weight
+
+The target force needs the object's weight. We predict it from the point cloud, so that no scale is needed.
+
+**Input.** 2,048 points of the object's point cloud with their colours. The points are centred and turned to the
+object's main axes, and keep their real size.
+
+**Network.** The PointNet encoder passes every point through three shared layers (64, 128 and 256 units) and
+pools the result over all points, by maximum and by mean. Six size features are appended: the object's length,
+width and height, the volume $`V`$ of the convex hull of its points, the volume of its bounding box, and the
+ratio of the two volumes. Three fully connected layers then predict the density $`\hat{\rho}`$, the object's mass
+per hull volume. The predicted weight is
+
+```math
+\hat{m} = \hat{\rho}\, V
+```
+
+The size comes from the geometry, and the network only learns how dense an object is (solid or hollow).
+
+**Training.** 44 objects of the YCB set, which gives a 3D model and a measured weight for each. 200 epochs, with
+a smooth L1 loss on the logarithm of the weight. During training each object is rescaled (its weight changes
+with the cube of the scale), a thin slice is cut off one side (the camera never sees the base), and small noise
+is added to points and colours. The prediction is the average over 16 random samples of the points.
+
+**Results.** On the YCB objects (five-fold cross-validation, each object predicted by a network that never saw
+it) the weight is within a factor of 2 for 32 of 44 objects (73%). On our 31 objects:
+
+| Method | Within ×2 | Within ×3 | Largest error |
+|---|---|---|---|
+| PointNet | 12 of 31 | 18 of 31 | ×12 |
+| Always 54 g (the middle weight) | 20 of 31 | 22 of 31 | ×18 |
+
+On our objects the fixed answer does better than PointNet. The network was trained on clean 3D models, while our
+point clouds come from a video.
+
+### 3.2 Target force and hardware test
+
+**Target force.** The target force per finger is the predicted weight times gravity:
+
+```math
+F^{*} = \hat{m}\, g \qquad (g = 9.81\ \text{m/s}^2)
+```
+
+For comparison, to hold an object of mass $`m`$ by friction alone, each of $`n`$ fingers must push with at
+least
+
+```math
+F_{\min} = \frac{m\, g}{n\, \mu} \qquad (\mu = 0.8)
+```
+
+For a correctly predicted weight, $`F^{*}`$ is $`n\mu`$ times $`F_{\min}`$: 1.6 times with 2 fingers and 3.2
+times with 4.
+
+**Hardware test.** A tactile sensor (6 × 6 pressure cells) sits on the contact side of one finger. We calibrated
+it with known weights from 40 g to 1.7 kg. The fitted line converts the sum $`S`$ of its 36 cells to newtons:
+
+```math
+F = 0.00208\, S + 0.323\ \text{N}
+```
+
+We close the real gripper on the object until the sensor reads $`F^{*}`$, and then lift the object.
+
+| Object | Measured weight (g) | Predicted weight (g) | Target force (N) | Sensor reading (N) | Lifted |
+|---|---|---|---|---|---|
+| Marker | 30.4 | 36.1 | 0.35 | 0.40 | yes |
+| Tape roll | 62.0 | 119.3 | 1.17 | 1.21 | yes |
+| Duster | 59.6 | 237.8 | 2.33 | 2.44 | yes |
+
+The gripper lifted and held **all three objects**. PointNet predicted more than the real weight for all three,
+so this test covers only target forces above $`F_{\min}`$.
+
+<p align="center"><img src="figures/hardware_test.jpg" width="430"></p>
+
+Top: the real gripper holds the lifted object. Bottom: the tactile sensor's reading at that moment.
+
+**Notebooks.** `stage3_force/stage3_0_pick_best_grasp.ipynb`, `stage3_1_pointnet_weight.ipynb`,
+`stage3_2_target_force_hardware_test.ipynb`
+
+## Stage 4 (extra): read the force from a camera
+
+The hardware test needs a tactile sensor on the finger. In this stage a camera learns to read the force instead.
+
+**Data.** A camera looks at the finger that carries the tactile sensor. Five markers on the finger show how it
+bends. We record camera and sensor together while the hand-held gripper grasps objects. In each frame, a
+224 × 224 px crop follows the finger. This gives 13,798 frames of 23 objects. The sensor is needed only for
+training and testing.
+
+**Network.** A ResNet-18, pretrained on ImageNet, reads the crop and gives two outputs: the probability $`p`$
+that the finger is touching the object, and the force $`f`$. The force estimate is
+
+```math
+\hat{F} = \begin{cases} f, & \text{if } p > 0.5 \\ 0, & \text{otherwise} \end{cases}
+```
+
+In 62% of the frames the finger is not touching. Asking the two questions separately keeps the estimate at zero
+before contact.
+
+**Training.** A frame is touching ($`y = 1`$) when the sensor reads more than 0.5 N. The contact output is
+trained with a weighted cross-entropy loss, where $`w`$ is the ratio of non-touching to touching frames:
+
+```math
+L_{\text{contact}} = -\left[\, w\, y \log p + (1 - y)\log(1 - p) \,\right]
+```
+
+The force output is trained on touching frames only, with the Huber loss on the error
+$`e = f - F_{\text{sensor}}`$ and threshold $`\delta = 1`$ N:
+
+```math
+L_{\text{force}} = \begin{cases} \tfrac{1}{2} e^{2}, & \text{if } |e| \le \delta \\ \delta \left( |e| - \tfrac{1}{2}\delta \right), & \text{otherwise} \end{cases}
+```
+
+Hard squeezes are rare, so frames in rarer force ranges get a larger weight. The total loss is
+
+```math
+L = L_{\text{contact}} + L_{\text{force}}
+```
+
+We train for 8 epochs with batch size 64, the AdamW optimiser and a peak learning rate of 3×10⁻⁴. Image colours
+are changed during training, so that the network cannot recognise an object by its colour, and small rotations,
+shifts and zooms are applied. Three networks with different random seeds are averaged.
+
+**Testing.** The 23 objects are split into five groups. Each group is tested with a model trained on the other
+four, so every object is tested by a model that never saw it.
+
+| Measure | ResNet-18 (ours) | Always the average force |
+|---|---|---|
+| Average error, all frames | 0.81 N | 1.78 N |
+| Average error, touching | 1.88 N | 2.45 N |
+| Average error, not touching | 0.16 N | 1.38 N |
+| Frames within 1 N | 72% | 15% |
+| Touching or not, called right | 87% | – |
+
+The estimate reads low on hard squeezes: about 2 N low when the sensor reads 4 to 8 N.
+
+| What the network sees | Force over time on unseen objects |
+|---|---|
+| <img src="figures/force_input.jpg" width="430"> | <img src="figures/force_traces.png" width="430"> |
+| The camera view, the crop the network reads, and four examples. | Black: the tactile sensor. Blue: the estimate from the camera. |
+
+**Stop rule.** While the gripper closes, the network estimates the force in every frame. The gripper stops at
+the first frame $`t`$ where the average of the last $`k = 5`$ estimates (1/6 s) reaches the target force:
+
+```math
+\frac{1}{k} \sum_{i=0}^{k-1} \hat{F}_{t-i} \;\ge\; F^{*}
+```
+
+This rule has **not run on the real gripper yet**. We replayed it on 34 recorded squeezes of 20 objects, which
+were made by hand without a force limit. A stop counts as good when the force at the stop is at least
+$`F_{\min}`$ and at most 1 N above $`F^{*}`$.
+
+| Measure | Stop at the target force | No force limit |
+|---|---|---|
+| Average force on the sensor | 1.42 N | 4.86 N |
+| Average force above the target | 0.45 N | 3.89 N |
+| Squeezes that end in the good range | 14 of 34 | 4 of 34 |
+
+The stop came too early in 11 squeezes, too late in 6, and never in 3.
+
+**Notebook.** `stage4_force_estimation/stage4_force_model.ipynb`
+
+## Limits
+
+- In Stage 1, RoboBrain chose 4 fingers for 28 of the 31 objects, so its accuracy equals always choosing 4.
+- The simulation uses one friction coefficient (μ = 0.8) for every material.
+- The target force depends on the predicted weight, which was within a factor of 2 for only 12 of 31 objects.
+  The hardware test covers three objects.
+- The camera-based stop rule has only been replayed on recordings.
+
+## Folders
+
+```
+stage1_gripper/            Stage 1: the notebook (code/) and its results
+stage2_grasp/              Stage 2: four notebooks (2.0 to 2.3) and their results
+stage3_force/              Stage 3: three notebooks (3.0 to 3.2) and their results
+stage4_force_estimation/   Stage 4: the notebook and its results
+figures/                   the pictures shown on this page
+```
+
+Each stage folder has a `results/` folder with its figures, tables and videos.
+
+## Running the notebooks
+
+Every notebook is saved with its outputs, so the results can be read without running anything.
+
+To run them again you need three things that are not in this repository:
+
+- `final_data/`: our dataset of 31 objects (photos, videos, point clouds, force recordings);
+- `data/gripper/`: the gripper's CAD files and settings;
+- `GraspGenX/`: a clone of NVIDIA's GraspGen-X.
+
+| Notebooks | Where they run |
+|---|---|
+| 1, 2.1, 3.0 | a GPU machine (RoboBrain 2.5 and VGGT; we used an RTX 4070 SUPER) |
+| 3.1 | a GPU machine (PointNet training; we used the lab server) |
+| 2.0, 3.2, 4 | a laptop, Python 3 with PyTorch, OpenCV and pandas |
+| 2.2, 2.3 | a laptop, in a separate `graspgenx` environment (GraspGen-X, PyBullet) |
+
+Run them in the order of the stages: later notebooks read what earlier ones saved. Notebooks 2.0, 2.2, 2.3 and 4
+have a switch `RECOMPUTE` at the top. With `RECOMPUTE = False` they load the saved results and finish in a minute
+or two. With `RECOMPUTE = True` they redo everything from the raw data.
