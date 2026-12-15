@@ -1,22 +1,42 @@
-# ── Data: kept locally, not in git ──────────────────────────────────────────
-# data/objaverse      Objaverse meshes, scales and names (stage 1, stage 2.2)
-# data/object_views   the three grey views per object the stage-1 model sees
-# data/ycb, data/gso  the 50 real scanned objects (YCB meshes, Google Scanned Objects as USD)
-# data/grasp_eval     every planned grasp and its check, per object (stage 2.1)
-# data/sim            simulation objects, their planned grasps and the gripper URDFs (stage 2.2)
-# data/force_sensor   the screen recordings and what stage 3 extracts from them
-# data/gripper        the gripper: CAD (STL) kept local; its small JSON files are tracked
-data/*
-!data/gripper/
-data/gripper/*
-!data/gripper/*.json
-!data/gripper/*.patch
+# In git: the four stage folders (the notebooks with their saved outputs, and their results), this file and the README.
+# Everything else stays on the computer only.
+
+# ── Folders kept locally ─────────────────────────────────────────────────────
+# data/           the gripper: CAD (STL), bench tests, finger model; read by stages 2.2 and 2.3
+# final_data/     the dataset: our 31 filmed objects (videos, photos, VGGT clouds, meshes, force recordings; ~5 GB).
+#                 final_data/stage3_raw/hardware_test/ holds raw phone photos that show private chats on a laptop
+#                 screen; only the cropped figure in stage3_force/results/3.2_target_force_hardware_test/ is in git
+# paper/          the paper (paper.docx) and its figures
+# presentation/   the slides
+# GraspGenX/      NVIDIA's grasp planner, an upstream clone (~3.6 GB with checkpoints, its own .git)
+# Trash/          files the final pipeline no longer uses; it holds the image2mass Amazon data (3 GB), whose
+#                 agreement does not allow passing it on
+data/
+final_data/
+paper/
+presentation/
+GraspGenX/
+Trash/
+amazon_data.zip
+
+# ── Inside the stage folders: large or binary files that are not results ────
 *.npz
 *.npy
 *.pkl
 *.h5
+*.zip
 
-# ── Videos: only the final simulation videos are tracked ────────────────────
+# model weights: the force model (stage4_force_estimation/model/, 3 × 45 MB) and any other saved model
+stage4_force_estimation/model/
+*.pt
+*.pth
+*.ckpt
+*.safetensors
+*.bin
+*.onnx
+*.joblib
+
+# videos: only the final simulation videos are tracked
 *.mov
 *.MOV
 *.mp4
@@ -24,21 +44,18 @@ data/gripper/*
 *.avi
 *.mkv
 *.webm
-!stage2_grasp/results/videos/*.mp4
+!stage2_grasp/results/2.3_check_in_simulation/videos/*.mp4
 
-# ── GraspGenX upstream clone (~3.6 GB with checkpoints, its own .git) ───────
-GraspGenX/
+# any phone photo or video dropped into the project under its WhatsApp name
+WhatsApp*
 
-# ── The fine-tuned LoRA adapter (stage1_gripper/adapter) ────────────────────
-*.safetensors
-
-# ── Local tools and scratch ────────────────────────────────────────────────
+# ── Local tools, scratch and editor files ───────────────────────────────────
 .claude/
 scheduled_tasks.lock
 __pycache__/
 .ipynb_checkpoints/
+_tmp_*.ipynb
 .DS_Store
 *.log
-
-# ── VGGT 3D reconstruction notebook (run on the GPU machine, not part of this repo) ──
-v4_vggt_3d_pointcloud_reconstruction (1).ipynb
+~$*
+.~lock.*

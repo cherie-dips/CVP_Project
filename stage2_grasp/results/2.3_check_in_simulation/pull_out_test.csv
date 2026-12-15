@@ -1,0 +1,361 @@
+mu,object,gripper,top_in_gripper_mm,offset_mm,yaw_deg,fingers_touching,squeeze_N,pull_out_N,measured_N,on_target
+0.6,wooden cube,4-finger,87,"0,0",0.0,4,3.88,1.06,1.77,True
+0.6,wooden cube,4-finger,87,"0,0",20.0,4,3.85,0.37,1.77,True
+0.6,wooden cube,4-finger,87,"2,0",0.0,4,3.87,1.13,1.77,True
+0.6,wooden cube,4-finger,87,"2,0",20.0,4,3.86,0.61,1.77,True
+0.6,wooden cube,4-finger,87,"0,-2",0.0,4,3.89,1.12,1.77,True
+0.6,wooden cube,4-finger,87,"0,-2",20.0,4,3.85,0.47,1.77,True
+0.6,wooden cube,4-finger,90,"0,0",0.0,4,3.87,1.14,1.77,True
+0.6,wooden cube,4-finger,90,"0,0",20.0,4,3.85,0.39,1.77,True
+0.6,wooden cube,4-finger,90,"2,0",0.0,4,3.87,1.21,1.77,True
+0.6,wooden cube,4-finger,90,"2,0",20.0,4,3.86,0.62,1.77,True
+0.6,wooden cube,4-finger,90,"0,-2",0.0,4,3.88,1.2,1.77,True
+0.6,wooden cube,4-finger,90,"0,-2",20.0,4,3.85,0.48,1.77,True
+0.6,wooden cube,4-finger,93,"0,0",0.0,4,3.87,1.2,1.77,True
+0.6,wooden cube,4-finger,93,"0,0",20.0,4,3.89,0.41,1.77,True
+0.6,wooden cube,4-finger,93,"2,0",0.0,4,3.87,1.28,1.77,True
+0.6,wooden cube,4-finger,93,"2,0",20.0,4,3.88,0.64,1.77,True
+0.6,wooden cube,4-finger,93,"0,-2",0.0,4,3.87,1.27,1.77,True
+0.6,wooden cube,4-finger,93,"0,-2",20.0,4,3.87,0.49,1.77,True
+0.6,wooden cube,2-finger,87,"0,0",0.0,2,1.93,0.57,0.7,True
+0.6,wooden cube,2-finger,87,"0,0",20.0,2,1.93,0.74,0.7,True
+0.6,wooden cube,2-finger,87,"2,0",0.0,2,1.93,0.57,0.7,True
+0.6,wooden cube,2-finger,87,"2,0",20.0,2,1.93,0.63,0.7,True
+0.6,wooden cube,2-finger,87,"0,-2",0.0,2,1.93,0.57,0.7,True
+0.6,wooden cube,2-finger,87,"0,-2",20.0,2,1.93,0.54,0.7,True
+0.6,wooden cube,2-finger,90,"0,0",0.0,2,1.93,0.61,0.7,True
+0.6,wooden cube,2-finger,90,"0,0",20.0,2,1.93,0.75,0.7,True
+0.6,wooden cube,2-finger,90,"2,0",0.0,2,1.93,0.61,0.7,True
+0.6,wooden cube,2-finger,90,"2,0",20.0,2,1.92,0.64,0.7,True
+0.6,wooden cube,2-finger,90,"0,-2",0.0,2,1.93,0.61,0.7,True
+0.6,wooden cube,2-finger,90,"0,-2",20.0,2,1.94,0.35,0.7,True
+0.6,wooden cube,2-finger,93,"0,0",0.0,2,1.92,0.65,0.7,True
+0.6,wooden cube,2-finger,93,"0,0",20.0,2,1.92,0.75,0.7,True
+0.6,wooden cube,2-finger,93,"2,0",0.0,2,1.92,0.64,0.7,True
+0.6,wooden cube,2-finger,93,"2,0",20.0,2,1.93,0.64,0.7,True
+0.6,wooden cube,2-finger,93,"0,-2",0.0,2,1.93,0.64,0.7,True
+0.6,wooden cube,2-finger,93,"0,-2",20.0,2,1.96,0.27,0.7,True
+0.6,bottle,4-finger,77,"0,0",0.0,4,3.85,0.7,1.93,True
+0.6,bottle,4-finger,77,"0,0",20.0,4,3.88,0.98,1.93,True
+0.6,bottle,4-finger,77,"2,0",0.0,4,3.83,0.72,1.93,True
+0.6,bottle,4-finger,77,"2,0",20.0,4,3.88,1.03,1.93,True
+0.6,bottle,4-finger,77,"0,-2",0.0,4,3.85,0.72,1.93,True
+0.6,bottle,4-finger,77,"0,-2",20.0,4,3.88,1.02,1.93,True
+0.6,bottle,4-finger,87,"0,0",0.0,4,3.85,1.63,1.93,True
+0.6,bottle,4-finger,87,"0,0",20.0,4,3.87,1.31,1.93,True
+0.6,bottle,4-finger,87,"2,0",0.0,4,3.84,1.08,1.93,True
+0.6,bottle,4-finger,87,"2,0",20.0,4,3.87,1.33,1.93,True
+0.6,bottle,4-finger,87,"0,-2",0.0,4,3.85,0.91,1.93,True
+0.6,bottle,4-finger,87,"0,-2",20.0,4,3.88,1.34,1.93,True
+0.6,bottle,4-finger,97,"0,0",0.0,4,3.84,1.19,1.93,True
+0.6,bottle,4-finger,97,"0,0",20.0,4,3.86,1.51,1.93,True
+0.6,bottle,4-finger,97,"2,0",0.0,4,3.87,1.08,1.93,True
+0.6,bottle,4-finger,97,"2,0",20.0,4,3.86,1.5,1.93,True
+0.6,bottle,4-finger,97,"0,-2",0.0,4,3.85,1.16,1.93,True
+0.6,bottle,4-finger,97,"0,-2",20.0,4,3.86,1.54,1.93,True
+0.6,bottle,2-finger,77,"0,0",0.0,2,1.93,0.59,1.08,True
+0.6,bottle,2-finger,77,"0,0",20.0,2,1.93,0.55,1.08,True
+0.6,bottle,2-finger,77,"2,0",0.0,2,1.93,0.61,1.08,True
+0.6,bottle,2-finger,77,"2,0",20.0,2,1.93,0.57,1.08,True
+0.6,bottle,2-finger,77,"0,-2",0.0,2,1.96,0.6,1.08,True
+0.6,bottle,2-finger,77,"0,-2",20.0,2,1.93,0.57,1.08,True
+0.6,bottle,2-finger,87,"0,0",0.0,2,2.07,0.77,1.08,True
+0.6,bottle,2-finger,87,"0,0",20.0,2,1.93,0.72,1.08,True
+0.6,bottle,2-finger,87,"2,0",0.0,2,1.96,0.75,1.08,True
+0.6,bottle,2-finger,87,"2,0",20.0,2,1.93,0.73,1.08,True
+0.6,bottle,2-finger,87,"0,-2",0.0,2,1.97,0.73,1.08,True
+0.6,bottle,2-finger,87,"0,-2",20.0,2,1.93,0.73,1.08,True
+0.6,bottle,2-finger,97,"0,0",0.0,2,1.93,0.84,1.08,True
+0.6,bottle,2-finger,97,"0,0",20.0,2,1.93,0.82,1.08,True
+0.6,bottle,2-finger,97,"2,0",0.0,2,1.92,0.85,1.08,True
+0.6,bottle,2-finger,97,"2,0",20.0,2,1.93,0.83,1.08,True
+0.6,bottle,2-finger,97,"0,-2",0.0,2,1.93,0.85,1.08,True
+0.6,bottle,2-finger,97,"0,-2",20.0,2,1.93,0.83,1.08,True
+0.7,wooden cube,4-finger,87,"0,0",0.0,4,3.89,1.41,1.77,True
+0.7,wooden cube,4-finger,87,"0,0",20.0,4,3.85,0.67,1.77,True
+0.7,wooden cube,4-finger,87,"2,0",0.0,4,3.88,1.5,1.77,True
+0.7,wooden cube,4-finger,87,"2,0",20.0,4,3.85,1.14,1.77,True
+0.7,wooden cube,4-finger,87,"0,-2",0.0,4,3.88,1.49,1.77,True
+0.7,wooden cube,4-finger,87,"0,-2",20.0,4,3.85,0.96,1.77,True
+0.7,wooden cube,4-finger,90,"0,0",0.0,4,3.88,1.48,1.77,True
+0.7,wooden cube,4-finger,90,"0,0",20.0,4,3.84,0.7,1.77,True
+0.7,wooden cube,4-finger,90,"2,0",0.0,4,3.87,1.58,1.77,True
+0.7,wooden cube,4-finger,90,"2,0",20.0,4,3.85,1.17,1.77,True
+0.7,wooden cube,4-finger,90,"0,-2",0.0,4,3.88,1.57,1.77,True
+0.7,wooden cube,4-finger,90,"0,-2",20.0,4,3.85,0.98,1.77,True
+0.7,wooden cube,4-finger,93,"0,0",0.0,4,3.87,1.56,1.77,True
+0.7,wooden cube,4-finger,93,"0,0",20.0,4,3.85,0.73,1.77,True
+0.7,wooden cube,4-finger,93,"2,0",0.0,4,3.87,1.65,1.77,True
+0.7,wooden cube,4-finger,93,"2,0",20.0,4,3.85,1.2,1.77,True
+0.7,wooden cube,4-finger,93,"0,-2",0.0,4,3.87,1.64,1.77,True
+0.7,wooden cube,4-finger,93,"0,-2",20.0,4,3.85,0.99,1.77,True
+0.7,wooden cube,2-finger,87,"0,0",0.0,2,1.93,0.75,0.7,True
+0.7,wooden cube,2-finger,87,"0,0",20.0,2,1.93,0.28,0.7,True
+0.7,wooden cube,2-finger,87,"2,0",0.0,2,1.93,0.75,0.7,True
+0.7,wooden cube,2-finger,87,"2,0",20.0,2,1.93,0.28,0.7,True
+0.7,wooden cube,2-finger,87,"0,-2",0.0,2,1.93,0.75,0.7,True
+0.7,wooden cube,2-finger,87,"0,-2",20.0,2,1.93,0.28,0.7,True
+0.7,wooden cube,2-finger,90,"0,0",0.0,2,1.93,0.79,0.7,True
+0.7,wooden cube,2-finger,90,"0,0",20.0,2,1.93,0.3,0.7,True
+0.7,wooden cube,2-finger,90,"2,0",0.0,2,1.93,0.79,0.7,True
+0.7,wooden cube,2-finger,90,"2,0",20.0,2,1.94,0.29,0.7,True
+0.7,wooden cube,2-finger,90,"0,-2",0.0,2,1.93,0.79,0.7,True
+0.7,wooden cube,2-finger,90,"0,-2",20.0,2,1.94,0.29,0.7,True
+0.7,wooden cube,2-finger,93,"0,0",0.0,2,1.92,0.83,0.7,True
+0.7,wooden cube,2-finger,93,"0,0",20.0,2,1.94,0.31,0.7,True
+0.7,wooden cube,2-finger,93,"2,0",0.0,2,1.92,0.82,0.7,True
+0.7,wooden cube,2-finger,93,"2,0",20.0,2,1.95,0.31,0.7,True
+0.7,wooden cube,2-finger,93,"0,-2",0.0,2,1.92,0.82,0.7,True
+0.7,wooden cube,2-finger,93,"0,-2",20.0,2,1.96,0.31,0.7,True
+0.7,bottle,4-finger,77,"0,0",0.0,4,3.83,0.9,1.93,True
+0.7,bottle,4-finger,77,"0,0",20.0,4,3.88,1.34,1.93,True
+0.7,bottle,4-finger,77,"2,0",0.0,4,3.87,0.9,1.93,True
+0.7,bottle,4-finger,77,"2,0",20.0,4,3.88,1.38,1.93,True
+0.7,bottle,4-finger,77,"0,-2",0.0,4,3.85,0.93,1.93,True
+0.7,bottle,4-finger,77,"0,-2",20.0,4,3.88,1.38,1.93,True
+0.7,bottle,4-finger,87,"0,0",0.0,4,3.85,1.43,1.93,True
+0.7,bottle,4-finger,87,"0,0",20.0,4,3.88,1.68,1.93,True
+0.7,bottle,4-finger,87,"2,0",0.0,4,3.85,1.54,1.93,True
+0.7,bottle,4-finger,87,"2,0",20.0,4,3.87,1.68,1.93,True
+0.7,bottle,4-finger,87,"0,-2",0.0,4,3.88,1.09,1.93,True
+0.7,bottle,4-finger,87,"0,-2",20.0,4,3.88,1.71,1.93,True
+0.7,bottle,4-finger,97,"0,0",0.0,4,3.84,1.47,1.93,True
+0.7,bottle,4-finger,97,"0,0",20.0,4,3.86,1.88,1.93,True
+0.7,bottle,4-finger,97,"2,0",0.0,4,3.87,1.27,1.93,True
+0.7,bottle,4-finger,97,"2,0",20.0,4,3.86,1.84,1.93,True
+0.7,bottle,4-finger,97,"0,-2",0.0,4,3.85,1.32,1.93,True
+0.7,bottle,4-finger,97,"0,-2",20.0,4,3.86,1.91,1.93,True
+0.7,bottle,2-finger,77,"0,0",0.0,2,1.93,0.76,1.08,True
+0.7,bottle,2-finger,77,"0,0",20.0,2,1.93,0.72,1.08,True
+0.7,bottle,2-finger,77,"2,0",0.0,2,1.93,0.78,1.08,True
+0.7,bottle,2-finger,77,"2,0",20.0,2,1.93,0.74,1.08,True
+0.7,bottle,2-finger,77,"0,-2",0.0,2,1.96,0.77,1.08,True
+0.7,bottle,2-finger,77,"0,-2",20.0,2,1.93,0.74,1.08,True
+0.7,bottle,2-finger,87,"0,0",0.0,2,2.07,0.96,1.08,True
+0.7,bottle,2-finger,87,"0,0",20.0,2,1.93,0.9,1.08,True
+0.7,bottle,2-finger,87,"2,0",0.0,2,1.97,0.94,1.08,True
+0.7,bottle,2-finger,87,"2,0",20.0,2,1.93,0.91,1.08,True
+0.7,bottle,2-finger,87,"0,-2",0.0,2,1.97,0.92,1.08,True
+0.7,bottle,2-finger,87,"0,-2",20.0,2,1.93,0.91,1.08,True
+0.7,bottle,2-finger,97,"0,0",0.0,2,1.93,1.03,1.08,True
+0.7,bottle,2-finger,97,"0,0",20.0,2,1.93,1.0,1.08,True
+0.7,bottle,2-finger,97,"2,0",0.0,2,1.93,1.03,1.08,True
+0.7,bottle,2-finger,97,"2,0",20.0,2,1.93,1.01,1.08,True
+0.7,bottle,2-finger,97,"0,-2",0.0,2,1.92,1.03,1.08,True
+0.7,bottle,2-finger,97,"0,-2",20.0,2,1.93,1.01,1.08,True
+0.8,wooden cube,4-finger,87,"0,0",0.0,4,3.89,1.76,1.77,True
+0.8,wooden cube,4-finger,87,"0,0",20.0,4,3.86,1.21,1.77,True
+0.8,wooden cube,4-finger,87,"2,0",0.0,4,3.88,1.87,1.77,True
+0.8,wooden cube,4-finger,87,"2,0",20.0,4,3.86,1.68,1.77,True
+0.8,wooden cube,4-finger,87,"0,-2",0.0,4,3.89,1.86,1.77,True
+0.8,wooden cube,4-finger,87,"0,-2",20.0,4,3.86,1.49,1.77,True
+0.8,wooden cube,4-finger,90,"0,0",0.0,4,3.89,1.83,1.77,True
+0.8,wooden cube,4-finger,90,"0,0",20.0,4,3.86,1.24,1.77,True
+0.8,wooden cube,4-finger,90,"2,0",0.0,4,3.88,1.95,1.77,True
+0.8,wooden cube,4-finger,90,"2,0",20.0,4,3.85,1.7,1.77,True
+0.8,wooden cube,4-finger,90,"0,-2",0.0,4,3.88,1.94,1.77,True
+0.8,wooden cube,4-finger,90,"0,-2",20.0,4,3.86,1.51,1.77,True
+0.8,wooden cube,4-finger,93,"0,0",0.0,4,3.87,1.92,1.77,True
+0.8,wooden cube,4-finger,93,"0,0",20.0,4,3.87,1.28,1.77,True
+0.8,wooden cube,4-finger,93,"2,0",0.0,4,3.86,2.02,1.77,True
+0.8,wooden cube,4-finger,93,"2,0",20.0,4,3.86,1.73,1.77,True
+0.8,wooden cube,4-finger,93,"0,-2",0.0,4,3.88,2.01,1.77,True
+0.8,wooden cube,4-finger,93,"0,-2",20.0,4,3.86,1.54,1.77,True
+0.8,wooden cube,2-finger,87,"0,0",0.0,2,1.93,0.92,0.7,True
+0.8,wooden cube,2-finger,87,"0,0",20.0,2,1.93,0.58,0.7,True
+0.8,wooden cube,2-finger,87,"2,0",0.0,2,1.93,0.92,0.7,True
+0.8,wooden cube,2-finger,87,"2,0",20.0,2,1.93,0.58,0.7,True
+0.8,wooden cube,2-finger,87,"0,-2",0.0,2,1.93,0.93,0.7,True
+0.8,wooden cube,2-finger,87,"0,-2",20.0,2,1.93,0.57,0.7,True
+0.8,wooden cube,2-finger,90,"0,0",0.0,2,1.93,0.97,0.7,True
+0.8,wooden cube,2-finger,90,"0,0",20.0,2,1.93,0.6,0.7,True
+0.8,wooden cube,2-finger,90,"2,0",0.0,2,1.92,0.97,0.7,True
+0.8,wooden cube,2-finger,90,"2,0",20.0,2,1.93,0.6,0.7,True
+0.8,wooden cube,2-finger,90,"0,-2",0.0,2,1.93,0.97,0.7,True
+0.8,wooden cube,2-finger,90,"0,-2",20.0,2,1.93,0.6,0.7,True
+0.8,wooden cube,2-finger,93,"0,0",0.0,2,1.93,1.01,0.7,True
+0.8,wooden cube,2-finger,93,"0,0",20.0,2,1.93,0.62,0.7,True
+0.8,wooden cube,2-finger,93,"2,0",0.0,2,1.92,1.0,0.7,True
+0.8,wooden cube,2-finger,93,"2,0",20.0,2,1.93,0.62,0.7,True
+0.8,wooden cube,2-finger,93,"0,-2",0.0,2,1.92,1.0,0.7,True
+0.8,wooden cube,2-finger,93,"0,-2",20.0,2,1.94,0.62,0.7,True
+0.8,bottle,4-finger,77,"0,0",0.0,4,3.84,1.11,1.93,True
+0.8,bottle,4-finger,77,"0,0",20.0,4,3.88,1.7,1.93,True
+0.8,bottle,4-finger,77,"2,0",0.0,4,3.87,1.02,1.93,True
+0.8,bottle,4-finger,77,"2,0",20.0,4,3.88,1.73,1.93,True
+0.8,bottle,4-finger,77,"0,-2",0.0,4,3.85,1.2,1.93,True
+0.8,bottle,4-finger,77,"0,-2",20.0,4,3.89,1.75,1.93,True
+0.8,bottle,4-finger,87,"0,0",0.0,4,3.84,1.76,1.93,True
+0.8,bottle,4-finger,87,"0,0",20.0,4,3.87,2.05,1.93,True
+0.8,bottle,4-finger,87,"2,0",0.0,4,4.98,1.75,1.93,True
+0.8,bottle,4-finger,87,"2,0",20.0,4,3.87,2.02,1.93,True
+0.8,bottle,4-finger,87,"0,-2",0.0,4,3.85,1.4,1.93,True
+0.8,bottle,4-finger,87,"0,-2",20.0,4,3.87,2.08,1.93,True
+0.8,bottle,4-finger,97,"0,0",0.0,4,3.84,1.74,1.93,True
+0.8,bottle,4-finger,97,"0,0",20.0,4,3.86,2.26,1.93,True
+0.8,bottle,4-finger,97,"2,0",0.0,4,3.85,1.5,1.93,True
+0.8,bottle,4-finger,97,"2,0",20.0,4,3.86,2.14,1.93,True
+0.8,bottle,4-finger,97,"0,-2",0.0,4,3.87,1.55,1.93,True
+0.8,bottle,4-finger,97,"0,-2",20.0,4,3.86,2.28,1.93,True
+0.8,bottle,2-finger,77,"0,0",0.0,2,1.97,0.93,1.08,True
+0.8,bottle,2-finger,77,"0,0",20.0,2,1.93,0.9,1.08,True
+0.8,bottle,2-finger,77,"2,0",0.0,2,1.93,0.95,1.08,True
+0.8,bottle,2-finger,77,"2,0",20.0,2,1.93,0.92,1.08,True
+0.8,bottle,2-finger,77,"0,-2",0.0,2,1.96,0.95,1.08,True
+0.8,bottle,2-finger,77,"0,-2",20.0,2,1.93,0.92,1.08,True
+0.8,bottle,2-finger,87,"0,0",0.0,2,2.07,1.16,1.08,True
+0.8,bottle,2-finger,87,"0,0",20.0,2,1.93,1.08,1.08,True
+0.8,bottle,2-finger,87,"2,0",0.0,2,1.97,1.13,1.08,True
+0.8,bottle,2-finger,87,"2,0",20.0,2,1.93,1.09,1.08,True
+0.8,bottle,2-finger,87,"0,-2",0.0,2,1.98,1.1,1.08,True
+0.8,bottle,2-finger,87,"0,-2",20.0,2,1.93,1.09,1.08,True
+0.8,bottle,2-finger,97,"0,0",0.0,2,1.93,1.21,1.08,True
+0.8,bottle,2-finger,97,"0,0",20.0,2,1.93,1.19,1.08,True
+0.8,bottle,2-finger,97,"2,0",0.0,2,1.93,1.22,1.08,True
+0.8,bottle,2-finger,97,"2,0",20.0,2,1.93,1.19,1.08,True
+0.8,bottle,2-finger,97,"0,-2",0.0,2,1.92,1.22,1.08,True
+0.8,bottle,2-finger,97,"0,-2",20.0,2,1.93,1.19,1.08,True
+0.9,wooden cube,4-finger,87,"0,0",0.0,4,3.89,2.08,1.77,True
+0.9,wooden cube,4-finger,87,"0,0",20.0,4,3.86,1.75,1.77,True
+0.9,wooden cube,4-finger,87,"2,0",0.0,4,3.89,2.24,1.77,True
+0.9,wooden cube,4-finger,87,"2,0",20.0,4,3.86,2.18,1.77,True
+0.9,wooden cube,4-finger,87,"0,-2",0.0,4,3.88,2.23,1.77,True
+0.9,wooden cube,4-finger,87,"0,-2",20.0,4,3.86,2.02,1.77,True
+0.9,wooden cube,4-finger,90,"0,0",0.0,4,3.87,2.2,1.77,True
+0.9,wooden cube,4-finger,90,"0,0",20.0,4,3.86,1.79,1.77,True
+0.9,wooden cube,4-finger,90,"2,0",0.0,4,3.87,2.31,1.77,True
+0.9,wooden cube,4-finger,90,"2,0",20.0,4,3.86,2.19,1.77,True
+0.9,wooden cube,4-finger,90,"0,-2",0.0,4,3.88,2.31,1.77,True
+0.9,wooden cube,4-finger,90,"0,-2",20.0,4,3.86,2.05,1.77,True
+0.9,wooden cube,4-finger,93,"0,0",0.0,4,3.87,2.32,1.77,True
+0.9,wooden cube,4-finger,93,"0,0",20.0,4,3.86,1.83,1.77,True
+0.9,wooden cube,4-finger,93,"2,0",0.0,4,3.87,2.37,1.77,True
+0.9,wooden cube,4-finger,93,"2,0",20.0,4,3.86,2.22,1.77,True
+0.9,wooden cube,4-finger,93,"0,-2",0.0,4,3.88,2.38,1.77,True
+0.9,wooden cube,4-finger,93,"0,-2",20.0,4,3.86,2.08,1.77,True
+0.9,wooden cube,2-finger,87,"0,0",0.0,2,1.93,1.1,0.7,True
+0.9,wooden cube,2-finger,87,"0,0",20.0,2,1.93,0.85,0.7,True
+0.9,wooden cube,2-finger,87,"2,0",0.0,2,1.93,1.1,0.7,True
+0.9,wooden cube,2-finger,87,"2,0",20.0,2,1.93,0.84,0.7,True
+0.9,wooden cube,2-finger,87,"0,-2",0.0,2,1.93,1.1,0.7,True
+0.9,wooden cube,2-finger,87,"0,-2",20.0,2,1.93,0.84,0.7,True
+0.9,wooden cube,2-finger,90,"0,0",0.0,2,1.93,1.15,0.7,True
+0.9,wooden cube,2-finger,90,"0,0",20.0,2,1.93,0.87,0.7,True
+0.9,wooden cube,2-finger,90,"2,0",0.0,2,1.93,1.15,0.7,True
+0.9,wooden cube,2-finger,90,"2,0",20.0,2,1.93,0.86,0.7,True
+0.9,wooden cube,2-finger,90,"0,-2",0.0,2,1.93,1.15,0.7,True
+0.9,wooden cube,2-finger,90,"0,-2",20.0,2,1.93,0.86,0.7,True
+0.9,wooden cube,2-finger,93,"0,0",0.0,2,1.93,1.19,0.7,True
+0.9,wooden cube,2-finger,93,"0,0",20.0,2,1.93,0.9,0.7,True
+0.9,wooden cube,2-finger,93,"2,0",0.0,2,1.93,1.19,0.7,True
+0.9,wooden cube,2-finger,93,"2,0",20.0,2,1.93,0.89,0.7,True
+0.9,wooden cube,2-finger,93,"0,-2",0.0,2,1.92,1.19,0.7,True
+0.9,wooden cube,2-finger,93,"0,-2",20.0,2,1.93,0.89,0.7,True
+0.9,bottle,4-finger,77,"0,0",0.0,4,3.84,1.32,1.93,True
+0.9,bottle,4-finger,77,"0,0",20.0,4,3.88,2.06,1.93,True
+0.9,bottle,4-finger,77,"2,0",0.0,4,3.86,1.16,1.93,True
+0.9,bottle,4-finger,77,"2,0",20.0,4,3.88,2.09,1.93,True
+0.9,bottle,4-finger,77,"0,-2",0.0,4,3.85,1.45,1.93,True
+0.9,bottle,4-finger,77,"0,-2",20.0,4,3.88,2.11,1.93,True
+0.9,bottle,4-finger,87,"0,0",0.0,4,3.84,2.08,1.93,True
+0.9,bottle,4-finger,87,"0,0",20.0,4,3.87,2.43,1.93,True
+0.9,bottle,4-finger,87,"2,0",0.0,4,3.86,1.9,1.93,True
+0.9,bottle,4-finger,87,"2,0",20.0,4,3.87,2.32,1.93,True
+0.9,bottle,4-finger,87,"0,-2",0.0,4,3.85,1.87,1.93,True
+0.9,bottle,4-finger,87,"0,-2",20.0,4,3.87,2.45,1.93,True
+0.9,bottle,4-finger,97,"0,0",0.0,4,3.84,2.04,1.93,True
+0.9,bottle,4-finger,97,"0,0",20.0,4,3.86,2.64,1.93,True
+0.9,bottle,4-finger,97,"2,0",0.0,4,3.85,1.55,1.93,True
+0.9,bottle,4-finger,97,"2,0",20.0,4,3.86,2.4,1.93,True
+0.9,bottle,4-finger,97,"0,-2",0.0,4,3.85,1.95,1.93,True
+0.9,bottle,4-finger,97,"0,-2",20.0,4,3.86,2.65,1.93,True
+0.9,bottle,2-finger,77,"0,0",0.0,2,1.96,1.11,1.08,True
+0.9,bottle,2-finger,77,"0,0",20.0,2,1.93,1.07,1.08,True
+0.9,bottle,2-finger,77,"2,0",0.0,2,1.93,1.13,1.08,True
+0.9,bottle,2-finger,77,"2,0",20.0,2,1.93,1.1,1.08,True
+0.9,bottle,2-finger,77,"0,-2",0.0,2,1.97,1.14,1.08,True
+0.9,bottle,2-finger,77,"0,-2",20.0,2,1.93,1.1,1.08,True
+0.9,bottle,2-finger,87,"0,0",0.0,2,2.07,1.36,1.08,True
+0.9,bottle,2-finger,87,"0,0",20.0,2,1.93,1.26,1.08,True
+0.9,bottle,2-finger,87,"2,0",0.0,2,1.97,1.32,1.08,True
+0.9,bottle,2-finger,87,"2,0",20.0,2,1.93,1.27,1.08,True
+0.9,bottle,2-finger,87,"0,-2",0.0,2,1.98,1.28,1.08,True
+0.9,bottle,2-finger,87,"0,-2",20.0,2,1.93,1.27,1.08,True
+0.9,bottle,2-finger,97,"0,0",0.0,2,1.93,1.39,1.08,True
+0.9,bottle,2-finger,97,"0,0",20.0,2,1.93,1.37,1.08,True
+0.9,bottle,2-finger,97,"2,0",0.0,2,1.92,1.4,1.08,True
+0.9,bottle,2-finger,97,"2,0",20.0,2,1.93,1.38,1.08,True
+0.9,bottle,2-finger,97,"0,-2",0.0,2,1.92,1.4,1.08,True
+0.9,bottle,2-finger,97,"0,-2",20.0,2,1.93,1.38,1.08,True
+1.0,wooden cube,4-finger,87,"0,0",0.0,4,3.88,2.55,1.77,True
+1.0,wooden cube,4-finger,87,"0,0",20.0,4,3.86,2.23,1.77,True
+1.0,wooden cube,4-finger,87,"2,0",0.0,4,3.87,2.44,1.77,True
+1.0,wooden cube,4-finger,87,"2,0",20.0,4,3.86,2.63,1.77,True
+1.0,wooden cube,4-finger,87,"0,-2",0.0,4,3.89,2.6,1.77,True
+1.0,wooden cube,4-finger,87,"0,-2",20.0,4,3.86,2.49,1.77,True
+1.0,wooden cube,4-finger,90,"0,0",0.0,4,3.88,2.65,1.77,True
+1.0,wooden cube,4-finger,90,"0,0",20.0,4,3.86,2.29,1.77,True
+1.0,wooden cube,4-finger,90,"2,0",0.0,4,3.88,2.33,1.77,True
+1.0,wooden cube,4-finger,90,"2,0",20.0,4,3.86,2.64,1.77,True
+1.0,wooden cube,4-finger,90,"0,-2",0.0,4,3.88,2.69,1.77,True
+1.0,wooden cube,4-finger,90,"0,-2",20.0,4,3.86,2.52,1.77,True
+1.0,wooden cube,4-finger,93,"0,0",0.0,4,3.85,2.73,1.77,True
+1.0,wooden cube,4-finger,93,"0,0",20.0,4,3.87,2.33,1.77,True
+1.0,wooden cube,4-finger,93,"2,0",0.0,4,3.89,2.17,1.77,True
+1.0,wooden cube,4-finger,93,"2,0",20.0,4,3.87,2.67,1.77,True
+1.0,wooden cube,4-finger,93,"0,-2",0.0,4,3.87,2.75,1.77,True
+1.0,wooden cube,4-finger,93,"0,-2",20.0,4,3.86,2.56,1.77,True
+1.0,wooden cube,2-finger,87,"0,0",0.0,2,1.93,1.28,0.7,True
+1.0,wooden cube,2-finger,87,"0,0",20.0,2,1.93,1.09,0.7,True
+1.0,wooden cube,2-finger,87,"2,0",0.0,2,1.93,1.28,0.7,True
+1.0,wooden cube,2-finger,87,"2,0",20.0,2,1.93,1.08,0.7,True
+1.0,wooden cube,2-finger,87,"0,-2",0.0,2,1.93,1.28,0.7,True
+1.0,wooden cube,2-finger,87,"0,-2",20.0,2,1.93,1.09,0.7,True
+1.0,wooden cube,2-finger,90,"0,0",0.0,2,1.93,1.33,0.7,True
+1.0,wooden cube,2-finger,90,"0,0",20.0,2,1.93,1.12,0.7,True
+1.0,wooden cube,2-finger,90,"2,0",0.0,2,1.93,1.33,0.7,True
+1.0,wooden cube,2-finger,90,"2,0",20.0,2,1.93,1.11,0.7,True
+1.0,wooden cube,2-finger,90,"0,-2",0.0,2,1.93,1.33,0.7,True
+1.0,wooden cube,2-finger,90,"0,-2",20.0,2,1.93,1.11,0.7,True
+1.0,wooden cube,2-finger,93,"0,0",0.0,2,1.93,1.37,0.7,True
+1.0,wooden cube,2-finger,93,"0,0",20.0,2,1.93,1.14,0.7,True
+1.0,wooden cube,2-finger,93,"2,0",0.0,2,1.93,1.37,0.7,True
+1.0,wooden cube,2-finger,93,"2,0",20.0,2,1.93,1.13,0.7,True
+1.0,wooden cube,2-finger,93,"0,-2",0.0,2,1.92,1.37,0.7,True
+1.0,wooden cube,2-finger,93,"0,-2",20.0,2,1.93,1.13,0.7,True
+1.0,bottle,4-finger,77,"0,0",0.0,4,3.84,1.53,1.93,True
+1.0,bottle,4-finger,77,"0,0",20.0,4,3.87,2.42,1.93,True
+1.0,bottle,4-finger,77,"2,0",0.0,4,3.87,1.26,1.93,True
+1.0,bottle,4-finger,77,"2,0",20.0,4,3.88,2.41,1.93,True
+1.0,bottle,4-finger,77,"0,-2",0.0,4,3.85,1.67,1.93,True
+1.0,bottle,4-finger,77,"0,-2",20.0,4,3.88,2.47,1.93,True
+1.0,bottle,4-finger,87,"0,0",0.0,4,3.84,2.41,1.93,True
+1.0,bottle,4-finger,87,"0,0",20.0,4,3.85,2.79,1.93,True
+1.0,bottle,4-finger,87,"2,0",0.0,4,3.87,2.1,1.93,True
+1.0,bottle,4-finger,87,"2,0",20.0,4,3.87,2.59,1.93,True
+1.0,bottle,4-finger,87,"0,-2",0.0,4,3.85,1.99,1.93,True
+1.0,bottle,4-finger,87,"0,-2",20.0,4,3.87,2.81,1.93,True
+1.0,bottle,4-finger,97,"0,0",0.0,4,3.84,2.34,1.93,True
+1.0,bottle,4-finger,97,"0,0",20.0,4,3.85,3.0,1.93,True
+1.0,bottle,4-finger,97,"2,0",0.0,4,3.84,2.52,1.93,True
+1.0,bottle,4-finger,97,"2,0",20.0,4,3.86,2.78,1.93,True
+1.0,bottle,4-finger,97,"0,-2",0.0,4,3.89,2.26,1.93,True
+1.0,bottle,4-finger,97,"0,-2",20.0,4,3.85,3.01,1.93,True
+1.0,bottle,2-finger,77,"0,0",0.0,2,1.96,1.29,1.08,True
+1.0,bottle,2-finger,77,"0,0",20.0,2,1.93,1.25,1.08,True
+1.0,bottle,2-finger,77,"2,0",0.0,2,1.93,1.31,1.08,True
+1.0,bottle,2-finger,77,"2,0",20.0,2,1.93,1.28,1.08,True
+1.0,bottle,2-finger,77,"0,-2",0.0,2,1.97,1.32,1.08,True
+1.0,bottle,2-finger,77,"0,-2",20.0,2,1.93,1.28,1.08,True
+1.0,bottle,2-finger,87,"0,0",0.0,2,2.07,1.55,1.08,True
+1.0,bottle,2-finger,87,"0,0",20.0,2,1.93,1.44,1.08,True
+1.0,bottle,2-finger,87,"2,0",0.0,2,1.97,1.5,1.08,True
+1.0,bottle,2-finger,87,"2,0",20.0,2,1.93,1.45,1.08,True
+1.0,bottle,2-finger,87,"0,-2",0.0,2,1.98,1.46,1.08,True
+1.0,bottle,2-finger,87,"0,-2",20.0,2,1.93,1.46,1.08,True
+1.0,bottle,2-finger,97,"0,0",0.0,2,1.93,1.58,1.08,True
+1.0,bottle,2-finger,97,"0,0",20.0,2,1.93,1.56,1.08,True
+1.0,bottle,2-finger,97,"2,0",0.0,2,1.93,1.59,1.08,True
+1.0,bottle,2-finger,97,"2,0",20.0,2,1.93,1.57,1.08,True
+1.0,bottle,2-finger,97,"0,-2",0.0,2,1.92,1.58,1.08,True
+1.0,bottle,2-finger,97,"0,-2",20.0,2,1.93,1.56,1.08,True

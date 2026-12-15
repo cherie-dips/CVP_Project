@@ -1,4 +1,0 @@
-model,frames,mae_N,mae_touching_N,mae_not_touching_N,within_0.5N,within_1N,contact_accuracy,spearman,r2
-always guess the training average,9130,1.7355,2.418,1.3507,0.0607,0.1493,,,-0.0399
-frozen DINOv2 + ridge,9130,1.5577,2.4638,1.0467,0.3149,0.4702,0.5304,0.3063,-0.1398
-two-part ResNet-18,9130,0.9351,2.1965,0.2237,0.6211,0.7044,0.8629,0.7175,0.2425

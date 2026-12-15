@@ -1,0 +1,35 @@
+clip,object,squeeze_starts_s,F_min_N,target_N,peak_without_limit_N,force_at_stop_N,stop
+2,acrylic_x,7.9,0.128,0.085,2.878,2.544,too hard
+3,red_printed_part,6.3,0.253,1.599,6.294,0.0,too weak
+4,charger,5.3,0.187,0.15,5.415,0.0,too weak
+5,pipe,4.4,0.112,0.73,5.382,0.0,too weak
+7,paint_brush,2.4,0.552,2.739,3.311,1.027,good
+7,paint_brush,14.5,0.552,2.739,3.298,2.086,good
+8,acrylic_ring,6.7,0.162,0.091,1.93,1.091,too hard
+8,acrylic_ring,12.6,0.162,0.091,4.941,4.941,no stop
+9,pliers,5.7,1.984,1.297,4.685,1.92,too weak
+9,pliers,17.0,1.984,1.297,4.052,0.0,too weak
+9,pliers,29.5,1.984,1.297,6.296,1.93,too weak
+10,tape,10.8,0.19,1.404,7.139,2.613,too hard
+10,tape,17.2,0.19,1.404,4.847,1.945,good
+10,tape,19.4,0.19,1.404,7.268,3.242,too hard
+10,tape,32.3,0.19,1.404,6.887,2.076,good
+11,wooden_triangle,0.9,0.161,0.294,1.556,0.677,good
+11,wooden_triangle,4.0,0.161,0.294,0.606,0.398,good
+12,container,3.7,0.166,2.075,2.761,2.761,no stop
+13,wooden_block,3.7,0.016,0.036,4.489,0.436,good
+15,water_bottle,4.5,0.768,2.229,3.39,1.558,good
+16,box_cutter,0.2,0.086,0.115,3.658,1.445,too hard
+16,box_cutter,7.9,0.086,0.115,1.945,0.802,good
+17,phone,1.2,0.723,1.698,8.644,8.644,no stop
+19,wooden_egg,7.1,0.315,0.22,12.623,0.0,too weak
+21,wooden_block,6.6,0.016,0.036,3.592,2.522,too hard
+22,marker,3.9,0.093,0.354,3.242,0.0,too weak
+23,steel_ball,18.6,0.404,0.744,4.198,1.129,good
+24,duster,2.9,0.183,2.333,7.198,1.035,good
+24,duster,10.9,0.183,2.333,8.345,0.34,good
+25,marble,0.8,0.015,0.047,2.059,0.0,too weak
+26,yellow_cone,1.0,0.201,0.566,8.505,0.0,too weak
+26,yellow_cone,9.9,0.201,0.566,9.633,0.729,good
+26,yellow_cone,30.0,0.201,0.566,2.095,0.0,too weak
+26,yellow_cone,38.0,0.201,0.566,1.962,0.338,good

@@ -1,0 +1,94 @@
+object,method,fingers,seconds,top_score,reach_top10,valid_top10,usable_top10,top1_usable,any_valid,any_usable,first_usable_rank,collides_open_top10,below_table_top10,why_top1_fails
+acrylic_ring,4f legacy,4,0.700,0.977,0.000,0.000,0.000,False,False,False,,0.000,0.700,only 0 of 4 fingers reach the object
+acrylic_ring,4f composed,4,2.100,0.915,1.000,0.000,0.000,False,False,False,,0.000,1.000,a pair closes on surfaces that are not opposite (outside the friction cone)
+acrylic_ring,2f legacy,2,0.800,0.975,0.300,0.100,0.000,False,True,False,,0.000,1.000,only 1 of 2 fingers reach the object
+acrylic_x_flat,4f legacy,4,0.800,0.994,0.000,0.000,0.000,False,False,False,,0.000,0.800,only 0 of 4 fingers reach the object
+acrylic_x_flat,4f composed,4,2.000,0.920,1.000,0.000,0.000,False,False,False,,0.000,1.000,a pair closes on surfaces that are not opposite (outside the friction cone)
+acrylic_x_flat,2f legacy,2,0.800,0.987,0.600,0.200,0.000,False,True,False,,0.000,1.000,the gripper goes into the table
+acrylic_x_standing,4f legacy,4,0.800,0.974,0.000,0.000,0.000,False,False,False,,0.000,1.000,only 0 of 4 fingers reach the object
+acrylic_x_standing,4f composed,4,2.000,0.964,0.900,0.000,0.000,False,False,False,,0.000,0.000,a pair closes on surfaces that are not opposite (outside the friction cone)
+acrylic_x_standing,2f legacy,2,0.800,0.988,0.700,0.300,0.300,False,True,True,6.000,0.000,0.100,a pair closes on surfaces that are not opposite (outside the friction cone)
+book,4f legacy,4,1.000,0.953,0.000,0.000,0.000,False,False,False,,0.000,1.000,only 0 of 4 fingers reach the object
+book,4f composed,4,2.800,0.961,1.000,0.000,0.000,False,False,False,,0.000,1.000,a pair closes on surfaces that are not opposite (outside the friction cone)
+book,2f legacy,2,0.900,0.993,0.900,0.500,0.000,False,True,False,,0.000,1.000,the gripper goes into the table
+box_cutter,4f legacy,4,0.700,0.971,0.000,0.000,0.000,False,False,False,,0.000,0.900,only 0 of 4 fingers reach the object
+box_cutter,4f composed,4,2.200,0.903,1.000,0.000,0.000,False,True,False,,0.000,1.000,a pair closes on surfaces that are not opposite (outside the friction cone)
+box_cutter,2f legacy,2,0.800,0.989,1.000,0.300,0.000,False,True,False,,0.000,1.000,a pair closes on surfaces that are not opposite (outside the friction cone)
+cardboard_cone,4f legacy,4,0.800,0.935,0.000,0.000,0.000,False,False,False,,0.000,1.000,only 2 of 4 fingers reach the object
+cardboard_cone,4f composed,4,2.200,0.791,0.900,0.000,0.000,False,True,False,,0.100,1.000,a pair closes on surfaces that are not opposite (outside the friction cone)
+cardboard_cone,2f legacy,2,0.800,0.890,1.000,0.700,0.700,True,True,True,0.000,0.000,0.000,
+charger,4f legacy,4,0.800,0.984,0.000,0.000,0.000,False,False,False,,0.000,1.000,only 0 of 4 fingers reach the object
+charger,4f composed,4,2.100,0.750,0.900,0.100,0.000,False,True,True,19.000,0.000,0.300,a pair closes on surfaces that are not opposite (outside the friction cone)
+charger,2f legacy,2,0.800,0.860,1.000,0.700,0.500,False,True,True,1.000,0.000,0.500,a pair closes on surfaces that are not opposite (outside the friction cone)
+container_on_side,4f legacy,4,0.900,0.906,0.000,0.000,0.000,False,False,False,,0.200,0.300,a finger hits the object fully open
+container_on_side,4f composed,4,2.600,0.792,0.900,0.300,0.300,False,True,True,1.000,0.000,0.100,a pair closes on surfaces that are not opposite (outside the friction cone)
+container_on_side,2f legacy,2,1.000,0.904,0.800,0.600,0.600,False,True,True,1.000,0.100,0.200,a pair closes on surfaces that are not opposite (outside the friction cone)
+container_upright,4f legacy,4,0.900,0.794,0.000,0.000,0.000,False,False,False,,0.000,0.900,only 0 of 4 fingers reach the object
+container_upright,4f composed,4,2.600,0.842,0.100,0.000,0.000,False,True,False,,0.800,0.000,a finger hits the object fully open
+container_upright,2f legacy,2,0.800,0.922,0.600,0.000,0.000,False,True,True,47.000,0.000,0.400,only 1 of 2 fingers reach the object
+duster,4f legacy,4,0.900,0.967,0.000,0.000,0.000,False,False,False,,0.100,0.800,pairs grip 17 deg apart (29 mm of bending)
+duster,4f composed,4,2.700,0.845,0.900,0.000,0.000,False,False,False,,0.000,1.000,a pair closes on surfaces that are not opposite (outside the friction cone)
+duster,2f legacy,2,0.800,0.977,1.000,0.700,0.300,True,True,True,0.000,0.000,0.700,
+earbuds_case,4f legacy,4,0.800,0.987,0.000,0.000,0.000,False,False,False,,0.000,0.300,only 0 of 4 fingers reach the object
+earbuds_case,4f composed,4,2.100,0.797,0.900,0.000,0.000,False,False,False,,0.000,1.000,a pair closes on surfaces that are not opposite (outside the friction cone)
+earbuds_case,2f legacy,2,0.800,0.985,1.000,0.800,0.000,False,True,True,27.000,0.000,1.000,the gripper goes into the table
+marble_a,4f legacy,4,0.700,0.869,0.000,0.000,0.000,False,False,False,,0.000,1.000,only 0 of 4 fingers reach the object
+marble_a,4f composed,4,1.700,0.731,0.600,0.500,0.000,False,True,False,,0.000,1.000,only 3 of 4 fingers reach the object
+marble_a,2f legacy,2,0.700,0.774,0.800,0.400,0.000,False,True,False,,0.000,1.000,only 1 of 2 fingers reach the object
+marble_b,4f legacy,4,0.700,0.890,0.000,0.000,0.000,False,False,False,,0.000,1.000,only 0 of 4 fingers reach the object
+marble_b,4f composed,4,1.700,0.709,0.900,0.200,0.000,False,True,False,,0.000,1.000,a pair closes on surfaces that are not opposite (outside the friction cone)
+marble_b,2f legacy,2,0.700,0.778,0.800,0.800,0.000,False,True,True,55.000,0.000,1.000,the gripper goes into the table
+marker,4f legacy,4,0.800,0.988,0.000,0.000,0.000,False,False,False,,0.000,1.000,only 0 of 4 fingers reach the object
+marker,4f composed,4,2.200,0.854,1.000,0.100,0.000,False,True,False,,0.000,0.500,a pair closes on surfaces that are not opposite (outside the friction cone)
+marker,2f legacy,2,0.700,0.995,0.900,0.100,0.000,False,True,True,10.000,0.000,0.900,a pair closes on surfaces that are not opposite (outside the friction cone)
+mirror_ball,4f legacy,4,0.900,0.681,0.000,0.000,0.000,False,False,False,,0.000,0.100,only 0 of 4 fingers reach the object
+mirror_ball,4f composed,4,2.700,0.577,0.800,0.000,0.000,False,True,True,29.000,0.000,1.000,only 2 of 4 fingers reach the object
+mirror_ball,2f legacy,2,0.900,0.709,0.600,0.000,0.000,False,True,True,10.000,0.000,1.000,only 1 of 2 fingers reach the object
+paint_brush,4f legacy,4,0.800,0.946,0.000,0.000,0.000,False,False,False,,0.200,0.800,only 0 of 4 fingers reach the object
+paint_brush,4f composed,4,2.600,0.912,1.000,0.000,0.000,False,False,False,,0.000,1.000,a pair closes on surfaces that are not opposite (outside the friction cone)
+paint_brush,2f legacy,2,0.900,0.982,1.000,0.800,0.100,False,True,True,9.000,0.000,0.900,the gripper goes into the table
+phone,4f legacy,4,0.800,0.991,0.000,0.000,0.000,False,False,False,,0.000,1.000,only 0 of 4 fingers reach the object
+phone,4f composed,4,2.500,0.895,1.000,0.000,0.000,False,False,False,,0.000,1.000,a pair closes on surfaces that are not opposite (outside the friction cone)
+phone,2f legacy,2,0.800,0.982,0.900,0.000,0.000,False,True,False,,0.000,1.000,only 1 of 2 fingers reach the object
+pipe,4f legacy,4,0.700,0.996,0.000,0.000,0.000,False,False,False,,0.100,0.700,a finger hits the object fully open
+pipe,4f composed,4,2.300,0.923,1.000,0.000,0.000,False,False,False,,0.000,0.800,a pair closes on surfaces that are not opposite (outside the friction cone)
+pipe,2f legacy,2,0.800,0.999,1.000,0.200,0.100,False,True,True,2.000,0.000,0.900,a pair closes on surfaces that are not opposite (outside the friction cone)
+plate,4f legacy,4,0.800,0.917,0.000,0.000,0.000,False,False,False,,0.000,1.000,only 0 of 4 fingers reach the object
+plate,4f composed,4,2.300,0.982,1.000,0.000,0.000,False,False,False,,0.000,1.000,a pair closes on surfaces that are not opposite (outside the friction cone)
+plate,2f legacy,2,0.800,0.996,0.200,0.100,0.000,False,True,False,,0.000,1.000,only 1 of 2 fingers reach the object
+pliers,4f legacy,4,0.700,0.980,0.000,0.000,0.000,False,False,False,,0.000,0.400,only 0 of 4 fingers reach the object
+pliers,4f composed,4,2.300,0.914,1.000,0.000,0.000,False,False,False,,0.000,1.000,a pair closes on surfaces that are not opposite (outside the friction cone)
+pliers,2f legacy,2,0.800,0.990,0.800,0.400,0.000,False,True,True,12.000,0.000,1.000,only 1 of 2 fingers reach the object
+red_printed_part,4f legacy,4,0.800,0.604,0.000,0.000,0.000,False,False,False,,0.000,0.800,only 0 of 4 fingers reach the object
+red_printed_part,4f composed,4,2.500,0.790,0.900,0.000,0.000,False,True,False,,0.000,0.300,a pair closes on surfaces that are not opposite (outside the friction cone)
+red_printed_part,2f legacy,2,0.800,0.945,1.000,0.200,0.000,False,True,True,17.000,0.000,1.000,a pair closes on surfaces that are not opposite (outside the friction cone)
+sponge,4f legacy,4,0.700,0.964,0.000,0.000,0.000,False,False,False,,0.000,0.200,only 0 of 4 fingers reach the object
+sponge,4f composed,4,1.900,0.805,0.900,0.500,0.500,True,True,True,0.000,0.000,0.000,
+sponge,2f legacy,2,0.700,0.961,1.000,0.600,0.500,True,True,True,0.000,0.000,0.300,
+spray_bottle,4f legacy,4,0.900,0.889,0.000,0.000,0.000,False,False,False,,0.100,0.600,only 0 of 4 fingers reach the object
+spray_bottle,4f composed,4,2.200,0.782,1.000,0.000,0.000,False,False,False,,0.000,0.000,a pair closes on surfaces that are not opposite (outside the friction cone)
+spray_bottle,2f legacy,2,0.800,0.962,1.000,0.400,0.400,False,True,True,1.000,0.000,0.000,a pair closes on surfaces that are not opposite (outside the friction cone)
+steel_ball,4f legacy,4,0.700,0.978,0.000,0.000,0.000,False,False,False,,0.000,0.700,only 0 of 4 fingers reach the object
+steel_ball,4f composed,4,1.900,0.855,1.000,0.100,0.000,False,True,True,90.000,0.000,1.000,a pair closes on surfaces that are not opposite (outside the friction cone)
+steel_ball,2f legacy,2,0.700,0.927,1.000,0.500,0.000,False,True,False,,0.000,1.000,the gripper goes into the table
+tape_flat,4f legacy,4,0.700,0.949,0.000,0.000,0.000,False,False,False,,0.000,1.000,only 0 of 4 fingers reach the object
+tape_flat,4f composed,4,2.000,0.820,1.000,0.400,0.400,False,True,True,2.000,0.000,0.600,a pair closes on surfaces that are not opposite (outside the friction cone)
+tape_flat,2f legacy,2,0.800,0.956,1.000,0.800,0.000,False,True,True,29.000,0.000,1.000,the gripper goes into the table
+tape_standing,4f legacy,4,0.700,0.989,0.000,0.000,0.000,False,False,False,,0.000,0.600,only 0 of 4 fingers reach the object
+tape_standing,4f composed,4,2.000,0.864,0.900,0.000,0.000,False,False,False,,0.000,0.000,pairs grip 6 deg apart (10 mm of bending)
+tape_standing,2f legacy,2,0.700,0.959,1.000,0.500,0.400,False,True,True,1.000,0.000,0.300,a pair closes on surfaces that are not opposite (outside the friction cone)
+water_bottle,4f legacy,4,0.800,0.802,0.000,0.000,0.000,False,False,False,,0.000,0.600,only 2 of 4 fingers reach the object
+water_bottle,4f composed,4,2.300,0.793,1.000,0.500,0.500,True,True,True,0.000,0.000,0.000,
+water_bottle,2f legacy,2,0.800,0.935,1.000,0.200,0.200,False,True,True,1.000,0.000,0.100,a pair closes on surfaces that are not opposite (outside the friction cone)
+wooden_block,4f legacy,4,0.700,0.979,0.000,0.000,0.000,False,False,False,,0.000,1.000,only 0 of 4 fingers reach the object
+wooden_block,4f composed,4,1.800,0.866,0.900,0.600,0.000,False,True,False,,0.000,1.000,a pair closes on surfaces that are not opposite (outside the friction cone)
+wooden_block,2f legacy,2,0.700,0.956,1.000,0.900,0.000,False,True,True,28.000,0.000,1.000,the gripper goes into the table
+wooden_egg,4f legacy,4,0.700,0.983,0.000,0.000,0.000,False,False,False,,0.000,0.800,only 0 of 4 fingers reach the object
+wooden_egg,4f composed,4,1.900,0.779,1.000,0.000,0.000,False,True,True,40.000,0.000,1.000,a pair closes on surfaces that are not opposite (outside the friction cone)
+wooden_egg,2f legacy,2,0.700,0.862,1.000,0.800,0.400,False,True,True,4.000,0.000,0.500,the gripper goes into the table
+wooden_triangle,4f legacy,4,0.700,0.982,0.000,0.000,0.000,False,False,False,,0.000,0.700,only 0 of 4 fingers reach the object
+wooden_triangle,4f composed,4,1.900,0.841,1.000,0.000,0.000,False,False,False,,0.000,1.000,a pair closes on surfaces that are not opposite (outside the friction cone)
+wooden_triangle,2f legacy,2,0.700,0.984,1.000,0.900,0.000,False,True,True,12.000,0.000,1.000,the gripper goes into the table
+yellow_cone,4f legacy,4,0.700,0.971,0.100,0.000,0.000,False,False,False,,0.000,0.900,only 2 of 4 fingers reach the object
+yellow_cone,4f composed,4,2.000,0.772,1.000,0.100,0.000,False,True,True,35.000,0.000,0.800,a pair closes on surfaces that are not opposite (outside the friction cone)
+yellow_cone,2f legacy,2,0.700,0.954,1.000,0.800,0.700,False,True,True,1.000,0.000,0.100,a pair closes on surfaces that are not opposite (outside the friction cone)
