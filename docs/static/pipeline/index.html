@@ -1,0 +1,211 @@
+<!doctype html>
+<html><head><meta charset="utf-8">
+<style>
+*{box-sizing:border-box;margin:0;padding:0}
+html,body{background:#fff}
+body{width:1600px;font-family:"Helvetica Neue",Helvetica,Arial,sans-serif;color:#000;padding:30px 26px 24px;position:relative}
+.band{position:relative;border:2.5px dashed var(--c);background:var(--f);border-radius:26px;padding:46px 24px 22px;margin-top:62px}
+.band.first{margin-top:0}
+.head{position:absolute;top:-25px;left:22px;display:flex;align-items:center}
+.num{width:50px;height:50px;border-radius:50%;background:#fff;border:4px solid var(--c);font-weight:800;font-size:26px;display:flex;align-items:center;justify-content:center;position:relative;z-index:2}
+.pill{margin-left:-16px;padding:10px 22px 10px 30px;background:var(--p);border:2.5px solid var(--c);border-radius:14px;font-weight:800;font-size:20px;letter-spacing:.7px;text-transform:uppercase;white-space:nowrap}
+.q{margin-left:14px;font-size:17px;font-style:italic;font-weight:500;background:#fff;padding:5px 12px;border-radius:10px;white-space:nowrap}
+.s1{--c:#7A4DB8;--f:#F4EEFB;--p:#DFD0F4}
+.s2{--c:#2F74C0;--f:#EAF2FB;--p:#C9DEF5}
+.s3{--c:#3E8E46;--f:#ECF6EA;--p:#CBE7C8}
+.s4{--c:#8C6F52;--f:#F5F0EA;--p:#E4D7C8}
+.row{display:flex;align-items:center;justify-content:space-between}
+.cap{font-weight:800;font-size:14.5px;letter-spacing:.4px;text-transform:uppercase;line-height:1.2;margin-top:7px;text-align:center}
+.sub{font-size:14px;font-weight:500;line-height:1.25;text-align:center;margin-top:2px}
+/* input: a picture with a thick rounded frame (as in the references) */
+.in{display:flex;flex-direction:column;align-items:center}
+.in .pic{border:4px solid #111;border-radius:18px;overflow:hidden;background:#fff;display:flex}
+.in img{display:block;width:100%;height:100%;object-fit:cover}
+.intag{font-size:11.5px;font-weight:800;letter-spacing:1.2px;background:#111;color:#000;background:#fff;border:2px solid #111;border-radius:8px;padding:1px 8px;margin-bottom:6px}
+/* model or step: solid box */
+.model{position:relative;background:#fff;border:3px solid var(--c);border-radius:16px;padding:16px 14px 14px;text-align:center}
+.model .t{font-size:21px;font-weight:800;line-height:1.15}
+.model .d{font-size:14.5px;font-weight:500;line-height:1.3;margin-top:5px}
+.ico{position:absolute;top:-19px;right:-17px;width:38px;height:38px;border-radius:50%;background:#fff;border:2.5px solid var(--c);display:flex;align-items:center;justify-content:center}
+.ico svg{width:24px;height:24px}
+/* what is passed on: dashed box */
+.tok{position:relative;background:#fff;border:2.5px dashed #222;border-radius:16px;padding:8px 8px 9px;display:flex;flex-direction:column;align-items:center}
+.tok img{display:block;border-radius:9px;object-fit:cover}
+.tok .cap{margin-top:6px}
+.badge{position:absolute;top:-13px;left:-13px;width:28px;height:28px;border-radius:50%;background:#fff;border:3px solid var(--bc);font-weight:800;font-size:15px;display:flex;align-items:center;justify-content:center}
+.b1{--bc:#7A4DB8}.b2{--bc:#2F74C0}
+.arr{flex:0 0 auto;display:flex;align-items:center}
+.plus{font-size:26px;font-weight:700;padding:0 2px}
+.long{flex:0 0 auto;height:20px;position:relative}
+.long i{position:absolute;left:2px;right:12px;top:8.5px;height:3px;background:#000;border-radius:2px}
+.long::after{content:"";position:absolute;right:0;top:3px;border-left:13px solid #000;border-top:7px solid transparent;border-bottom:7px solid transparent}
+math{font-size:25px}
+.eq{margin-top:4px}
+.fingers{display:flex;gap:8px}
+.fopt{border-radius:10px;padding:3px 5px 4px;text-align:center;font-size:13.5px;font-weight:700;border:2.5px solid transparent}
+.fopt img{width:84px;height:74px;object-fit:contain;display:block;margin:0 auto}
+.fopt.sel{border-color:#7A4DB8;background:#F4EEFB}
+.fopt.no img{opacity:.4}
+.desc{font-size:15px;font-weight:500;line-height:1.6;text-align:center;padding:4px 8px}
+.desc b{font-weight:700}
+.group{display:flex;gap:14px;align-items:stretch}
+/* stage 3 */
+.s3grid{display:grid;grid-template-columns:1fr 372px;column-gap:0;align-items:stretch}
+.s3rows{display:flex;flex-direction:column;gap:22px;justify-content:space-between}
+.s3rows .row{justify-content:flex-start}
+.fill{flex:1 1 auto;display:flex;align-items:center}
+.hw{background:#fff;border:3px solid var(--c);border-radius:16px;padding:12px 14px 14px;text-align:center;display:flex;flex-direction:column;justify-content:center}
+.hw .t{font-size:21px;font-weight:800;letter-spacing:.3px}
+.hw .pics{display:flex;gap:10px;justify-content:center;margin:10px 0 9px;align-items:flex-end}
+.hw figure{display:flex;flex-direction:column;align-items:center}
+.hw figure img{display:block;border-radius:10px;border:2.5px solid #111;object-fit:cover}
+.hw figcaption{font-size:12.5px;font-weight:700;margin-top:3px}
+.hw .d{font-size:15.5px;font-weight:500;line-height:1.3}
+.legend{display:flex;gap:26px;align-items:center;justify-content:center;margin-top:22px;font-size:14.5px;font-weight:500;flex-wrap:wrap}
+.legend span{display:inline-flex;align-items:center;gap:8px}
+.legend .ico{position:static;width:30px;height:30px;border-color:#444}
+.legend .ico svg{width:19px;height:19px}
+.lg-solid{width:36px;height:22px;border:3px solid #444;border-radius:7px;background:#fff}
+.lg-dash{width:36px;height:22px;border:2.5px dashed #222;border-radius:7px;background:#fff}
+.lg-badge{position:static;width:26px;height:26px;--bc:#444}
+#wires{position:absolute;left:0;top:0;pointer-events:none}
+.wl{position:absolute;font-size:14.5px;font-weight:700;background:#fff;padding:2px 9px;border-radius:9px;white-space:nowrap;line-height:1.25}
+</style></head>
+<body>
+<svg width="0" height="0" style="position:absolute">
+  <defs>
+    <symbol id="snow" viewBox="0 0 24 24"><g stroke="#1E7BE0" stroke-width="2.1" stroke-linecap="round" fill="none">
+      <path d="M12 2v20M3.3 7l17.4 10M3.3 17L20.7 7"/>
+      <path d="M9.4 3.6L12 6.2l2.6-2.6M9.4 20.4L12 17.8l2.6 2.6M2.9 10.9l3.5-1 .9-3.5M21.1 13.1l-3.5 1-.9 3.5M2.9 13.1l3.5 1 .9 3.5M21.1 10.9l-3.5-1-.9-3.5"/></g></symbol>
+    <symbol id="gear" viewBox="0 0 24 24"><g fill="#111">
+      <path d="M10.3 1.5h3.4l.5 2.7 1.7.7 2.3-1.6 2.4 2.4-1.6 2.3.7 1.7 2.8.6v3.4l-2.8.5-.7 1.7 1.6 2.3-2.4 2.4-2.3-1.6-1.7.7-.5 2.8h-3.4l-.5-2.8-1.7-.7-2.3 1.6-2.4-2.4 1.6-2.3-.7-1.7-2.8-.5v-3.4l2.8-.6.7-1.7-1.6-2.3 2.4-2.4 2.3 1.6 1.7-.7z"/><circle cx="12" cy="12" r="3.6" fill="#fff"/></g></symbol>
+    <symbol id="ar" viewBox="0 0 46 20"><path d="M2 10h30" stroke="#000" stroke-width="3" fill="none" stroke-linecap="round"/><path d="M30 3l13 7-13 7z" fill="#000"/></symbol>
+  </defs>
+</svg>
+
+<!-- ───────────── Stage 1 ───────────── -->
+<div class="band first s1">
+  <div class="head"><div class="num">1</div><div class="pill">Gripper configuration</div><div class="q">Which fingers?</div></div>
+  <div class="row" id="row1" style="justify-content:flex-start">
+    <div class="in"><div class="intag">INPUT</div><div class="pic" style="width:188px;height:141px"><img src="img/photo.jpg"></div><div class="cap">Object photo</div><div class="sub">and its weight</div></div>
+    <div class="plus" style="margin:0 10px">+</div>
+    <div class="in"><div class="intag">INPUT</div><div class="pic" style="width:188px;height:141px;padding:6px 4px"><img src="img/gripper4.png" style="width:50%;object-fit:contain"><img src="img/gripper2.png" style="width:50%;object-fit:contain"></div><div class="cap">Gripper description</div><div class="sub">a short text</div></div>
+    <div class="arr" style="margin:0 12px"><svg width="46" height="20"><use href="#ar"/></svg></div>
+    <div class="model" style="width:236px"><div class="ico"><svg><use href="#snow"/></svg></div><div class="t">RoboBrain 2.5</div><div class="d">vision-language model</div></div>
+    <div class="long" id="arr1b" style="margin:0 14px;width:46px"><i></i></div>
+    <div class="group" style="flex:1 1 auto">
+      <div class="tok" id="fingers" style="width:232px"><div class="fingers"><div class="fopt sel"><img src="img/gripper4.png">4 fingers</div><div class="fopt no"><img src="img/gripper2.png">2 fingers</div></div><div class="cap">Fingers to use</div></div>
+      <div class="plus" style="align-self:center;margin:0 4px">+</div>
+      <div class="tok" style="flex:1 1 auto;justify-content:center"><div class="desc" style="white-space:nowrap;line-height:1.45"><b>material:</b> plastic &nbsp;·&nbsp; <b>friction:</b> medium<br><b>shape:</b> irregular<br><b>size:</b> 180 × 120 × 250 mm</div><div class="cap">Object description</div><div class="sub">used again in Stage 3</div></div>
+    </div>
+  </div>
+</div>
+
+<!-- ───────────── Stage 2 ───────────── -->
+<div class="band s2">
+  <div class="head"><div class="num">2</div><div class="pill">Grasp planning</div><div class="q">Where to grasp?</div></div>
+  <div class="row" style="justify-content:flex-start">
+    <div class="in"><div class="intag">INPUT</div>
+      <div style="position:relative;width:236px;height:177px">
+        <div class="pic" style="position:absolute;left:28px;top:0;width:196px;height:147px;border-width:3px"><img src="img/frame_c.jpg"></div>
+        <div class="pic" style="position:absolute;left:14px;top:14px;width:196px;height:147px;border-width:3px"><img src="img/frame_b.jpg"></div>
+        <div class="pic" style="position:absolute;left:0;top:28px;width:196px;height:147px"><img src="img/frame_a.jpg"></div>
+      </div>
+      <div class="cap">Video of the object</div><div class="sub">30 frames</div></div>
+    <div class="arr" style="margin:0 22px"><svg width="46" height="20"><use href="#ar"/></svg></div>
+    <div class="model" style="width:216px"><div class="ico"><svg><use href="#snow"/></svg></div><div class="t">VGGT</div><div class="d">3D reconstruction</div></div>
+    <div class="arr" style="margin:0 22px"><svg width="46" height="20"><use href="#ar"/></svg></div>
+    <div class="tok"><img src="img/cloud.png" style="width:212px;height:159px"><div class="cap">Point cloud</div><div class="sub">at real size</div></div>
+    <div class="arr" style="margin:0 22px"><svg width="46" height="20"><use href="#ar"/></svg></div>
+    <div class="model" id="graspgen" style="width:232px"><div class="ico"><svg><use href="#snow"/></svg></div><div class="t">GraspGen-X</div><div class="d">proposes grasps</div></div>
+    <div class="arr" style="margin:0 22px"><svg width="46" height="20"><use href="#ar"/></svg></div>
+    <div class="tok"><img src="img/candidates.png" style="width:212px;height:159px"><div class="cap">10 candidate grasps</div><div class="sub">passed on to Stage 3</div></div>
+  </div>
+</div>
+
+<!-- ───────────── Stage 3 ───────────── -->
+<div class="band s3">
+  <div class="head"><div class="num">3</div><div class="pill">Grasp selection and target force</div><div class="q">Which grasp, and how hard?</div></div>
+  <div class="s3grid">
+    <div class="s3rows">
+      <div class="row">
+        <div class="tok"><div class="badge b2">2</div><img src="img/candidates.png" style="width:128px;height:96px"><div class="cap" style="font-size:13.5px">10 candidate<br>grasps</div></div>
+        <div class="plus" style="margin:0 6px">+</div>
+        <div class="tok" style="width:124px;justify-content:center;padding:14px 6px"><div class="badge b1">1</div><div class="cap" style="font-size:13.5px;margin-top:0">Object<br>description</div></div>
+        <div class="arr" style="margin:0 7px"><svg width="46" height="20"><use href="#ar"/></svg></div>
+        <div class="model" style="width:196px;padding:16px 8px 14px"><div class="ico"><svg><use href="#snow"/></svg></div><div class="t">RoboBrain 2.5</div><div class="d">picks the grasp<br>most likely to hold</div></div>
+        <div class="arr" style="margin:0 7px"><svg width="46" height="20"><use href="#ar"/></svg></div>
+        <div class="tok"><img src="img/pick.png" style="width:132px;height:99px"><div class="cap">Best grasp</div></div>
+        <div class="arr" style="margin:0 7px"><svg width="46" height="20"><use href="#ar"/></svg></div>
+        <div class="model" style="width:176px;padding:8px 8px 9px"><img src="img/sim.jpg" style="width:100%;height:92px;object-fit:cover;display:block;border-radius:8px"><div class="t" style="font-size:17px;margin-top:6px">Simulation test</div><div class="d" style="margin-top:2px;font-size:13.5px">lift and shake:<br>does it hold?</div></div>
+      </div>
+      <div class="row">
+        <div class="tok"><div class="badge b2">2</div><img src="img/cloud.png" style="width:132px;height:99px"><div class="cap" style="font-size:13.5px">Point cloud</div><div class="sub" style="font-size:13px">2,048 points</div></div>
+        <div class="arr" style="margin:0 12px"><svg width="46" height="20"><use href="#ar"/></svg></div>
+        <div class="model" style="width:200px"><div class="ico"><svg><use href="#gear"/></svg></div><div class="t">PointNet</div><div class="d">predicts how dense<br>the object is</div></div>
+        <div class="arr" style="margin:0 12px"><svg width="46" height="20"><use href="#ar"/></svg></div>
+        <div class="tok" style="width:190px;padding:12px 8px"><div class="eq"><math><mrow><mover accent="true"><mi>m</mi><mo>^</mo></mover><mo>=</mo><mover accent="true"><mi>ρ</mi><mo>^</mo></mover><mspace width="0.18em"/><mi>V</mi></mrow></math></div><div class="cap">Predicted weight</div><div class="sub" style="font-size:13px">density × volume</div></div>
+        <div class="arr" style="margin:0 12px"><svg width="46" height="20"><use href="#ar"/></svg></div>
+        <div class="model" style="width:190px;padding:12px 10px"><div class="eq"><math><mrow><msup><mi>F</mi><mo>*</mo></msup><mo>=</mo><mover accent="true"><mi>m</mi><mo>^</mo></mover><mspace width="0.18em"/><mi>g</mi></mrow></math></div><div class="t" style="font-size:18px;margin-top:6px;letter-spacing:.3px">TARGET FORCE</div><div class="d" style="margin-top:2px;font-size:13.5px">weight × gravity</div></div>
+        <div class="fill to-hw"></div>
+      </div>
+    </div>
+    <div class="hw" id="hw">
+      <div class="t">HARDWARE TEST</div>
+      <div class="pics">
+        <figure><img src="img/hw_full.jpg" style="width:204px;height:150px;object-position:62% 50%"><figcaption>the real gripper</figcaption></figure>
+        <figure><img src="img/finger_sensor.jpg" style="width:118px;height:118px"><figcaption>tactile sensor</figcaption></figure>
+      </div>
+      <div class="d">The gripper closes until the tactile sensor <span style="white-space:nowrap">reads <math style="font-size:19px"><msup><mi>F</mi><mo>*</mo></msup></math>,</span> then lifts the object.</div>
+    </div>
+  </div>
+</div>
+
+<!-- ───────────── Stage 4 ───────────── -->
+<div class="band s4">
+  <div class="head"><div class="num">4</div><div class="pill">Force estimation from a camera</div><div class="q">Extra: can a camera read the force?</div></div>
+  <div class="row">
+    <div class="in"><div class="intag">INPUT</div><div class="pic" style="width:222px;height:125px"><img src="img/finger_camera.jpg"></div><div class="cap">Camera video</div><div class="sub">of one finger</div></div>
+    <div class="arr"><svg width="46" height="20"><use href="#ar"/></svg></div>
+    <div class="tok"><img src="img/finger_crop.png" style="width:118px;height:118px"><div class="cap">Finger crop</div><div class="sub" style="font-size:13px">224 × 224 px</div></div>
+    <div class="arr"><svg width="46" height="20"><use href="#ar"/></svg></div>
+    <div class="model" style="width:222px"><div class="ico"><svg><use href="#gear"/></svg></div><div class="t">ResNet-18</div><div class="d">reads the force from<br>how the finger bends</div></div>
+    <div class="arr"><svg width="46" height="20"><use href="#ar"/></svg></div>
+    <div class="tok" style="width:200px;padding:12px 8px"><div class="eq"><math><mover accent="true"><mi>F</mi><mo>^</mo></mover></math></div><div class="cap">Estimated force</div><div class="sub" style="font-size:13px">in every frame</div></div>
+    <div class="arr"><svg width="46" height="20"><use href="#ar"/></svg></div>
+    <div class="model" id="stop" style="width:316px"><div class="t" style="letter-spacing:.3px">STOP RULE</div><div class="d">stop closing when the average of the last 5 estimates reaches <math style="font-size:18px"><msup><mi>F</mi><mo>*</mo></msup></math></div></div>
+    <div style="width:34px"></div>
+  </div>
+</div>
+
+<div class="legend">
+  <span><span class="ico"><svg><use href="#snow"/></svg></span>pretrained model, used as it is</span>
+  <span><span class="ico"><svg><use href="#gear"/></svg></span>trained by us</span>
+  <span><span class="lg-solid"></span>a model or a step</span>
+  <span><span class="lg-dash"></span>what a step passes on</span>
+  <span><span class="badge lg-badge">2</span>comes from that stage</span>
+  <span><svg width="46" height="20"><path d="M2 10h30" stroke="#000" stroke-width="3" stroke-dasharray="7 6" fill="none"/><path d="M30 3l13 7-13 7z" fill="#000"/></svg>tested on recordings only</span>
+</div>
+
+<svg id="wires"><defs><marker id="mh" viewBox="0 0 14 14" refX="11" refY="7" markerWidth="14" markerHeight="14" markerUnits="userSpaceOnUse" orient="auto"><path d="M0 0.5l13 6.5-13 6.5z" fill="#000"/></marker></defs></svg>
+<script>
+function R(el){const r=el.getBoundingClientRect();return {l:r.left+scrollX,t:r.top+scrollY,r:r.right+scrollX,b:r.bottom+scrollY,cx:(r.left+r.right)/2+scrollX,cy:(r.top+r.bottom)/2+scrollY}}
+function line(svg,x1,y1,x2,y2,dash){const p=document.createElementNS('http://www.w3.org/2000/svg','path');p.setAttribute('d',`M${x1} ${y1}L${x2} ${y2}`);p.setAttribute('stroke','#000');p.setAttribute('stroke-width','3');p.setAttribute('fill','none');if(dash)p.setAttribute('stroke-dasharray','8 7');p.setAttribute('marker-end','url(#mh)');svg.appendChild(p)}
+function label(x,y,html,anchor){const d=document.createElement('div');d.className='wl';d.innerHTML=html;document.body.appendChild(d);const w=d.offsetWidth,h=d.offsetHeight;d.style.left=(anchor==='left'?x:anchor==='right'?x-w:x-w/2)+'px';d.style.top=(y-h/2)+'px'}
+window.addEventListener('load',()=>{
+  const svg=document.getElementById('wires');svg.setAttribute('width',document.body.scrollWidth);svg.setAttribute('height',document.body.scrollHeight);
+  // Stage 1 "fingers to use" -> GraspGen-X (straight down)
+  const b0=R(document.getElementById('graspgen')),a0=R(document.getElementById('fingers')),ar=document.getElementById('arr1b');
+  ar.style.width=Math.max(46,46+(b0.cx-a0.cx))+'px';
+  const a=R(document.getElementById('fingers')),b=R(document.getElementById('graspgen'));
+  const x=Math.min(Math.max(b.cx,a.l+24),a.r-24);line(svg,x,a.b+3,x,b.t-5,false);const bd=[...document.querySelectorAll('.band')].map(R);label(x+13,(bd[0].b+bd[1].t)/2,'2 or 4 fingers','left');
+  // Stage 3 rows -> hardware test
+  const hw=R(document.getElementById('hw'));
+  document.querySelectorAll('.to-hw').forEach(f=>{const r=R(f);line(svg,r.l+12,r.cy,hw.l-5,r.cy,false)});
+  // Stage 4 stop rule -> hardware test (dashed, straight up)
+  const s=R(document.getElementById('stop'));const xs=(Math.max(s.l,hw.l)+Math.min(s.r,hw.r))/2;line(svg,xs,s.t-3,xs,hw.b+5,true);
+  label(xs+13,(bd[2].b+bd[3].t)/2,'can replace the tactile sensor','left');
+  document.title='ready '+document.body.scrollHeight;
+});
+</script>
+</body></html>

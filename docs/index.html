@@ -1,0 +1,371 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+  <meta charset="utf-8">
+  <title>Vision-Based Robotic Grasping with a Reconfigurable Fin-Ray Gripper</title>
+  <meta name="description" content="A vision-based pipeline that chooses the gripper configuration, plans a grasp and sets the grip force for a reconfigurable fin-ray gripper.">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <link rel="stylesheet" href="static/css/index.css">
+</head>
+
+<body>
+  <div class="container" id="header">
+    <h2 id="title"><b>Vision-Based Robotic Grasping</b><br>with a Reconfigurable Fin-Ray Gripper</h2>
+  </div>
+
+  <div class="container" id="main">
+    <ul class="list-inline">
+      <li>Dipti Dhawade</li>
+      <li>Tanu Adhikari</li>
+      <li>Sohan Panda</li>
+      <li>Sandeep Manjanna</li>
+    </ul>
+    <ul class="list-inline">
+      <li>Plaksha University</li>
+    </ul>
+    <div class="links">
+      <a class="button" href="https://github.com/cherie-dips/CVP_Project">
+        <svg viewBox="0 0 16 16" fill="currentColor" aria-hidden="true"><path d="M8 0c4.42 0 8 3.58 8 8a8.013 8.013 0 0 1-5.45 7.59c-.4.08-.55-.17-.55-.38 0-.27.01-1.13.01-2.2 0-.75-.25-1.23-.54-1.48 1.78-.2 3.65-.88 3.65-3.95 0-.88-.31-1.59-.82-2.15.08-.2.36-1.02-.08-2.12 0 0-.67-.22-2.2.82-.64-.18-1.32-.27-2-.27-.68 0-1.36.09-2 .27-1.53-1.03-2.2-.82-2.2-.82-.44 1.1-.16 1.92-.08 2.12-.51.56-.82 1.28-.82 2.15 0 3.06 1.86 3.75 3.64 3.95-.23.2-.44.55-.51 1.07-.46.21-1.61.55-2.33-.66-.15-.24-.6-.83-1.23-.82-.67.01-.27.38.01.53.34.19.73.9.82 1.13.16.45.68 1.31 2.69.94 0 .67.01 1.3.01 1.49 0 .21-.15.45-.55.38A7.995 7.995 0 0 1 0 8c0-4.42 3.58-8 8-8Z"/></svg>
+        <span>Code</span>
+      </a>
+      <a class="button" href="static/slides/Presentation.pdf">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="4" width="18" height="12"/><path d="M12 16v4M8 20h8"/></svg>
+        <span>Slides</span>
+      </a>
+    </div>
+
+    <br>
+    <video id="firstvid" controls playsinline autoplay loop muted poster="static/videos/teaser.jpg" src="static/videos/teaser.mp4"></video>
+    <div class="cap">One object through the pipeline: the video of the object, its 3D point cloud with ten candidate grasps
+      (the chosen one in blue), the simulation test of the chosen grasp, and the real gripper squeezing the object.</div>
+
+    <!-- ─────────────────────────── Abstract ─────────────────────────── -->
+    <h3>Abstract</h3>
+    <div class="text-justify">
+      A single robot typically applies the same gripper configuration for all kinds of objects regardless of their
+      geometry or material. It works in a controlled industrial setting but limits the robot’s ability to handle a
+      diverse set of objects in unstructured environments. We propose a three-stage vision-based pipeline that reasons
+      over the object’s appearance to select a gripper configuration and plans a grasp pose before making any contact.
+      In Stage 1, a vision-language model (BAAI/RoboBrain2.5-4B) takes an RGB image as input with the gripper
+      description and predicts whether a 2-finger or 4-finger configuration is suitable for the object. It has achieved
+      77.4% accuracy across 31 objects. In Stage 2, object point clouds reconstructed from video using VGGT with the
+      description of the gripper are fed to GraspGen-X, a diffusion-based 6-DoF planner, which generates and ranks
+      candidate grasps according to the passed configuration. The grasp validity is verified in PyBullet simulation,
+      where a grasp holds for 19/31 objects with the 4-finger and 15/31 with the 2-finger configuration, and the
+      simulation agrees with the real gripper on 22/31 and 21/31 objects respectively, with hardware trials confirming
+      feasibility. In Stage 3, we take the material type from Stage 1 and then ask the VLM to predict the best grasp
+      out of the 10 grasps given by GraspGen-X. The target force is then calculated from the object’s weight as
+      predicted by a PointNet from the point cloud. The real gripper, closed until a tactile sensor read the target
+      force, lifted all three objects tested. This work demonstrates that selecting a gripper configuration, planning
+      a grasp pose and estimating the grip force can each be achieved by vision, forming a modular pipeline for
+      generalizable robotic manipulation. In an additional Stage 4, we have also trained a ResNet-18 to estimate the
+      grip force from a camera image of the bending fin-ray finger, with a mean absolute error of 0.81 N on unseen
+      objects against 1.78 N when always predicting the mean force.
+    </div>
+
+    <!-- ─────────────────────────── Pipeline ─────────────────────────── -->
+    <h3>Pipeline</h3>
+    <div class="text-justify">
+      For each new object the pipeline answers three questions from camera images: which fingers to use, where to
+      grasp, and how hard to squeeze. An extra fourth stage reads the grip force from a camera.
+    </div>
+    <br>
+    <a href="static/images/pipeline_full.png"><img src="static/images/pipeline.png" alt="The pipeline in four stages"></a>
+    <div class="cap">Each band is one stage. Solid boxes are models or steps; dashed boxes are what a step passes on.
+      The pictures show one object, a 3D-printed part. Click the diagram for the full size.</div>
+
+    <div class="scroll">
+      <table class="table">
+        <thead><tr><th>Stage</th><th>Question</th><th>Method</th><th>Main result</th></tr></thead>
+        <tbody>
+          <tr><td>1</td><td>Which fingers?</td><td>RoboBrain 2.5 (vision-language model)</td><td>right for 24 of 31 objects</td></tr>
+          <tr><td>2</td><td>Where to grasp?</td><td>VGGT, GraspGen-X</td><td>up to 10 candidate grasps per object</td></tr>
+          <tr><td>3</td><td>Which grasp, and how hard?</td><td>RoboBrain 2.5, PyBullet simulation, PointNet, <math><mi>F</mi><mo>=</mo><mi>m</mi><mi>g</mi></math>, tactile sensor</td><td>the picked grasp held in simulation for 12 of 31 objects; the real gripper lifted 3 of 3 objects</td></tr>
+          <tr><td>4 (extra)</td><td>Can a camera read the force?</td><td>ResNet-18</td><td>0.81 N average error on unseen objects</td></tr>
+        </tbody>
+      </table>
+    </div>
+
+    <!-- ─────────────────────────── Gripper and objects ─────────────────────────── -->
+    <h3>The Gripper and the Objects</h3>
+    <div class="text-justify">
+      The gripper has four identical fin-ray fingers, 3D-printed in soft TPU and arranged in a cross. Each finger is
+      85 mm long and bends around the object it presses on. One screw closes all fingers together. Removing two
+      opposite fingers turns it into a 2-finger gripper. We tested 27 everyday objects, from a 3 g sponge to a 554 g
+      steel mirror ball. Three were filmed in two poses and two identical marbles separately, which gives 31 objects.
+      For each one we recorded a photo, its weight, a video on a square board, and whether the real gripper held it
+      with 2 fingers and with 4.
+    </div>
+    <div class="grid g2 pair">
+      <figure><img src="static/images/gripper_4_fingers.jpg" alt=""><figcaption>4-finger configuration</figcaption></figure>
+      <figure><img src="static/images/gripper_2_fingers.jpg" alt=""><figcaption>2-finger configuration</figcaption></figure>
+    </div>
+    <br>
+    <img src="static/images/objects.jpg" alt="The 27 objects">
+    <div class="cap">The 27 objects.</div>
+
+    <!-- ─────────────────────────── Stage 1 ─────────────────────────── -->
+    <h3>Stage 1: Which Fingers?</h3>
+    <div class="text-justify">
+      RoboBrain 2.5, a vision-language model, is used as it is, without any training. It receives one photo of the
+      object, its weight and a short text that describes the gripper. It answers with the configuration (2 fingers,
+      4 fingers, or not graspable) and a description of the object: shape, material, surface friction and size.
+      An answer is right when the real gripper held the object with that configuration.
+    </div>
+    <div class="gallery">
+      <div class="card"><img loading="lazy" src="static/images/objects/sponge.jpg" alt="Sponge"><div><b>Sponge</b><br>RoboBrain: 4 fingers<br>Real: 2 or 4 fingers</div></div>
+      <div class="card"><img loading="lazy" src="static/images/objects/wooden_egg.jpg" alt="Wooden egg"><div><b>Wooden egg</b><br>RoboBrain: 2 fingers<br>Real: 2 or 4 fingers</div></div>
+      <div class="card"><img loading="lazy" src="static/images/objects/red_printed_part.jpg" alt="3D-printed part"><div><b>3D-printed part</b><br>RoboBrain: 4 fingers<br>Real: 2 or 4 fingers</div></div>
+      <div class="card"><img loading="lazy" src="static/images/objects/tape_standing.jpg" alt="Tape roll"><div><b>Tape roll</b><br>RoboBrain: 4 fingers<br>Real: 4 fingers only</div></div>
+      <div class="card"><img loading="lazy" src="static/images/objects/paint_brush.jpg" alt="Paint brush"><div><b>Paint brush</b><br>RoboBrain: 2 fingers<br>Real: 2 fingers only</div></div>
+      <div class="card"><img loading="lazy" src="static/images/objects/yellow_cone.jpg" alt="Yellow cone"><div><b>Yellow cone</b><br>RoboBrain: 4 fingers<br>Real: 4 fingers only</div></div>
+      <div class="card wrong"><img loading="lazy" src="static/images/objects/pliers.jpg" alt="Pliers"><div><b>Pliers</b><br>RoboBrain: 2 fingers<br>Real: 4 fingers only</div></div>
+      <div class="card wrong"><img loading="lazy" src="static/images/objects/duster.jpg" alt="Duster"><div><b>Duster</b><br>RoboBrain: 4 fingers<br>Real: 2 fingers only</div></div>
+    </div>
+    <div class="cap">Eight of the 31 objects: six where RoboBrain's choice was right (green frame) and two where it was wrong (red frame). "Real" is what the real gripper holds the object with.</div>
+    <table class="table">
+      <thead><tr><th>Method</th><th>Right</th><th>Accuracy</th></tr></thead>
+      <tbody>
+        <tr class="ours"><td>RoboBrain 2.5</td><td>24 of 31</td><td>77.4%</td></tr>
+        <tr><td>Always 4 fingers</td><td>24 of 31</td><td>77.4%</td></tr>
+        <tr><td>Always 2 fingers</td><td>23 of 31</td><td>74.2%</td></tr>
+      </tbody>
+    </table>
+    <div class="text-justify">
+      RoboBrain chose 4 fingers for 28 objects and 2 fingers for 3, so it scores the same as always choosing 4.
+    </div>
+
+    <!-- ─────────────────────────── Stage 2 ─────────────────────────── -->
+    <h3>Stage 2: Where to Grasp?</h3>
+    <div class="text-justify">
+      <b>3D reconstruction.</b> VGGT turns 30 frames of the video into a coloured point cloud. The cloud has no real
+      scale, so we scale it until the board's side equals 0.303 m, and then cut out the object.
+      <b>Grasp generation.</b> GraspGen-X proposes grasps on the object's point cloud and scores them. A 4-finger grasp
+      combines two 2-finger grasps that are 90° apart. Grasps that would hit the table are removed, and the 10 best
+      remaining are the candidate grasps that go to Stage 3.
+    </div>
+    <div class="picker">
+      <button data-key="sponge" class="on"><img src="static/images/objects/sponge.jpg" alt="">Sponge</button>
+      <button data-key="wooden_egg"><img src="static/images/objects/wooden_egg.jpg" alt="">Wooden egg</button>
+      <button data-key="earbuds_case"><img src="static/images/objects/earbuds_case.jpg" alt="">Earbuds case</button>
+      <button data-key="cardboard_cone"><img src="static/images/objects/cardboard_cone.jpg" alt="">Cardboard cone</button>
+      <button data-key="wooden_triangle"><img src="static/images/objects/wooden_triangle.jpg" alt="">Wooden triangle</button>
+      <button data-key="wooden_block"><img src="static/images/objects/wooden_block.jpg" alt="">Wooden block</button>
+      <button data-key="red_printed_part"><img src="static/images/objects/red_printed_part.jpg" alt="">3D-printed part</button>
+      <button data-key="tape_standing"><img src="static/images/objects/tape_standing.jpg" alt="">Tape roll</button>
+    </div>
+    <div class="grid g3 tiles">
+      <figure><video id="v-input" muted loop playsinline preload="none" poster="static/videos/input_sponge.jpg" data-src="static/videos/input_sponge.mp4"></video><figcaption>The video of the object (room blurred)</figcaption></figure>
+      <figure><video id="v-scene" muted loop playsinline preload="none" poster="static/videos/scene_sponge.jpg" data-src="static/videos/scene_sponge.mp4"></video><figcaption>The point cloud from VGGT: board and object</figcaption></figure>
+      <figure><video id="v-cands" muted loop playsinline preload="none" poster="static/videos/cands_sponge.jpg" data-src="static/videos/cands_sponge.mp4"></video><figcaption>The candidate grasps from GraspGen-X</figcaption></figure>
+    </div>
+    <div id="facts-2" class="facts text-justify"><b>Sponge</b> (3 g). Stage 1 chose 4 fingers. GraspGen-X gives 10 candidate grasps that are clear of the table.</div>
+
+    <!-- ─────────────────────────── Stage 3 ─────────────────────────── -->
+    <h3>Stage 3: Which Grasp, and How Hard?</h3>
+    <h4>RoboBrain picks the best grasp</h4>
+    <div class="text-justify">
+      GraspGen-X scores a grasp by geometry only. RoboBrain 2.5 therefore picks the grasp most likely to hold, using
+      what it knows about the object: a picture of the candidates, its own description from Stage 1 (material,
+      friction, shape, size) and a list of the candidates' properties.
+    </div>
+    <div class="grid g3 tiles boxed small">
+      <figure><img loading="lazy" src="static/images/choice_object.jpg" alt=""><figcaption>(a) object</figcaption></figure>
+      <figure><img loading="lazy" src="static/images/choice_candidates.png" alt=""><figcaption>(b) ten candidate grasps</figcaption></figure>
+      <figure><img loading="lazy" src="static/images/choice_pick.png" alt=""><figcaption>(c) grasp chosen by RoboBrain</figcaption></figure>
+    </div>
+    <div class="cap">The object, the ten candidates (the pick in blue), and the pick closed on the object.</div>
+
+    <h4>Simulation test of the picked grasp</h4>
+    <div class="text-justify">
+      Only the grasp that RoboBrain picked is tested in the PyBullet simulation. The gripper approaches, closes,
+      lifts the object 15 cm and shakes it. The grasp has held if the object is still in the gripper and has slipped
+      less than 3 cm.
+    </div>
+    <div class="picker">
+      <button data-key="sponge" class="on"><img src="static/images/objects/sponge.jpg" alt="">Sponge</button>
+      <button data-key="wooden_egg"><img src="static/images/objects/wooden_egg.jpg" alt="">Wooden egg</button>
+      <button data-key="earbuds_case"><img src="static/images/objects/earbuds_case.jpg" alt="">Earbuds case</button>
+      <button data-key="cardboard_cone"><img src="static/images/objects/cardboard_cone.jpg" alt="">Cardboard cone</button>
+      <button data-key="wooden_triangle"><img src="static/images/objects/wooden_triangle.jpg" alt="">Wooden triangle</button>
+      <button data-key="wooden_block"><img src="static/images/objects/wooden_block.jpg" alt="">Wooden block</button>
+      <button data-key="red_printed_part"><img src="static/images/objects/red_printed_part.jpg" alt="">3D-printed part</button>
+      <button data-key="tape_standing"><img src="static/images/objects/tape_standing.jpg" alt="">Tape roll</button>
+    </div>
+    <div class="grid g2 tiles">
+      <figure><video id="v-grasps" muted loop playsinline preload="none" poster="static/videos/grasps_sponge.jpg" data-src="static/videos/grasps_sponge.mp4"></video><figcaption>The candidates with RoboBrain's pick in blue</figcaption></figure>
+      <figure><video id="v-sim" muted loop playsinline preload="none" poster="static/videos/sim_sponge.jpg" data-src="static/videos/sim_sponge.mp4"></video><figcaption>The simulation test of the picked grasp</figcaption></figure>
+    </div>
+    <div id="facts-3" class="facts text-justify"><b>Sponge</b>. RoboBrain picked candidate 1 of 10. In the simulation this grasp: <b>held</b>.</div>
+    <table class="table">
+      <thead><tr><th>Grasp chosen by</th><th>Objects whose grasp held in simulation</th></tr></thead>
+      <tbody>
+        <tr class="ours"><td>RoboBrain 2.5</td><td>12 of 31 (38.7%)</td></tr>
+        <tr><td>GraspGen-X top score</td><td>10 of 31 (32.3%)</td></tr>
+        <tr><td>A random candidate (expected)</td><td>10.6 of 31 (34.1%)</td></tr>
+        <tr><td>Any candidate (the upper limit)</td><td>18 of 31 (58.1%)</td></tr>
+      </tbody>
+    </table>
+    <div class="text-justify">
+      The picked grasp held for 12 of the 31 objects, two more than the top-scored grasp. In most failed tests the
+      object never left the table, and the heavier objects were the hardest to hold.
+    </div>
+    <br>
+    <video class="frame" muted loop playsinline preload="none" poster="static/videos/sim_all.jpg" data-src="static/videos/sim_all.mp4"></video>
+    <div class="cap">The simulation test of the picked grasp for all 31 objects.</div>
+    <div class="text-justify">
+      For the three other rows of the table, and to compare the simulation with the real gripper, every candidate was
+      also simulated, with both configurations:
+    </div>
+    <table class="table">
+      <thead><tr><th>Configuration</th><th>Candidates that held</th><th>Objects with a candidate that held</th><th>Agrees with the real gripper</th></tr></thead>
+      <tbody>
+        <tr><td>4 fingers</td><td>86 of 276 (31%)</td><td>19 of 31</td><td>22 of 31</td></tr>
+        <tr><td>2 fingers</td><td>64 of 278 (23%)</td><td>15 of 31</td><td>21 of 31</td></tr>
+      </tbody>
+    </table>
+    <div class="text-justify">
+      We also executed the picked grasp on the real gripper, held by hand, for 11 objects.
+    </div>
+    <div class="grid g4 tiles">
+      <figure><video muted loop playsinline preload="none" poster="static/videos/real_tape_roll.jpg" data-src="static/videos/real_tape_roll.mp4"></video><figcaption>Tape roll</figcaption></figure>
+      <figure><video muted loop playsinline preload="none" poster="static/videos/real_red_part.jpg" data-src="static/videos/real_red_part.mp4"></video><figcaption>3D-printed part</figcaption></figure>
+      <figure><video muted loop playsinline preload="none" poster="static/videos/real_wooden_egg.jpg" data-src="static/videos/real_wooden_egg.mp4"></video><figcaption>Wooden egg</figcaption></figure>
+      <figure><video muted loop playsinline preload="none" poster="static/videos/real_wooden_triangle.jpg" data-src="static/videos/real_wooden_triangle.mp4"></video><figcaption>Wooden triangle</figcaption></figure>
+    </div>
+    <div class="cap">The real gripper, held by hand, lifting objects with the grasp the pipeline chose.</div>
+
+    <h4>PointNet predicts the weight</h4>
+    <div class="text-justify">
+      The target force needs the object's weight. A PointNet predicts it from 2,048 coloured points of the point cloud,
+      so that no scale is needed. The network predicts the density
+      <math><mover accent="true"><mi>ρ</mi><mo>^</mo></mover></math>, the object's mass per volume
+      <math><mi>V</mi></math> of the convex hull of its points. The size comes from the geometry, and the network only
+      learns how dense an object is. It is trained on 44 objects of the YCB set.
+    </div>
+    <div class="eq"><math display="block"><mrow><mover accent="true"><mi>m</mi><mo>^</mo></mover><mo>=</mo><mover accent="true"><mi>ρ</mi><mo>^</mo></mover><mspace width="0.2em"/><mi>V</mi></mrow></math></div>
+    <table class="table">
+      <thead><tr><th>On our 31 objects</th><th>Within ×2</th><th>Within ×3</th><th>Largest error</th></tr></thead>
+      <tbody>
+        <tr class="ours"><td>PointNet</td><td>12 of 31</td><td>18 of 31</td><td>×12</td></tr>
+        <tr><td>Always 54 g (the middle weight)</td><td>20 of 31</td><td>22 of 31</td><td>×18</td></tr>
+      </tbody>
+    </table>
+    <div class="text-justify">
+      On the YCB objects (five-fold cross-validation) the weight is within a factor of 2 for 32 of 44 objects. On our
+      objects the fixed answer does better than PointNet: the network was trained on clean 3D models, while our point
+      clouds come from a video.
+    </div>
+
+    <h4>Target force and hardware test</h4>
+    <div class="text-justify">
+      The target force per finger is the predicted weight times gravity:
+    </div>
+    <div class="eq"><math display="block"><mrow><msup><mi>F</mi><mo>*</mo></msup><mo>=</mo><mover accent="true"><mi>m</mi><mo>^</mo></mover><mspace width="0.2em"/><mi>g</mi></mrow></math></div>
+    <div class="text-justify">
+      For comparison, to hold an object of mass <math><mi>m</mi></math> by friction alone, each of
+      <math><mi>n</mi></math> fingers must push with at least
+    </div>
+    <div class="eq"><math display="block"><mrow><msub><mi>F</mi><mtext>min</mtext></msub><mo>=</mo><mfrac><mrow><mi>m</mi><mspace width="0.15em"/><mi>g</mi></mrow><mrow><mi>n</mi><mspace width="0.15em"/><mi>μ</mi></mrow></mfrac><mspace width="1.2em"/><mo>(</mo><mi>μ</mi><mo>=</mo><mn>0.8</mn><mo>)</mo></mrow></math></div>
+    <div class="text-justify">
+      A tactile sensor (6 × 6 pressure cells) sits on the contact side of one finger; we calibrated it with known
+      weights. We close the real gripper on the object until the sensor reads
+      <math><msup><mi>F</mi><mo>*</mo></msup></math>, and then lift the object.
+    </div>
+    <div class="side">
+      <table class="table">
+        <thead><tr><th></th><th>Marker</th><th>Tape roll</th><th>Duster</th></tr></thead>
+        <tbody>
+          <tr><td>Measured weight (g)</td><td>30.4</td><td>62.0</td><td>59.6</td></tr>
+          <tr><td>Predicted weight (g)</td><td>36.1</td><td>119.3</td><td>237.8</td></tr>
+          <tr><td>Target force (N)</td><td>0.35</td><td>1.17</td><td>2.33</td></tr>
+          <tr><td>Sensor reading (N)</td><td>0.40</td><td>1.21</td><td>2.44</td></tr>
+          <tr><td>Lifted</td><td>yes</td><td>yes</td><td>yes</td></tr>
+        </tbody>
+      </table>
+      <div class="hw">
+        <div class="hd">Marker</div><div class="hd">Tape roll</div><div class="hd">Duster</div>
+        <img loading="lazy" src="static/images/hardware_marker.jpg" alt="The real gripper holding the marker">
+        <img loading="lazy" src="static/images/hardware_tape_roll.jpg" alt="The real gripper holding the tape roll">
+        <img loading="lazy" src="static/images/hardware_duster.jpg" alt="The real gripper holding the duster">
+        <img loading="lazy" src="static/images/sensor_marker.jpg" alt="The sensor program for the marker">
+        <img loading="lazy" src="static/images/sensor_tape_roll.jpg" alt="The sensor program for the tape roll">
+        <img loading="lazy" src="static/images/sensor_duster.jpg" alt="The sensor program for the duster">
+      </div>
+    </div>
+    <div class="cap">Left: the three tests. Right, top: the real gripper holds the lifted object. Right, bottom: the sensor program at that
+      moment, with the force, the cells and the calibration graph (the dot marks the reading).</div>
+    <div class="text-justify">
+      The gripper lifted and held all three objects. PointNet predicted more than the real weight for all three, so
+      this test covers only target forces above <math><msub><mi>F</mi><mtext>min</mtext></msub></math>.
+    </div>
+
+    <!-- ─────────────────────────── Stage 4 ─────────────────────────── -->
+    <h3>Stage 4 (Extra): Reading the Force from a Camera</h3>
+    <div class="text-justify">
+      The hardware test needs a tactile sensor on the finger. In this stage a camera learns to read the force instead.
+      A camera looks at the finger that carries the sensor, and a 224 × 224 px crop follows the finger. A ResNet-18
+      reads the crop and gives two outputs: whether the finger is touching the object, and the force. The estimate is
+      the force when the finger is touching, and zero otherwise. Every object is tested by a model that never saw it.
+    </div>
+    <div class="grid g2">
+      <figure><video class="frame" controls muted loop playsinline preload="none" poster="static/videos/force_22.jpg" data-src="static/videos/force_22.mp4"></video></figure>
+      <figure><video class="frame" controls muted loop playsinline preload="none" poster="static/videos/force_04.jpg" data-src="static/videos/force_04.mp4"></video></figure>
+      <figure><video class="frame" controls muted loop playsinline preload="none" poster="static/videos/force_14.jpg" data-src="static/videos/force_14.mp4"></video></figure>
+      <figure><video class="frame" controls muted loop playsinline preload="none" poster="static/videos/force_03.jpg" data-src="static/videos/force_03.mp4"></video></figure>
+    </div>
+    <div class="cap">Four recordings of objects the model never saw in training. Black: the tactile sensor. Blue: the estimate from the camera.</div>
+    <table class="table">
+      <thead><tr><th>Measure</th><th>ResNet-18 (ours)</th><th>Always the average force</th></tr></thead>
+      <tbody>
+        <tr><td>Average error, all frames</td><td><b>0.81 N</b></td><td>1.78 N</td></tr>
+        <tr><td>Average error, touching</td><td>1.88 N</td><td>2.45 N</td></tr>
+        <tr><td>Average error, not touching</td><td>0.16 N</td><td>1.38 N</td></tr>
+        <tr><td>Frames within 1 N</td><td>72%</td><td>15%</td></tr>
+        <tr><td>Touching or not, called right</td><td>87%</td><td>–</td></tr>
+      </tbody>
+    </table>
+    <div class="text-justify">
+      The estimate reads low on hard squeezes: about 2 N low when the sensor reads 4 to 8 N.
+    </div>
+    <h4>Stop rule</h4>
+    <div class="text-justify">
+      While the gripper closes, the network estimates the force in every frame. The gripper stops at the first frame
+      <math><mi>t</mi></math> where the average of the last <math><mi>k</mi><mo>=</mo><mn>5</mn></math> estimates
+      reaches the target force:
+    </div>
+    <div class="eq"><math display="block"><mrow><mfrac><mn>1</mn><mi>k</mi></mfrac><munderover><mo>∑</mo><mrow><mi>i</mi><mo>=</mo><mn>0</mn></mrow><mrow><mi>k</mi><mo>−</mo><mn>1</mn></mrow></munderover><msub><mover accent="true"><mi>F</mi><mo>^</mo></mover><mrow><mi>t</mi><mo>−</mo><mi>i</mi></mrow></msub><mo>≥</mo><msup><mi>F</mi><mo>*</mo></msup></mrow></math></div>
+    <div class="text-justify">
+      This rule has not run on the real gripper yet. We replayed it on 34 recorded squeezes of 20 objects, which were
+      made by hand without a force limit. A stop counts as good when the force at the stop is at least
+      <math><msub><mi>F</mi><mtext>min</mtext></msub></math> and at most 1 N above
+      <math><msup><mi>F</mi><mo>*</mo></msup></math>.
+    </div>
+    <table class="table">
+      <thead><tr><th>Measure</th><th>Stop at the target force</th><th>No force limit</th></tr></thead>
+      <tbody>
+        <tr><td>Average force on the sensor</td><td>1.42 N</td><td>4.86 N</td></tr>
+        <tr><td>Average force above the target</td><td>0.45 N</td><td>3.89 N</td></tr>
+        <tr><td>Squeezes that end in the good range</td><td>14 of 34</td><td>4 of 34</td></tr>
+      </tbody>
+    </table>
+    <div class="text-justify">
+      The stop came too early in 11 squeezes, too late in 6, and never in 3.
+    </div>
+
+    <!-- ─────────────────────────── Limits ─────────────────────────── -->
+    <h3>Limits</h3>
+    <ul class="plain">
+      <li>In Stage 1, RoboBrain chose 4 fingers for 28 of the 31 objects, so its accuracy equals always choosing 4.</li>
+      <li>The simulation uses one friction coefficient (μ = 0.8) for every material.</li>
+      <li>The target force depends on the predicted weight, which was within a factor of 2 for only 12 of 31 objects. The hardware test covers three objects.</li>
+      <li>The camera-based stop rule has only been replayed on recordings.</li>
+    </ul>
+  </div>
+
+  <script>window.OBJECTS = {"sponge": {"stage2": "<b>Sponge</b> (3 g). Stage 1 chose 4 fingers. GraspGen-X gives 10 candidate grasps that are clear of the table.", "stage3": "<b>Sponge</b>. RoboBrain picked candidate 1 of 10. In the simulation this grasp: <b>held</b>."}, "wooden_egg": {"stage2": "<b>Wooden egg</b> (51.4 g). Stage 1 chose 2 fingers. GraspGen-X gives 10 candidate grasps that are clear of the table.", "stage3": "<b>Wooden egg</b>. RoboBrain picked candidate 1 of 10. In the simulation this grasp: <b>held</b>."}, "earbuds_case": {"stage2": "<b>Earbuds case</b> (36 g). Stage 1 chose 4 fingers. GraspGen-X gives 10 candidate grasps that are clear of the table.", "stage3": "<b>Earbuds case</b>. RoboBrain picked candidate 1 of 10. In the simulation this grasp: <b>held</b>."}, "cardboard_cone": {"stage2": "<b>Cardboard cone</b> (6 g). Stage 1 chose 4 fingers. GraspGen-X gives 10 candidate grasps that are clear of the table.", "stage3": "<b>Cardboard cone</b>. RoboBrain picked candidate 6 of 10. In the simulation this grasp: <b>held</b>."}, "wooden_triangle": {"stage2": "<b>Wooden triangle</b> (52.6 g). Stage 1 chose 4 fingers. GraspGen-X gives 10 candidate grasps that are clear of the table.", "stage3": "<b>Wooden triangle</b>. RoboBrain picked candidate 9 of 10. In the simulation this grasp: <b>held</b>."}, "wooden_block": {"stage2": "<b>Wooden block</b> (5.2 g). Stage 1 chose 4 fingers. GraspGen-X gives 10 candidate grasps that are clear of the table.", "stage3": "<b>Wooden block</b>. RoboBrain picked candidate 9 of 10. In the simulation this grasp: <b>held</b>."}, "red_printed_part": {"stage2": "<b>3D-printed part</b> (82.6 g). Stage 1 chose 4 fingers. GraspGen-X gives 10 candidate grasps that are clear of the table.", "stage3": "<b>3D-printed part</b>. RoboBrain picked candidate 3 of 10. In the simulation this grasp: <b>not lifted</b>."}, "tape_standing": {"stage2": "<b>Tape roll</b> (62 g). Stage 1 chose 4 fingers. GraspGen-X gives 10 candidate grasps that are clear of the table.", "stage3": "<b>Tape roll</b>. RoboBrain picked candidate 1 of 10. In the simulation this grasp: <b>not lifted</b>."}};</script>
+  <script src="static/js/index.js"></script>
+</body>
+
+</html>

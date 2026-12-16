@@ -1,5 +1,5 @@
 # In git: the four stage folders (the notebooks with their saved outputs, and their results), figures/ (the pictures
-# shown in the README), this file and the README.
+# shown in the README), docs/ (the project site, served by GitHub Pages), this file and the README.
 # Everything else stays on the computer only.
 
 # ── Folders kept locally ─────────────────────────────────────────────────────
@@ -46,12 +46,16 @@ stage4_force_estimation/model/
 *.mkv
 *.webm
 !stage2_grasp/results/2.3_check_in_simulation/videos/*.mp4
+!stage3_force/results/3.3_simulate_best_grasp/videos/*.mp4
+# ... and the short, compressed clips of the project site
+!docs/static/videos/*.mp4
 
 # any phone photo or video dropped into the project under its WhatsApp name
 WhatsApp*
 
 # ── Local tools, scratch and editor files ───────────────────────────────────
 .claude/
+.vscode/
 scheduled_tasks.lock
 __pycache__/
 .ipynb_checkpoints/

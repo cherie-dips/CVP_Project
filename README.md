@@ -4,6 +4,8 @@ Our gripper has four soft fin-ray fingers that one screw closes together. Removi
 into a 2-finger gripper. For each new object, this project decides from camera images which fingers to use, where
 to grasp and how hard to squeeze. It is tested on 31 everyday objects.
 
+**Project site:** https://cherie-dips.github.io/CVP_Project/
+
 <p align="center"><img src="figures/pipeline.png" width="900"></p>
 
 Each box in the diagram is one step with its inputs (green). The arrows name what a step passes on.
@@ -197,8 +199,15 @@ so this test covers only target forces above $`F_{\min}`$.
 
 Top: the real gripper holds the lifted object. Bottom: the tactile sensor's reading at that moment.
 
+### 3.3 The picked grasp in simulation
+
+In the order of the pipeline, the simulation test comes right after RoboBrain's pick: only the picked grasp is
+simulated before it goes to the real gripper. Notebook 3.3 runs this test with the simulator of notebook 2.3, in a
+fresh scene for each object. The picked grasp held for 12 of 31 objects, the same outcome as in notebook 2.3 for
+every object. The videos are in `stage3_force/results/3.3_simulate_best_grasp/videos/`.
+
 **Notebooks.** `stage3_force/stage3_0_pick_best_grasp.ipynb`, `stage3_1_pointnet_weight.ipynb`,
-`stage3_2_target_force_hardware_test.ipynb`
+`stage3_2_target_force_hardware_test.ipynb`, `stage3_3_simulate_best_grasp.ipynb`
 
 ## Stage 4 (extra): read the force from a camera
 
@@ -295,7 +304,7 @@ The stop came too early in 11 squeezes, too late in 6, and never in 3.
 ```
 stage1_gripper/            Stage 1: the notebook (code/) and its results
 stage2_grasp/              Stage 2: four notebooks (2.0 to 2.3) and their results
-stage3_force/              Stage 3: three notebooks (3.0 to 3.2) and their results
+stage3_force/              Stage 3: four notebooks (3.0 to 3.3) and their results
 stage4_force_estimation/   Stage 4: the notebook and its results
 figures/                   the pictures shown on this page
 ```
@@ -317,8 +326,8 @@ To run them again you need three things that are not in this repository:
 | 1, 2.1, 3.0 | a GPU machine (RoboBrain 2.5 and VGGT; we used an RTX 4070 SUPER) |
 | 3.1 | a GPU machine (PointNet training) |
 | 2.0, 3.2, 4 | a laptop, Python 3 with PyTorch, OpenCV and pandas |
-| 2.2, 2.3 | a laptop, in a separate `graspgenx` environment (GraspGen-X, PyBullet) |
+| 2.2, 2.3, 3.3 | a laptop, in a separate `graspgenx` environment (GraspGen-X, PyBullet) |
 
-Run them in the order of the stages: later notebooks read what earlier ones saved. Notebooks 2.0, 2.2, 2.3 and 4
+Run them in the order of the stages: later notebooks read what earlier ones saved. Notebooks 2.0, 2.2, 2.3, 3.3 and 4
 have a switch `RECOMPUTE` at the top. With `RECOMPUTE = False` they load the saved results and finish in a minute
 or two. With `RECOMPUTE = True` they redo everything from the raw data.
