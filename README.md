@@ -8,13 +8,14 @@ to grasp and how hard to squeeze. It is tested on 31 everyday objects.
 
 <p align="center"><img src="figures/pipeline.png" width="900"></p>
 
-Each box in the diagram is one step with its inputs (green). The arrows name what a step passes on.
+Each band in the diagram is one stage. Solid boxes are models or steps; dashed boxes are what a step passes on.
+The pictures show one object, a 3D-printed part.
 
 | Stage | Question | Method | Main result |
 |---|---|---|---|
 | 1 | Which fingers? | RoboBrain 2.5 (vision-language model) | right for 24 of 31 objects |
-| 2 | Where to grasp? | VGGT, GraspGen-X, PyBullet simulation | a grasp holds for 19 of 31 objects (4 fingers) |
-| 3 | Which grasp, and how hard? | RoboBrain 2.5, PointNet, F = m g, tactile sensor | the real gripper lifted 3 of 3 objects |
+| 2 | Where to grasp? | VGGT, GraspGen-X | up to 10 candidate grasps per object |
+| 3 | Which grasp, and how hard? | RoboBrain 2.5, PyBullet simulation, PointNet, F = m g, tactile sensor | the picked grasp held in simulation for 12 of 31 objects; the real gripper lifted 3 of 3 objects |
 | 4 (extra) | Can a camera read the force? | ResNet-18 | 0.81 N average error on unseen objects |
 
 ## The gripper and the objects
@@ -71,43 +72,35 @@ close them into a mesh for the simulation.
   opposite fingers. We accept a pair only if the object's width differs by at most 20 mm between the two finger
   pairs, a difference the fingers absorb by bending.
 - GraspGen-X ignores the table, so we remove grasps whose approach would hit it.
-- The 10 best remaining grasps are the candidate grasps.
+- The 10 best remaining grasps are the candidate grasps. They go to Stage 3.
 
-**3. Simulation test.** PyBullet tests whether each candidate grasp holds the object.
+**Notebooks.** `stage2_grasp/stage2_0_objects_from_video.ipynb` (cut-out and real size),
+`stage2_1_vggt_pointcloud.ipynb` (VGGT), `stage2_2_get_grasps.ipynb` (GraspGen-X)
+
+## Stage 3: which grasp, and how hard?
+
+**Input.** The candidate grasps and the point cloud from Stage 2, and the object's description from Stage 1.
+
+### 3.0 RoboBrain picks the best grasp
+
+GraspGen-X scores a grasp by geometry only. RoboBrain 2.5 therefore picks the grasp most likely to hold, using
+what it knows about the object. It receives a picture of the candidates, its own Stage 1 description (material,
+friction, shape, size) and a list of the candidates' properties, such as score and approach angle.
+
+| RoboBrain picks a grasp | Picked grasps on the real gripper |
+|---|---|
+| <img src="figures/grasp_choice.png" width="440"> | <img src="figures/real_gripper_grasps.jpg" width="440"> |
+| The object, the ten candidates (the pick in blue), and the pick closed on the object. | Three objects lifted with the grasp the pipeline chose. |
+
+### 3.1 The picked grasp in simulation
+
+Only the grasp that RoboBrain picked is tested in the PyBullet simulation, before it goes to the real gripper.
 
 - Each simulated finger is a chain of rigid segments joined by spring hinges, so it bends like the printed one.
 - The object has its measured weight. The friction coefficient between finger and object is μ = 0.8.
 - The gripper approaches, closes until each finger pushes with 1.92 N, lifts the object 15 cm and shakes it by
   ±3 cm.
 - The grasp has **held** if the object is still in the gripper and has slipped less than 3 cm.
-
-**Results.** We tested up to 10 grasps per object with each configuration.
-
-| Configuration | Grasps that held | Objects with a grasp that held | Agrees with the real gripper |
-|---|---|---|---|
-| 4 fingers | 86 of 276 (31%) | 19 of 31 | 22 of 31 |
-| 2 fingers | 64 of 278 (23%) | 15 of 31 | 21 of 31 |
-
-In most failed grasps the object never left the table, and the heavier objects were the hardest to hold.
-
-<p align="center"><img src="figures/stage2_grasp_planning.jpg" width="520"></p>
-
-Top: the point cloud. Middle: a grasp that held. Bottom: that grasp in the simulation after the lift.
-
-**Notebooks.** `stage2_grasp/stage2_0_objects_from_video.ipynb` (cut-out and real size),
-`stage2_1_vggt_pointcloud.ipynb` (VGGT), `stage2_2_get_grasps.ipynb` (GraspGen-X),
-`stage2_3_check_in_simulation.ipynb` (PyBullet)
-
-## Stage 3: which grasp, and how hard?
-
-**Input.** The 10 candidate grasps and the point cloud from Stage 2, and the object's description from Stage 1.
-
-### 3.0 RoboBrain picks the best grasp
-
-GraspGen-X scores a grasp by geometry only. RoboBrain 2.5 therefore picks the grasp most likely to hold, using
-what it knows about the object. It receives a picture of the candidates, its own Stage 1 description (material,
-friction, shape, size) and a list of the candidates' properties, such as score and approach angle. It never sees
-the simulation's outcomes; they only score its pick.
 
 | Grasp chosen by | Objects whose grasp held in simulation |
 |---|---|
@@ -116,15 +109,24 @@ the simulation's outcomes; they only score its pick.
 | A random candidate (expected) | 10.6 of 31 (34.1%) |
 | Any candidate (the upper limit) | 18 of 31 (58.1%) |
 
-The gain over the top-scored grasp is two objects. We also executed the picked grasp on the real gripper, held
+The picked grasp held for 12 of the 31 objects, two more than the top-scored grasp. In most failed tests the object
+never left the table, and the heavier objects were the hardest to hold. The videos of the 31 tests are in
+`stage3_force/results/3.1_simulate_best_grasp/videos/`. We also executed the picked grasp on the real gripper, held
 by hand, for 11 objects.
 
-| RoboBrain picks a grasp | Picked grasps on the real gripper |
-|---|---|
-| <img src="figures/grasp_choice.png" width="440"> | <img src="figures/real_gripper_grasps.jpg" width="440"> |
-| The object, the ten candidates (the pick in blue), and the pick closed on the object. | Three objects lifted with the grasp the pipeline chose. |
+**Comparison.** For the other rows of the table, and to compare the simulation with the real gripper, every candidate
+was also simulated, with both configurations:
 
-### 3.1 PointNet predicts the weight
+| Configuration | Candidates that held | Objects with a candidate that held | Agrees with the real gripper |
+|---|---|---|---|
+| 4 fingers | 86 of 276 (31%) | 19 of 31 | 22 of 31 |
+| 2 fingers | 64 of 278 (23%) | 15 of 31 | 21 of 31 |
+
+<p align="center"><img src="figures/stage2_grasp_planning.jpg" width="520"></p>
+
+Top: the point cloud. Middle: a candidate that held. Bottom: that grasp in the simulation after the lift.
+
+### 3.2 PointNet predicts the weight
 
 The target force needs the object's weight. We predict it from the point cloud, so that no scale is needed.
 
@@ -159,7 +161,7 @@ it) the weight is within a factor of 2 for 32 of 44 objects (73%). On our 31 obj
 On our objects the fixed answer does better than PointNet. The network was trained on clean 3D models, while our
 point clouds come from a video.
 
-### 3.2 Target force and hardware test
+### 3.3 Target force and hardware test
 
 **Target force.** The target force per finger is the predicted weight times gravity:
 
@@ -199,15 +201,8 @@ so this test covers only target forces above $`F_{\min}`$.
 
 Top: the real gripper holds the lifted object. Bottom: the tactile sensor's reading at that moment.
 
-### 3.3 The picked grasp in simulation
-
-In the order of the pipeline, the simulation test comes right after RoboBrain's pick: only the picked grasp is
-simulated before it goes to the real gripper. Notebook 3.3 runs this test with the simulator of notebook 2.3, in a
-fresh scene for each object. The picked grasp held for 12 of 31 objects, the same outcome as in notebook 2.3 for
-every object. The videos are in `stage3_force/results/3.3_simulate_best_grasp/videos/`.
-
-**Notebooks.** `stage3_force/stage3_0_pick_best_grasp.ipynb`, `stage3_1_pointnet_weight.ipynb`,
-`stage3_2_target_force_hardware_test.ipynb`, `stage3_3_simulate_best_grasp.ipynb`
+**Notebooks.** `stage3_force/stage3_0_pick_best_grasp.ipynb`, `stage3_1_simulate_best_grasp.ipynb`,
+`stage3_2_pointnet_weight.ipynb`, `stage3_3_target_force_hardware_test.ipynb`
 
 ## Stage 4 (extra): read the force from a camera
 
@@ -303,7 +298,7 @@ The stop came too early in 11 squeezes, too late in 6, and never in 3.
 
 ```
 stage1_gripper/            Stage 1: the notebook (code/) and its results
-stage2_grasp/              Stage 2: four notebooks (2.0 to 2.3) and their results
+stage2_grasp/              Stage 2: three notebooks (2.0 to 2.2) and their results
 stage3_force/              Stage 3: four notebooks (3.0 to 3.3) and their results
 stage4_force_estimation/   Stage 4: the notebook and its results
 figures/                   the pictures shown on this page
@@ -324,10 +319,10 @@ To run them again you need three things that are not in this repository:
 | Notebooks | Where they run |
 |---|---|
 | 1, 2.1, 3.0 | a GPU machine (RoboBrain 2.5 and VGGT; we used an RTX 4070 SUPER) |
-| 3.1 | a GPU machine (PointNet training) |
-| 2.0, 3.2, 4 | a laptop, Python 3 with PyTorch, OpenCV and pandas |
-| 2.2, 2.3, 3.3 | a laptop, in a separate `graspgenx` environment (GraspGen-X, PyBullet) |
+| 3.2 | a GPU machine (PointNet training) |
+| 2.0, 3.3, 4 | a laptop, Python 3 with PyTorch, OpenCV and pandas |
+| 2.2, 3.1 | a laptop, in a separate `graspgenx` environment (GraspGen-X, PyBullet) |
 
-Run them in the order of the stages: later notebooks read what earlier ones saved. Notebooks 2.0, 2.2, 2.3, 3.3 and 4
+Run them in the order of the stages: later notebooks read what earlier ones saved. Notebooks 2.0, 2.2, 3.1 and 4
 have a switch `RECOMPUTE` at the top. With `RECOMPUTE = False` they load the saved results and finish in a minute
 or two. With `RECOMPUTE = True` they redo everything from the raw data.

@@ -3,7 +3,7 @@
 # Everything else stays on the computer only.
 
 # ── Folders kept locally ─────────────────────────────────────────────────────
-# data/           the gripper: CAD (STL), bench tests, finger model; read by stages 2.2 and 2.3
+# data/           the gripper: CAD (STL), bench tests, finger model; read by stages 2.2 and 3.1
 # final_data/     the dataset: our 31 filmed objects (videos, photos, VGGT clouds, meshes, force recordings; ~5 GB).
 #                 final_data/stage3_raw/hardware_test/ holds raw phone photos that show private chats on a laptop
 #                 screen; only the cropped figure in stage3_force/results/3.2_target_force_hardware_test/ is in git
@@ -45,8 +45,7 @@ stage4_force_estimation/model/
 *.avi
 *.mkv
 *.webm
-!stage2_grasp/results/2.3_check_in_simulation/videos/*.mp4
-!stage3_force/results/3.3_simulate_best_grasp/videos/*.mp4
+!stage3_force/results/3.1_simulate_best_grasp/videos/*.mp4
 # ... and the short, compressed clips of the project site
 !docs/static/videos/*.mp4
 
