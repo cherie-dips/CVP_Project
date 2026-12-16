@@ -51,11 +51,10 @@
       description and predicts whether a 2-finger or 4-finger configuration is suitable for the object. It has achieved
       77.4% accuracy across 31 objects. In Stage 2, object point clouds reconstructed from video using VGGT with the
       description of the gripper are fed to GraspGen-X, a diffusion-based 6-DoF planner, which generates and ranks
-      candidate grasps according to the passed configuration. The grasp validity is verified in PyBullet simulation,
-      where a grasp holds for 19/31 objects with the 4-finger and 15/31 with the 2-finger configuration, and the
-      simulation agrees with the real gripper on 22/31 and 21/31 objects respectively, with hardware trials confirming
-      feasibility. In Stage 3, we take the material type from Stage 1 and then ask the VLM to predict the best grasp
-      out of the 10 grasps given by GraspGen-X. The target force is then calculated from the object’s weight as
+      candidate grasps according to the passed configuration. In Stage 3, we take the material type from Stage 1 and then ask the VLM to predict the best grasp out of
+      the 10 grasps given by GraspGen-X. The validity of this grasp is verified in PyBullet simulation, where it holds
+      for 12/31 objects, and the simulation agrees with the real gripper on 17/31 objects, with hardware trials
+      confirming feasibility. The target force is then calculated from the object’s weight as
       predicted by a PointNet from the point cloud. The real gripper, closed until a tactile sensor read the target
       force, lifted all three objects tested. This work demonstrates that selecting a gripper configuration, planning
       a grasp pose and estimating the grip force can each be achieved by vision, forming a modular pipeline for
@@ -203,28 +202,19 @@
       <tbody>
         <tr class="ours"><td>RoboBrain 2.5</td><td>12 of 31 (38.7%)</td></tr>
         <tr><td>GraspGen-X top score</td><td>10 of 31 (32.3%)</td></tr>
-        <tr><td>A random candidate (expected)</td><td>10.6 of 31 (34.1%)</td></tr>
+        <tr><td>A random candidate (expected)</td><td>10.4 of 31 (33.4%)</td></tr>
         <tr><td>Any candidate (the upper limit)</td><td>18 of 31 (58.1%)</td></tr>
       </tbody>
     </table>
     <div class="text-justify">
       The picked grasp held for 12 of the 31 objects, two more than the top-scored grasp. In most failed tests the
-      object never left the table, and the heavier objects were the hardest to hold.
+      object never left the table, and the heavier objects were the hardest to hold. For the other three rows, every
+      candidate was tested the same way as the pick: alone, in a fresh scene. Against the real gripper with the same
+      configuration, the simulation of the picked grasp agrees on 17 of 31 objects.
     </div>
     <br>
     <video class="frame" muted loop playsinline preload="none" poster="static/videos/sim_all.jpg" data-src="static/videos/sim_all.mp4"></video>
     <div class="cap">The simulation test of the picked grasp for all 31 objects.</div>
-    <div class="text-justify">
-      For the three other rows of the table, and to compare the simulation with the real gripper, every candidate was
-      also simulated, with both configurations:
-    </div>
-    <table class="table">
-      <thead><tr><th>Configuration</th><th>Candidates that held</th><th>Objects with a candidate that held</th><th>Agrees with the real gripper</th></tr></thead>
-      <tbody>
-        <tr><td>4 fingers</td><td>86 of 276 (31%)</td><td>19 of 31</td><td>22 of 31</td></tr>
-        <tr><td>2 fingers</td><td>64 of 278 (23%)</td><td>15 of 31</td><td>21 of 31</td></tr>
-      </tbody>
-    </table>
     <div class="text-justify">
       We also executed the picked grasp on the real gripper, held by hand, for 11 objects.
     </div>

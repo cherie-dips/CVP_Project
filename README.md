@@ -106,25 +106,15 @@ Only the grasp that RoboBrain picked is tested in the PyBullet simulation, befor
 |---|---|
 | **RoboBrain 2.5** | 12 of 31 (38.7%) |
 | GraspGen-X top score | 10 of 31 (32.3%) |
-| A random candidate (expected) | 10.6 of 31 (34.1%) |
+| A random candidate (expected) | 10.4 of 31 (33.4%) |
 | Any candidate (the upper limit) | 18 of 31 (58.1%) |
 
 The picked grasp held for 12 of the 31 objects, two more than the top-scored grasp. In most failed tests the object
-never left the table, and the heavier objects were the hardest to hold. The videos of the 31 tests are in
+never left the table, and the heavier objects were the hardest to hold. For the other three rows, every candidate
+was tested the same way as the pick: alone, in a fresh scene. Against the real gripper with the same
+configuration, the simulation of the picked grasp agrees on 17 of 31 objects. The videos of the 31 tests are in
 `stage3_force/results/3.1_simulate_best_grasp/videos/`. We also executed the picked grasp on the real gripper, held
 by hand, for 11 objects.
-
-**Comparison.** For the other rows of the table, and to compare the simulation with the real gripper, every candidate
-was also simulated, with both configurations:
-
-| Configuration | Candidates that held | Objects with a candidate that held | Agrees with the real gripper |
-|---|---|---|---|
-| 4 fingers | 86 of 276 (31%) | 19 of 31 | 22 of 31 |
-| 2 fingers | 64 of 278 (23%) | 15 of 31 | 21 of 31 |
-
-<p align="center"><img src="figures/stage2_grasp_planning.jpg" width="520"></p>
-
-Top: the point cloud. Middle: a candidate that held. Bottom: that grasp in the simulation after the lift.
 
 ### 3.2 PointNet predicts the weight
 

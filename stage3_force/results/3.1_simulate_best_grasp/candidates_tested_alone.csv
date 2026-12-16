@@ -1,0 +1,277 @@
+object,gripper,candidate,planner_rank,picked,outcome,held
+acrylic_ring,4-finger,1,276,True,held,True
+acrylic_ring,4-finger,2,283,False,held,True
+acrylic_x_flat,4-finger,1,293,True,not lifted,False
+acrylic_x_flat,4-finger,2,350,False,held,True
+acrylic_x_flat,4-finger,3,365,False,held,True
+acrylic_x_standing,4-finger,1,1,False,not lifted,False
+acrylic_x_standing,4-finger,2,2,False,held,True
+acrylic_x_standing,4-finger,3,3,False,not lifted,False
+acrylic_x_standing,4-finger,4,4,False,held,True
+acrylic_x_standing,4-finger,5,5,False,held,True
+acrylic_x_standing,4-finger,6,6,False,not lifted,False
+acrylic_x_standing,4-finger,7,7,False,held,True
+acrylic_x_standing,4-finger,8,8,True,not lifted,False
+acrylic_x_standing,4-finger,9,9,False,not lifted,False
+acrylic_x_standing,4-finger,10,10,False,not lifted,False
+book,4-finger,1,522,False,not lifted,False
+book,4-finger,2,527,False,not lifted,False
+book,4-finger,3,534,False,not lifted,False
+book,4-finger,4,542,False,not lifted,False
+book,4-finger,5,559,False,not lifted,False
+book,4-finger,6,560,False,not lifted,False
+book,4-finger,7,566,False,not lifted,False
+book,4-finger,8,567,False,not lifted,False
+book,4-finger,9,568,False,not lifted,False
+book,4-finger,10,577,True,not lifted,False
+box_cutter,4-finger,1,238,True,not lifted,False
+box_cutter,4-finger,2,242,False,not lifted,False
+box_cutter,4-finger,3,246,False,not lifted,False
+box_cutter,4-finger,4,259,False,not lifted,False
+box_cutter,4-finger,5,262,False,not lifted,False
+box_cutter,4-finger,6,266,False,not lifted,False
+box_cutter,4-finger,7,267,False,not lifted,False
+box_cutter,4-finger,8,278,False,not lifted,False
+box_cutter,4-finger,9,280,False,not lifted,False
+box_cutter,4-finger,10,288,False,not lifted,False
+cardboard_cone,4-finger,1,15,False,not lifted,False
+cardboard_cone,4-finger,2,17,False,not lifted,False
+cardboard_cone,4-finger,3,26,False,held,True
+cardboard_cone,4-finger,4,27,False,pushed on approach,False
+cardboard_cone,4-finger,5,29,False,held,True
+cardboard_cone,4-finger,6,34,True,held,True
+cardboard_cone,4-finger,7,35,False,dropped on shake,False
+cardboard_cone,4-finger,8,41,False,held,True
+cardboard_cone,4-finger,9,46,False,held,True
+cardboard_cone,4-finger,10,51,False,held,True
+charger,4-finger,1,2,False,held,True
+charger,4-finger,2,3,False,not lifted,False
+charger,4-finger,3,6,False,held,True
+charger,4-finger,4,7,True,held,True
+charger,4-finger,5,8,False,held,True
+charger,4-finger,6,9,False,held,True
+charger,4-finger,7,10,False,held,True
+charger,4-finger,8,11,False,held,True
+charger,4-finger,9,15,False,held,True
+charger,4-finger,10,20,False,held,True
+container_on_side,4-finger,1,1,False,not lifted,False
+container_on_side,4-finger,2,2,False,not lifted,False
+container_on_side,4-finger,3,3,False,not lifted,False
+container_on_side,4-finger,4,4,False,not lifted,False
+container_on_side,4-finger,5,5,False,not lifted,False
+container_on_side,4-finger,6,6,False,not lifted,False
+container_on_side,4-finger,7,7,True,not lifted,False
+container_on_side,4-finger,8,9,False,not lifted,False
+container_on_side,4-finger,9,10,False,held,True
+container_on_side,4-finger,10,11,False,held,True
+container_upright,4-finger,1,1,False,held,True
+container_upright,4-finger,2,2,False,held,True
+container_upright,4-finger,3,3,True,held,True
+container_upright,4-finger,4,4,False,not lifted,False
+container_upright,4-finger,5,5,False,held,True
+container_upright,4-finger,6,6,False,held,True
+container_upright,4-finger,7,7,False,held,True
+container_upright,4-finger,8,8,False,held,True
+container_upright,4-finger,9,9,False,not lifted,False
+container_upright,4-finger,10,10,False,not lifted,False
+duster,4-finger,1,161,True,not lifted,False
+duster,4-finger,2,200,False,not lifted,False
+duster,4-finger,3,240,False,not lifted,False
+duster,4-finger,4,256,False,dropped on shake,False
+duster,4-finger,5,259,False,not lifted,False
+duster,4-finger,6,269,False,not lifted,False
+duster,4-finger,7,273,False,not lifted,False
+duster,4-finger,8,274,False,not lifted,False
+duster,4-finger,9,276,False,not lifted,False
+duster,4-finger,10,278,False,not lifted,False
+earbuds_case,4-finger,1,27,True,held,True
+earbuds_case,4-finger,2,37,False,not lifted,False
+earbuds_case,4-finger,3,64,False,held,True
+earbuds_case,4-finger,4,89,False,dropped on shake,False
+earbuds_case,4-finger,5,90,False,held,True
+earbuds_case,4-finger,6,128,False,dropped on shake,False
+earbuds_case,4-finger,7,132,False,not lifted,False
+earbuds_case,4-finger,8,137,False,dropped on shake,False
+earbuds_case,4-finger,9,165,False,not lifted,False
+earbuds_case,4-finger,10,170,False,dropped on shake,False
+marble_a,4-finger,1,17,True,held,True
+marble_a,4-finger,2,46,False,held,True
+marble_a,4-finger,3,55,False,held,True
+marble_a,4-finger,4,136,False,held,True
+marble_b,4-finger,1,14,True,held,True
+marble_b,4-finger,2,44,False,held,True
+marble_b,4-finger,3,45,False,held,True
+marble_b,4-finger,4,50,False,held,True
+marble_b,4-finger,5,63,False,held,True
+marble_b,4-finger,6,193,False,held,True
+marker,4-finger,1,1,True,not lifted,False
+marker,4-finger,2,2,False,not lifted,False
+marker,4-finger,3,3,False,not lifted,False
+marker,4-finger,4,5,False,not lifted,False
+marker,4-finger,5,8,False,not lifted,False
+marker,4-finger,6,10,False,not lifted,False
+marker,4-finger,7,11,False,not lifted,False
+marker,4-finger,8,19,False,not lifted,False
+marker,4-finger,9,20,False,not lifted,False
+marker,4-finger,10,23,False,not lifted,False
+mirror_ball,4-finger,1,16,True,not lifted,False
+mirror_ball,4-finger,2,17,False,not lifted,False
+mirror_ball,4-finger,3,22,False,not lifted,False
+mirror_ball,4-finger,4,24,False,not lifted,False
+mirror_ball,4-finger,5,29,False,not lifted,False
+mirror_ball,4-finger,6,30,False,not lifted,False
+mirror_ball,4-finger,7,31,False,not lifted,False
+mirror_ball,4-finger,8,33,False,not lifted,False
+mirror_ball,4-finger,9,36,False,not lifted,False
+mirror_ball,4-finger,10,37,False,not lifted,False
+paint_brush,2-finger,1,10,True,not lifted,False
+paint_brush,2-finger,2,15,False,not lifted,False
+paint_brush,2-finger,3,27,False,not lifted,False
+paint_brush,2-finger,4,31,False,not lifted,False
+paint_brush,2-finger,5,33,False,not lifted,False
+paint_brush,2-finger,6,45,False,not lifted,False
+paint_brush,2-finger,7,54,False,dropped on lift,False
+paint_brush,2-finger,8,63,False,dropped on lift,False
+paint_brush,2-finger,9,68,False,not lifted,False
+paint_brush,2-finger,10,80,False,dropped on lift,False
+phone,4-finger,1,340,True,not lifted,False
+pipe,4-finger,1,6,True,not lifted,False
+pipe,4-finger,2,10,False,not lifted,False
+pipe,4-finger,3,13,False,not lifted,False
+pipe,4-finger,4,21,False,not lifted,False
+pipe,4-finger,5,25,False,not lifted,False
+pipe,4-finger,6,31,False,not lifted,False
+pipe,4-finger,7,58,False,not lifted,False
+pipe,4-finger,8,73,False,not lifted,False
+pipe,4-finger,9,99,False,not lifted,False
+pipe,4-finger,10,103,False,not lifted,False
+plate,4-finger,1,430,False,not lifted,False
+plate,4-finger,2,432,False,not lifted,False
+plate,4-finger,3,433,False,not lifted,False
+plate,4-finger,4,438,False,not lifted,False
+plate,4-finger,5,450,False,not lifted,False
+plate,4-finger,6,457,False,not lifted,False
+plate,4-finger,7,458,False,not lifted,False
+plate,4-finger,8,481,True,not lifted,False
+plate,4-finger,9,484,False,not lifted,False
+plate,4-finger,10,506,False,not lifted,False
+pliers,2-finger,1,7,True,not lifted,False
+pliers,2-finger,2,13,False,not lifted,False
+pliers,2-finger,3,26,False,not lifted,False
+pliers,2-finger,4,45,False,not lifted,False
+pliers,2-finger,5,56,False,not lifted,False
+pliers,2-finger,6,84,False,not lifted,False
+pliers,2-finger,7,92,False,not lifted,False
+pliers,2-finger,8,107,False,not lifted,False
+pliers,2-finger,9,116,False,not lifted,False
+pliers,2-finger,10,117,False,not lifted,False
+red_printed_part,4-finger,1,1,False,not lifted,False
+red_printed_part,4-finger,2,2,False,dropped on shake,False
+red_printed_part,4-finger,3,3,True,not lifted,False
+red_printed_part,4-finger,4,4,False,not lifted,False
+red_printed_part,4-finger,5,6,False,dropped on shake,False
+red_printed_part,4-finger,6,7,False,not lifted,False
+red_printed_part,4-finger,7,8,False,dropped on shake,False
+red_printed_part,4-finger,8,9,False,not lifted,False
+red_printed_part,4-finger,9,14,False,not lifted,False
+red_printed_part,4-finger,10,15,False,not lifted,False
+sponge,4-finger,1,1,True,held,True
+sponge,4-finger,2,2,False,held,True
+sponge,4-finger,3,3,False,held,True
+sponge,4-finger,4,4,False,not lifted,False
+sponge,4-finger,5,5,False,held,True
+sponge,4-finger,6,6,False,held,True
+sponge,4-finger,7,7,False,held,True
+sponge,4-finger,8,8,False,held,True
+sponge,4-finger,9,9,False,held,True
+sponge,4-finger,10,10,False,held,True
+spray_bottle,4-finger,1,1,True,not lifted,False
+spray_bottle,4-finger,2,2,False,not lifted,False
+spray_bottle,4-finger,3,3,False,not lifted,False
+spray_bottle,4-finger,4,4,False,not lifted,False
+spray_bottle,4-finger,5,5,False,not lifted,False
+spray_bottle,4-finger,6,6,False,not lifted,False
+spray_bottle,4-finger,7,7,False,not lifted,False
+spray_bottle,4-finger,8,8,False,not lifted,False
+spray_bottle,4-finger,9,9,False,not lifted,False
+spray_bottle,4-finger,10,10,False,not lifted,False
+steel_ball,4-finger,1,25,True,held,True
+steel_ball,4-finger,2,38,False,held,True
+steel_ball,4-finger,3,45,False,held,True
+steel_ball,4-finger,4,60,False,held,True
+steel_ball,4-finger,5,73,False,held,True
+steel_ball,4-finger,6,83,False,held,True
+steel_ball,4-finger,7,91,False,dropped on shake,False
+steel_ball,4-finger,8,97,False,held,True
+steel_ball,4-finger,9,98,False,held,True
+steel_ball,4-finger,10,107,False,held,True
+tape_flat,4-finger,1,3,True,not lifted,False
+tape_flat,4-finger,2,8,False,not lifted,False
+tape_flat,4-finger,3,9,False,dropped on shake,False
+tape_flat,4-finger,4,10,False,not lifted,False
+tape_flat,4-finger,5,11,False,held,True
+tape_flat,4-finger,6,12,False,held,True
+tape_flat,4-finger,7,13,False,dropped on shake,False
+tape_flat,4-finger,8,15,False,not lifted,False
+tape_flat,4-finger,9,16,False,not lifted,False
+tape_flat,4-finger,10,17,False,not lifted,False
+tape_standing,4-finger,1,1,True,not lifted,False
+tape_standing,4-finger,2,2,False,dropped on shake,False
+tape_standing,4-finger,3,3,False,not lifted,False
+tape_standing,4-finger,4,4,False,dropped on shake,False
+tape_standing,4-finger,5,5,False,not lifted,False
+tape_standing,4-finger,6,6,False,held,True
+tape_standing,4-finger,7,7,False,not lifted,False
+tape_standing,4-finger,8,8,False,not lifted,False
+tape_standing,4-finger,9,9,False,not lifted,False
+tape_standing,4-finger,10,10,False,not lifted,False
+water_bottle,4-finger,1,1,True,not lifted,False
+water_bottle,4-finger,2,2,False,not lifted,False
+water_bottle,4-finger,3,3,False,not lifted,False
+water_bottle,4-finger,4,4,False,not lifted,False
+water_bottle,4-finger,5,5,False,not lifted,False
+water_bottle,4-finger,6,6,False,dropped on shake,False
+water_bottle,4-finger,7,7,False,not lifted,False
+water_bottle,4-finger,8,8,False,not lifted,False
+water_bottle,4-finger,9,9,False,not lifted,False
+water_bottle,4-finger,10,10,False,not lifted,False
+wooden_block,4-finger,1,90,False,held,True
+wooden_block,4-finger,2,103,False,held,True
+wooden_block,4-finger,3,107,False,held,True
+wooden_block,4-finger,4,108,False,dropped on shake,False
+wooden_block,4-finger,5,111,False,held,True
+wooden_block,4-finger,6,113,False,held,True
+wooden_block,4-finger,7,116,False,held,True
+wooden_block,4-finger,8,118,False,held,True
+wooden_block,4-finger,9,119,True,held,True
+wooden_block,4-finger,10,126,False,held,True
+wooden_egg,2-finger,1,5,True,held,True
+wooden_egg,2-finger,2,9,False,not lifted,False
+wooden_egg,2-finger,3,11,False,held,True
+wooden_egg,2-finger,4,12,False,dropped on shake,False
+wooden_egg,2-finger,5,13,False,held,True
+wooden_egg,2-finger,6,14,False,not lifted,False
+wooden_egg,2-finger,7,15,False,dropped on shake,False
+wooden_egg,2-finger,8,17,False,dropped on shake,False
+wooden_egg,2-finger,9,18,False,dropped on shake,False
+wooden_egg,2-finger,10,23,False,not lifted,False
+wooden_triangle,4-finger,1,14,False,not lifted,False
+wooden_triangle,4-finger,2,37,False,dropped on shake,False
+wooden_triangle,4-finger,3,72,False,not lifted,False
+wooden_triangle,4-finger,4,92,False,not lifted,False
+wooden_triangle,4-finger,5,97,False,not lifted,False
+wooden_triangle,4-finger,6,107,False,dropped on shake,False
+wooden_triangle,4-finger,7,108,False,held,True
+wooden_triangle,4-finger,8,121,False,not lifted,False
+wooden_triangle,4-finger,9,131,True,held,True
+wooden_triangle,4-finger,10,132,False,not lifted,False
+yellow_cone,4-finger,1,5,True,pushed on approach,False
+yellow_cone,4-finger,2,9,False,not lifted,False
+yellow_cone,4-finger,3,11,False,pushed on approach,False
+yellow_cone,4-finger,4,24,False,dropped on shake,False
+yellow_cone,4-finger,5,27,False,dropped on shake,False
+yellow_cone,4-finger,6,28,False,not lifted,False
+yellow_cone,4-finger,7,32,False,squeezed out,False
+yellow_cone,4-finger,8,34,False,not lifted,False
+yellow_cone,4-finger,9,35,False,not lifted,False
+yellow_cone,4-finger,10,36,False,held,True
